@@ -1,0 +1,42 @@
+settings: false
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Festival Blog
+    path: src/content/posts
+    type: collection
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    view:
+      fields: [title, category, date, draft]
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - News
+            - Filmmaker Spotlight
+        default: News
+      - name: date
+        label: Publish Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: draft
+        label: Draft Mode
+        type: boolean
+        default: true
+      - name: body
+        label: Body Copy
+        type: rich-text
