@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CanadaMap from '../components/CanadaMap.astro';
+import LoopForm from '../components/LoopForm.astro';
 ---
 
 <Layout title={"The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!"} showAside={false}>
@@ -101,28 +102,6 @@ import CanadaMap from '../components/CanadaMap.astro';
     <p class="text-muted">Ready to enter a film, volunteer your time, back Manitoba cinema as a sponsor, or hear when the next screening drops? Pick your lane and connect directly with The 48.</p>
   </div>
 
-  <form class="loop-form" action="#" method="post">
-    <div class="loop-form__row">
-      <label class="sr-only" for="loop-name">Your name</label>
-      <input id="loop-name" name="name" type="text" placeholder="Your name" required>
-      <label class="sr-only" for="loop-email">Email address</label>
-      <input id="loop-email" name="email" type="email" placeholder="Your email address" required>
-    </div>
-
-    <div class="loop-form__row">
-      <label class="sr-only" for="loop-role">How do you want to be part of The 48?</label>
-      <select id="loop-role" name="role" required>
-        <option value="">How do you want to get involved?</option>
-        <option value="filmmaker">Filmmaker — I want to Enter The 48</option>
-        <option value="volunteer">Volunteer / Intern — I want to donate my time</option>
-        <option value="sponsor">Sponsor / Partner — I want to back The 48</option>
-        <option value="community">Film Lover — Keep me in the loop on screenings &amp; news</option>
-      </select>
-      <button class="btn btn--primary" type="submit">Get In The Loop →</button>
-    </div>
-
-    <label class="sr-only" for="loop-note">Optional note</label>
-    <input id="loop-note" name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)">
-  </form>
+  <LoopForm idPrefix="home-loop" sourcePage="homepage" variant="homepage" />
 </section>
 </Layout>

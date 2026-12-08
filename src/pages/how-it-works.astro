@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LoopForm from '../components/LoopForm.astro';
 ---
 
 <Layout title={"Enter The 48: No More Excuses | The 48 Film Festival"} description={"Friday 6 PM you receive The Key by email. Write, shoot, direct, cut, and score by Sunday 6 PM \u2014 backed by permits, unions, guilds, and gear support."} showAside={false}>
@@ -129,19 +130,7 @@ import Layout from '../layouts/Layout.astro';
   <div class="plate-card plate-card--gold-top stack">
     <h2>Get In The Loop</h2>
     <p>Entering a team, looking for a crew, or want exact challenge dates first? Drop your info and tell us your lane.</p>
-    <form class="guestbook-form" action="#" method="post">
-      <label class="sr-only" for="how-name">Your name</label>
-      <input id="how-name" name="name" type="text" placeholder="Your name" required>
-      <label class="sr-only" for="how-email">Email address</label>
-      <input id="how-email" name="email" type="email" placeholder="Your email address" required>
-      <label class="sr-only" for="how-role">Role</label>
-      <select id="how-role" name="role">
-        <option value="filmmaker">Filmmaker — Enter The 48</option>
-        <option value="volunteer">Volunteer / Crew Support</option>
-        <option value="sponsor">Sponsor / Industry Partner</option>
-      </select>
-      <button class="btn btn--primary" type="submit">Get In The Loop →</button>
-    </form>
+    <LoopForm idPrefix="how-loop" sourcePage="how-it-works" variant="compact" />
   </div>
 </section>
 </Layout>

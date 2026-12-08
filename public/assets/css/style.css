@@ -1531,6 +1531,56 @@
   }
   .sitemap-page-list a:hover { color: var(--accent-48-gold); }
 
+
+  /* ========================================================================
+     v9 STAGE 2: "GET IN THE LOOP" CASL CONSENT, HONEYPOT & STATUS BANNER
+     ======================================================================== */
+  .hp-field {
+    position: absolute;
+    inset-inline-start: -9999px;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .loop-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    margin-block-start: 0.15rem;
+  }
+  .loop-consent input[type="checkbox"] {
+    inline-size: 18px;
+    block-size: 18px;
+    min-block-size: 18px;
+    margin-block-start: 0.12rem;
+    accent-color: var(--accent-48-gold);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .loop-consent strong { color: var(--ink-primary); }
+
+  .loop-status {
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-void);
+  }
+  .loop-status--ok {
+    border-color: var(--accent-48-gold);
+    color: var(--accent-48-gold);
+  }
+  .loop-status--err {
+    border-color: var(--signal-red);
+    color: #ff6b6f;
+  }
+
 }
 
 @layer utilities {

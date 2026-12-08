@@ -1,0 +1,148 @@
+---
+export interface Props {
+  idPrefix?: string;
+  sourcePage?: string;
+  variant?: 'homepage' | 'compact';
+}
+
+const {
+  idPrefix = 'loop',
+  sourcePage = 'homepage',
+  variant = 'homepage',
+} = Astro.props;
+---
+
+<form
+  class={variant === 'compact' ? 'guestbook-form js-loop-form' : 'loop-form js-loop-form'}
+  action="/api/loop"
+  method="post"
+  data-source-page={sourcePage}
+>
+  <!-- Invisible anti-spam trap (real humans never see or fill this) -->
+  <div class="hp-field" aria-hidden="true">
+    <label for={`${idPrefix}-website`}>Leave this blank</label>
+    <input id={`${idPrefix}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <input type="hidden" name="sourcePage" value={sourcePage} />
+
+  {variant === 'homepage' ? (
+    <>
+      <div class="loop-form__row">
+        <label class="sr-only" for={`${idPrefix}-name`}>Your name</label>
+        <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" required />
+        <label class="sr-only" for={`${idPrefix}-email`}>Email address</label>
+        <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" required />
+      </div>
+
+      <div class="loop-form__row">
+        <label class="sr-only" for={`${idPrefix}-role`}>How do you want to be part of The 48?</label>
+        <select id={`${idPrefix}-role`} name="role" required>
+          <option value="">How do you want to get involved?</option>
+          <option value="filmmaker">Filmmaker — I want to Enter The 48</option>
+          <option value="volunteer">Volunteer / Intern — I want to donate my time</option>
+          <option value="sponsor">Sponsor / Partner — I want to back The 48</option>
+          <option value="community">Film Lover — Keep me in the loop on screenings &amp; news</option>
+        </select>
+        <button class="btn btn--primary" type="submit">Get In The Loop →</button>
+      </div>
+
+      <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
+      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)" />
+    </>
+  ) : (
+    <>
+      <label class="sr-only" for={`${idPrefix}-name`}>Your name</label>
+      <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" required />
+      <label class="sr-only" for={`${idPrefix}-email`}>Email address</label>
+      <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" required />
+      <label class="sr-only" for={`${idPrefix}-role`}>Role</label>
+      <select id={`${idPrefix}-role`} name="role" required>
+        <option value="filmmaker">Filmmaker — Enter The 48</option>
+        <option value="volunteer">Volunteer / Crew Support</option>
+        <option value="sponsor">Sponsor / Industry Partner</option>
+        <option value="community">Film Lover — Screenings &amp; News</option>
+      </select>
+      <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
+      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note (optional)" />
+      <button class="btn btn--primary" type="submit">Get In The Loop →</button>
+    </>
+  )}
+
+  <!-- Canadian CASL Express Opt-In Checkbox (Unchecked by default) -->
+  <label class="loop-consent" for={`${idPrefix}-casl`}>
+    <input id={`${idPrefix}-casl`} name="caslConsent" type="checkbox" required />
+    <span>
+      Yes, send me updates from <strong>The 48 Film Festival</strong> (produced by 10 Million Squares Inc., Winnipeg, MB). You can unsubscribe in one click anytime.
+    </span>
+  </label>
+
+  <p class="loop-status" role="status" aria-live="polite" hidden></p>
+</form>
+
+<script is:inline>
+  if (!window.__the48LoopBound) {
+    window.__the48LoopBound = true;
+    document.addEventListener('submit', async (e) => {
+      const form = e.target;
+      if (!form || !form.classList || !form.classList.contains('js-loop-form')) return;
+      e.preventDefault();
+
+      const statusEl = form.querySelector('.loop-status');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : 'Get In The Loop →';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.className = 'loop-status';
+      }
+
+      try {
+        const fd = new FormData(form);
+        const payload = {
+          name: fd.get('name') || '',
+          email: fd.get('email') || '',
+          role: fd.get('role') || '',
+          note: fd.get('note') || '',
+          caslConsent: fd.get('caslConsent') === 'on',
+          website: fd.get('website') || '',
+          sourcePage: form.dataset.sourcePage || 'website',
+        };
+
+        const res = await fetch('/api/loop', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (statusEl) {
+          statusEl.hidden = false;
+          if (res.ok && data.ok) {
+            statusEl.textContent = data.message || "You're in the loop!";
+            statusEl.classList.add('loop-status--ok');
+            form.reset();
+          } else {
+            statusEl.textContent = data.error || 'Please check all required fields and try again.';
+            statusEl.classList.add('loop-status--err');
+          }
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent = 'Connection hiccup — please try again or email ben@the48filmfest.ca.';
+          statusEl.classList.add('loop-status--err');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  }
+</script>
