@@ -1,0 +1,391 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  showAside?: boolean;
+  isPost?: boolean;
+  category?: string;
+  cover?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description,
+  showAside = false,
+  isPost = false,
+  category,
+  cover,
+  image,
+} = Astro.props;
+
+const pageTitle =
+  title || "The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!";
+const pageDescription =
+  description ||
+  "Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere on a real cinema screen. A Canada-wide film challenge, born in Winnipeg.";
+
+const rawImg = cover || image;
+const resolvedImgSrc = rawImg
+  ? (rawImg.startsWith("/") || rawImg.startsWith("http") ? rawImg : "/" + rawImg).replaceAll(" ", "%20")
+  : null;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="site-grid">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Unified Vector Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="icon-email" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.2 2.5 8.8v10.7A2.5 2.5 0 0 0 5 22h14a2.5 2.5 0 0 0 2.5-2.5V8.8L12 2.2Zm0 2.4 5.5 3.8v2.1L12 14.1l-5.5-3.6V8.4L12 4.6ZM8.5 7.5h7v1.5h-7V7.5Zm0 2.8h7v1.4h-7v-1.4ZM4.5 11.4l7.5 4.9 7.5-4.9v8.1a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5v-8.1Z"/>
+    </symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M14 21v-8.2h2.8l.4-3.2H14V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H8v3.2h2.7V21H14Z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-9Zm4.5 2.8a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm5.1-2.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/>
+    </symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M21.4 7.3a2.7 2.7 0 0 0-1.9-1.9C17.8 5 12 5 12 5s-5.8 0-7.5.4a2.7 2.7 0 0 0-1.9 1.9C2.2 9 2.2 12 2.2 12s0 3 .4 4.7a2.7 2.7 0 0 0 1.9 1.9C6.2 19 12 19 12 19s5.8 0 7.5-.4a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.7.4-4.7s0-3-.4-4.7ZM10 15.1V8.9L15.4 12 10 15.1Z"/>
+    </symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16.5 6A4.7 4.7 0 0 1 15.2 2.4h-3v13a2.3 2.3 0 1 1-2.3-2.3c.3 0 .5 0 .8.1V10a5.4 5.4 0 1 0 4.5 5.4V8.8a7.5 7.5 0 0 0 4.4 1.4V7.1a4.5 4.5 0 0 1-3.1-1.1Z"/>
+    </symbol>
+    <symbol id="icon-spotify" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4.4 13.7a.8.8 0 0 1-1.1.2c-2.9-1.7-6.4-2.1-10.6-1.1a.8.8 0 1 1-.4-1.5c4.6-1 8.5-.6 11.8 1.4.4.2.5.7.3 1Zm1.1-2.6a1 1 0 0 1-1.3.3c-3.3-2-8.2-2.6-12-1.4a1 1 0 1 1-.6-1.9c4.4-1.3 9.8-.7 13.6 1.6.5.3.6.9.3 1.4Zm.1-2.7c-3.9-2.3-10.3-2.5-14-1.4a1.1 1.1 0 1 1-.6-2.1c4.3-1.3 11.4-1.1 15.8 1.6a1.1 1.1 0 0 1-1.2 1.9Z"/>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M3 4h2.6l1.7 8.8a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 7H7.4l-.4-2H3V4Zm6.5 13a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm7 0a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7.5 4.5 19.5 12l-12 7.5V4.5Z"/>
+    </symbol>
+    <symbol id="icon-printful" viewBox="0 0 36 36">
+      <path fill="#00AEEF" d="M18 3 4 30h8.5L18 19.2 18 3Z"/>
+      <path fill="#EC008C" d="M18 3 32 30h-8.5L18 19.2 18 3Z"/>
+      <path fill="#F5B800" d="M18 19.2 12.5 30h11L18 19.2Z"/>
+    </symbol>
+    <symbol id="icon-globe-ship" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="18" r="13"/>
+        <ellipse cx="18" cy="18" rx="6.2" ry="13"/>
+        <line x1="5.5" y1="14" x2="30.5" y2="14"/>
+        <line x1="5.5" y1="22" x2="30.5" y2="22"/>
+      </g>
+    </symbol>
+    <symbol id="icon-square" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M7 3h18a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm0 4v18h18V7H7Zm5 5h8v8h-8v-8Z"/>
+    </symbol>
+    <symbol id="icon-mastercard" viewBox="0 0 44 28">
+      <circle cx="16.5" cy="14" r="10" fill="#EB001B"/>
+      <circle cx="27.5" cy="14" r="10" fill="#F79E1B" fill-opacity="0.9"/>
+      <path fill="#FF5F00" d="M22 6.2a10 10 0 0 0 0 15.6 10 10 0 0 0 0-15.6Z"/>
+    </symbol>
+    <symbol id="icon-visa" viewBox="0 0 54 22">
+      <text x="27" y="17.5" text-anchor="middle" fill="currentColor" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="18" letter-spacing="0.5">VISA</text>
+    </symbol>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.7-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.3-.9-2.3-3.4ZM14.2 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z"/>
+    </symbol>
+    <symbol id="icon-google-g" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z"/>
+      <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22Z"/>
+      <path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.3 2 12s.4 3.2 1.1 4.6L6.4 14Z"/>
+      <path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C16.9 2.9 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1Z"/>
+    </symbol>
+    <symbol id="icon-clapper" viewBox="0 0 64 56">
+      <g fill="none" stroke="#F5B800" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M8 22h48v28H8z"/>
+        <path d="M8 22L54 8l3 9-46 14z"/>
+        <path d="M18 19l4-10M30 15l4-10M42 11l4-10"/>
+        <line x1="8" y1="32" x2="56" y2="32"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- BRICK 1: CLEAN STICKY HEADER WITH PROGRESSIVE RESPONSIVE HAMBURGER -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="brand-lockup" href="/" aria-label="The 48 Film Festival Home">
+        <span class="brand-lockup__the">THE</span>
+        <span class="brand-lockup__circle">48</span>
+        <span class="brand-lockup__sub">FILM<br>FESTIVAL</span>
+      </a>
+
+      <div class="site-header__right">
+        <!-- 6-Section Thin Navigation: About | Enter | Showcase | Support | Shop | News -->
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="site-nav__group">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/how-it-works/">Enter</a></li>
+            <li><a href="/showcase/">Showcase</a></li>
+            <li><a href="/sponsors/">Support</a></li>
+            <li><a href="/shop/">Shop</a></li>
+            <li><a class="nav-link--news" href="/blog/"><span class="news-dot" aria-hidden="true"></span>News</a></li>
+          </ul>
+        </nav>
+
+        <!-- Progressive Collapse Utility Rail (Folds First Into Hamburger Drawer) -->
+        <div class="header-utility-rail">
+          <ul class="header-socials" aria-label="Quick social links">
+            <li><a href="mailto:ben@the48filmfest.ca" aria-label="Email"><svg width="19" height="19" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg></a></li>
+            <li><a href="#" aria-label="Facebook"><svg width="19" height="19" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg width="19" height="19" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a></li>
+          </ul>
+
+          <div class="header-ctas">
+            <a class="header-pill header-pill--red" href="/#in-the-loop">In the Loop</a>
+            <a class="header-pill header-pill--gold" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
+          </div>
+        </div>
+
+        <!-- Always-Accessible Right Actions: Cart + Responsive Hamburger -->
+        <div class="header-persistent">
+          <a class="header-cart" href="/shop/" aria-label="Shopping Cart">
+            <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-cart"/></svg>
+          </a>
+          <button type="button" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-nav-toggle>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESPONSIVE SLIDE-DOWN NAVIGATION DRAWER -->
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden data-nav-drawer>
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-drawer__links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/how-it-works/">Enter</a></li>
+          <li><a href="/showcase/">Showcase</a></li>
+          <li><a href="/sponsors/">Support</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a class="nav-link--news" href="/blog/"><span class="news-dot" aria-hidden="true"></span>News</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer__actions">
+        <a class="header-pill header-pill--red" href="/#in-the-loop">In the Loop</a>
+        <a class="header-pill header-pill--gold" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
+      </div>
+
+      <ul class="mobile-drawer__socials" aria-label="Social links">
+        <li><a href="mailto:ben@the48filmfest.ca" aria-label="Email"><svg width="22" height="22" aria-hidden="true"><use href="#icon-email"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg width="22" height="22" aria-hidden="true"><use href="#icon-facebook"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg width="22" height="22" aria-hidden="true"><use href="#icon-instagram"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg width="22" height="22" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg width="22" height="22" aria-hidden="true"><use href="#icon-tiktok"/></svg></a></li>
+        <li><a href="#" aria-label="Spotify"><svg width="22" height="22" aria-hidden="true"><use href="#icon-spotify"/></svg></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- BRICK 2: MAIN CONTENT SECTOR -->
+  <main id="main-content" class="site-main stack">
+    {isPost ? (
+      <article class="post-article stack">
+        {title && (
+          <header class="post-article__header stack">
+            {category && <p class="mono-kicker text-red">{category}</p>}
+            <h1>{title}</h1>
+          </header>
+        )}
+
+        {resolvedImgSrc && (
+          <figure class="media-frame media-frame--16x9">
+            <img src={resolvedImgSrc} alt={title || 'The 48 Film Festival'} />
+          </figure>
+        )}
+
+        <div class="post-article__body stack">
+          <slot />
+        </div>
+
+        <aside class="post-cta-bar" aria-label="Next steps">
+          <div class="stack">
+            <p class="mono-kicker">READY FOR THE CLOCK?</p>
+            <a class="btn btn--primary" href="/how-it-works/">Enter The 48 →</a>
+          </div>
+          <div class="stack">
+            <p class="mono-kicker">FOR FILMMAKERS. BY FILMMAKERS.</p>
+            <a class="btn btn--ghost" href="/shop/">Shop Filmic Merch →</a>
+          </div>
+        </aside>
+      </article>
+    ) : (
+      <slot />
+    )}
+  </main>
+
+  <!-- BRICK 3 (OPTIONAL): ASIDE SECTOR -->
+  {showAside && (
+  <aside class="site-aside stack" aria-label="Festival Quick Facts">
+    <section class="plate-card stack">
+      <h2 class="mono-kicker text-gold">THE 48 // QUICK FACTS</h2>
+      <p>Est. 2014 in Winnipeg. 150+ Manitoba shorts and $25,000+ paid directly to Manitoba artists since 2021.</p>
+      <a class="btn btn--primary" href="/#in-the-loop">In the Loop</a>
+    </section>
+  </aside>
+  )}
+
+  <!-- BRICK 4: SYMMETRICAL 3-FRAME FOOTER + MINIMAL MUTED SITEMAP MICRO-BAR -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <!-- LEFT: NAVIGATE -->
+      <nav class="site-footer__frame site-footer__frame--nav" aria-label="Footer navigation">
+        <h2 class="footer-heading">Navigate</h2>
+        <ul class="site-footer__nav-grid">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/how-it-works/">Enter</a></li>
+          <li><a href="/showcase/">Showcase</a></li>
+          <li><a href="/sponsors/">Support</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a href="/blog/">News</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- CENTER: ENLARGED FULL-WIDTH BRAND CENTERPIECE -->
+      <div class="site-footer__frame site-footer__frame--brand">
+        <a class="brand-lockup brand-lockup--xl" href="/" aria-label="The 48 Film Festival Home">
+          <span class="brand-lockup__the">THE</span>
+          <span class="brand-lockup__circle">48</span>
+          <span class="brand-lockup__sub">FILM<br>FESTIVAL</span>
+        </a>
+        <a class="btn btn--kit footer-brand-download" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo Kit (.zip)</a>
+        <p class="site-footer__meta">
+          PRODUCED BY 10 MILLION SQUARES INC.<br>
+          WINNIPEG, MB • CANADA-WIDE<br>
+          EST. 2014 • © 2026 ALL RIGHTS RESERVED
+        </p>
+      </div>
+
+      <!-- RIGHT: CONNECT WITH THE 48 -->
+      <section class="site-footer__frame site-footer__frame--social" aria-labelledby="footer-connect-heading">
+        <h2 id="footer-connect-heading" class="footer-heading">Connect With The 48</h2>
+        <ul class="social-grid-3x2" aria-label="Social channels">
+          <li><a href="mailto:ben@the48filmfest.ca" aria-label="Email"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="TikTok"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-tiktok"/></svg></a></li>
+          <li><a href="#" aria-label="Spotify"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-spotify"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- MINIMAL, CENTERED, MUTED GRAY SITEMAP & LEGAL MICRO-BAR -->
+    <nav class="site-footer__legal" aria-label="Site utilities">
+      <a href="/sitemap/">Sitemap</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/#inclusion">Accessibility &amp; Inclusion</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/#10m-squares">10 Million Squares Inc.</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Privacy &amp; Contact</a>
+    </nav>
+  </footer>
+
+  <!-- Lightweight Progressive Interactivity: Hamburger Drawer, Canada Map, Zero-Jerk Board, & Lite YouTube Embeds -->
+  <script is:inline>
+    /* Responsive Hamburger Menu */
+    const toggleBtn = document.querySelector('[data-nav-toggle]');
+    const drawer = document.querySelector('[data-nav-drawer]');
+    if (toggleBtn && drawer) {
+      const setOpen = (open) => {
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.classList.toggle('is-open', open);
+        drawer.hidden = !open;
+      };
+      toggleBtn.addEventListener('click', () => setOpen(drawer.hidden));
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+      });
+    }
+
+    /* Interactive 13-Region Canada Map */
+    document.querySelectorAll('[data-canada-map]').forEach((wrap) => {
+      const titleEl = wrap.querySelector('[data-map-title]');
+      const descEl = wrap.querySelector('[data-map-desc]');
+      const provinces = wrap.querySelectorAll('.province');
+      const activate = (el) => {
+        provinces.forEach((p) => p.classList.remove('is-active'));
+        el.classList.add('is-active');
+        if (titleEl) titleEl.textContent = (el.dataset.name + ': ' + el.dataset.city).toUpperCase();
+        if (descEl) descEl.textContent = el.dataset.info;
+      };
+      provinces.forEach((p) => {
+        p.addEventListener('mouseenter', () => activate(p));
+        p.addEventListener('focus', () => activate(p));
+        p.addEventListener('click', () => activate(p));
+      });
+    });
+
+    /* Zero-Jerk 6-Seat Leadership & Board Showcase */
+    document.querySelectorAll('[data-board-showcase]').forEach((wrap) => {
+      const nameEl = wrap.querySelector('[data-board-name]');
+      const roleEl = wrap.querySelector('[data-board-role]');
+      const bioEl = wrap.querySelector('[data-board-bio]');
+      const buttons = wrap.querySelectorAll('[data-member-btn]');
+      const selectMember = (btn) => {
+        buttons.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        if (nameEl) nameEl.textContent = btn.dataset.name;
+        if (roleEl) roleEl.textContent = btn.dataset.role;
+        if (bioEl) bioEl.textContent = btn.dataset.bio;
+      };
+      buttons.forEach((b) => {
+        b.addEventListener('mouseenter', () => selectMember(b));
+        b.addEventListener('focus', () => selectMember(b));
+        b.addEventListener('click', () => selectMember(b));
+      });
+    });
+
+    /* Zero-Speed-Penalty Click-to-Play YouTube Facades */
+    document.querySelectorAll('[data-yt-card]').forEach((card) => {
+      const videoId = card.dataset.ytId;
+      const videoTitle = card.dataset.ytTitle || 'The 48 Film Festival Video';
+      const stage = card.querySelector('[data-yt-stage]');
+      const triggers = card.querySelectorAll('[data-yt-trigger]');
+      if (!videoId || !stage) return;
+
+      const mountPlayer = (e) => {
+        if (e) e.preventDefault();
+        if (stage.dataset.playing === 'true') return;
+        stage.dataset.playing = 'true';
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+        iframe.title = videoTitle;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.className = 'yt-embed-frame';
+        stage.innerHTML = '';
+        stage.appendChild(iframe);
+      };
+
+      triggers.forEach((btn) => btn.addEventListener('click', mountPlayer));
+    });
+  </script>
+</body>
+</html>

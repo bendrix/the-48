@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CanadaMap from '../components/CanadaMap.astro';
+---
+
+<Layout title={"About The 48: Leadership, Board, Volunteers & Canada-Wide Network"} description={"Someday kills more films than budgets ever will. Meet Founder Ben T. Williams, our board, volunteers, and Canada-wide network."} showAside={false}>
+<section class="cinema-hero cinema-hero--split" aria-labelledby="about-heading">
+  <div class="cinema-hero__bg">
+    <img src="/images/lens-switar-magenta.jpg" alt="Magenta vintage Switar cinema lens" fetchpriority="high">
+  </div>
+
+  <div class="cinema-hero__content hero-split-grid">
+    <div class="stack">
+      <p class="mono-kicker text-gold">EST. 2014 // WINNIPEG, MB • CANADA-WIDE 2020</p>
+      <h1 id="about-heading">
+        <span class="hero-line"><span class="text-red">About</span></span>
+        <span class="hero-line">The 48.</span>
+      </h1>
+      <div class="hero-underline" aria-hidden="true"></div>
+      <p class="hero-lead">"Someday" kills more films than budgets ever will. We built a fearless space for Manitoba and Canada-wide filmmakers to stop waiting for permission and claim the big screen.</p>
+      <nav class="action-cluster" aria-label="About Sections">
+        <a class="btn btn--primary" href="#team">Leadership &amp; Board</a>
+        <a class="btn btn--ghost" href="#volunteers">Volunteers &amp; Interns</a>
+        <a class="btn btn--ghost" href="#canada">Networks</a>
+        <a class="btn btn--ghost" href="#inclusion">Inclusion</a>
+      </nav>
+    </div>
+
+    <aside class="hero-feature-plate hero-doc-plate stack" aria-label="Festival Profile and Press Kit">
+      <div class="media-frame media-frame--16x9">
+        <img src="/images/lens-switar-blue.jpg" alt="Vintage Switar cinema lens craft" loading="eager">
+      </div>
+      <div class="hero-doc-plate__body stack">
+        <p class="mono-kicker text-gold">NO PERMISSION NEEDED // 10 MILLION SQUARES INC.</p>
+        <p class="text-muted">11+ years proving independent makers don't need gatekeepers—with $25,000+ paid directly to Manitoba artists since 2021 and 25+ Canada-wide partners standing behind the work.</p>
+        <div class="action-cluster">
+          <a class="btn btn--primary" href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Festival Dossier (PDF)</a>
+          <a class="btn btn--ghost" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ZERO-JERK 6-MEMBER LEADERSHIP & BOARD SHOWCASE -->
+<section id="team" class="stack" aria-labelledby="team-heading">
+  <h2 id="team-heading"><span class="text-gold">ABOUT US:</span> LEADERSHIP &amp; BOARD</h2>
+  <p class="hero-lead">Select or hover over any of our six leadership and board seats below. Fixed optical stage—zero layout shift.</p>
+
+  <div class="board-showcase" data-board-showcase>
+    <div class="board-spotlight" aria-live="polite">
+      <p class="mono-kicker text-gold" data-board-role>FOUNDER &amp; FESTIVAL DIRECTOR</p>
+      <h3 data-board-name>Ben T. Williams</h3>
+      <p class="text-muted" data-board-bio>Winnipeg creative technologist, filmmaker, and founder of 10 Million Squares Inc. Leading The 48 Film Challenge since 2014 and stewarding its Canada-wide partner network since 2020.</p>
+    </div>
+
+    <div class="board-roster" role="group" aria-label="Leadership and Board of Directors Roster">
+      <button type="button" class="board-member-btn is-active" aria-pressed="true" data-member-btn
+        data-name="Ben T. Williams"
+        data-role="FOUNDER &amp; FESTIVAL DIRECTOR"
+        data-bio="Winnipeg creative technologist, filmmaker, and founder of 10 Million Squares Inc. Leading The 48 Film Challenge since 2014 and stewarding its Canada-wide partner network since 2020.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Ben T. Williams</span>
+        <span class="board-member-btn__role">Founder &amp; Director</span>
+      </button>
+
+      <button type="button" class="board-member-btn" aria-pressed="false" data-member-btn
+        data-name="Board Member 1"
+        data-role="BOARD OF DIRECTORS"
+        data-bio="Board member profile, name, and bio will be updated here shortly.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Board Member 1</span>
+      </button>
+
+      <button type="button" class="board-member-btn" aria-pressed="false" data-member-btn
+        data-name="Board Member 2"
+        data-role="BOARD OF DIRECTORS"
+        data-bio="Board member profile, name, and bio will be updated here shortly.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Board Member 2</span>
+      </button>
+
+      <button type="button" class="board-member-btn" aria-pressed="false" data-member-btn
+        data-name="Board Member 3"
+        data-role="BOARD OF DIRECTORS"
+        data-bio="Board member profile, name, and bio will be updated here shortly.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Board Member 3</span>
+      </button>
+
+      <button type="button" class="board-member-btn" aria-pressed="false" data-member-btn
+        data-name="Board Member 4"
+        data-role="BOARD OF DIRECTORS"
+        data-bio="Board member profile, name, and bio will be updated here shortly.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Board Member 4</span>
+      </button>
+
+      <button type="button" class="board-member-btn" aria-pressed="false" data-member-btn
+        data-name="Board Member 5"
+        data-role="BOARD OF DIRECTORS"
+        data-bio="Board member profile, name, and bio will be updated here shortly.">
+        <svg class="board-avatar" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path fill="currentColor" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15H8Z"/></svg>
+        <span class="board-member-btn__name">Board Member 5</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEERS & INTERNS ROLL CALL -->
+<section id="volunteers" class="volunteers-block stack" aria-labelledby="volunteers-heading">
+  <div class="volunteers-block__header">
+    <div class="stack">
+      <p class="mono-kicker text-gold">CREW BEHIND THE CURTAIN // 30+ ANNUAL VOLUNTEERS</p>
+      <h2 id="volunteers-heading">Volunteers &amp; <span class="text-red">Interns</span></h2>
+      <p class="hero-lead">The 48 runs on the energy of dedicated Winnipeg volunteers and festival interns—from Friday 6 PM kickoff to Sunday cut intake and CCFM screening night.</p>
+    </div>
+    <a class="btn btn--primary" href="/#in-the-loop">Volunteer With Us →</a>
+  </div>
+
+  <div class="two-col-grid">
+    <article class="plate-card plate-card--gold-top stack">
+      <p class="mono-kicker text-gold">FESTIVAL VOLUNTEERS</p>
+      <ul class="credit-roster" aria-label="Festival Volunteers">
+        <li>Volunteer Name 01</li>
+        <li>Volunteer Name 02</li>
+        <li>Volunteer Name 03</li>
+        <li>Volunteer Name 04</li>
+        <li>Volunteer Name 05</li>
+        <li>Volunteer Name 06</li>
+      </ul>
+    </article>
+
+    <article class="plate-card plate-card--red-top stack">
+      <p class="mono-kicker text-red">FESTIVAL INTERNS</p>
+      <ul class="credit-roster" aria-label="Festival Interns">
+        <li>Intern Name 01</li>
+        <li>Intern Name 02</li>
+        <li>Intern Name 03</li>
+        <li>Intern Name 04</li>
+      </ul>
+      <p class="mono-kicker text-muted">Full volunteer &amp; intern roster updates and crew photography coming soon.</p>
+    </article>
+  </div>
+</section>
+
+<!-- MANITOBA NETWORK (LEFT) + CANADA-WIDE NETWORK (RIGHT) + COLLAGE UNDERNEATH -->
+<section id="canada" class="stack" aria-labelledby="canada-heading">
+  <div class="two-col-grid network-dual-grid">
+    <!-- LEFT: REGIONAL MANITOBA NETWORK -->
+    <div class="stack">
+      <h2 id="canada-heading"><span class="text-gold">MANITOBA</span> NETWORK</h2>
+      <article class="plate-card plate-card--gold-top plate-card--aligned">
+        <div class="stack">
+          <p class="mono-kicker text-gold">REGIONAL HUB // EST. 2014</p>
+          <h3>Winnipeg &amp; Gimli Ecosystem</h3>
+          <p>Manitoba is our home engine—hosting the annual CCFM Encore Screening &amp; Awards Ceremony and Gimli International Film Festival showcases, with 150+ Manitoba shorts produced and $25,000+ paid directly to Manitoba artists since 2021.</p>
+          <p class="text-muted"><strong>Backed by Manitoba's Entire Industry:</strong> Winnipeg Film Group (gear, space, rentals &amp; training) • Gimli International Film Festival • CCFM • Directors Guild of Canada (DGC) • ACTRA Manitoba &amp; production unions • National Screen Institute • Film Training Manitoba • On Screen Manitoba • Buffalo Gal Pictures • Manitoba Music • local schools, city permits, safety oversight, and 20+ Manitoba sponsors.</p>
+        </div>
+        <div class="card-cta-anchor">
+          <a class="btn btn--primary" href="/sponsors/">Support Manitoba Cinema →</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- RIGHT: NATIONAL CANADA-WIDE NETWORK -->
+    <div class="stack">
+      <h2><span class="text-gold">CANADA-WIDE</span> NETWORK</h2>
+      <div class="plate-card plate-card--red-top">
+        <CanadaMap />
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-WIDTH CANADA-WIDE CHALLENGES COLLAGE UNDERNEATH BOTH COLUMNS -->
+  <figure class="collage-banner">
+    <img src="/images/canada-challenges-collage.jpg" alt="Canada-wide 48-hour film challenge partner festivals collage" loading="lazy">
+    <figcaption class="collage-banner__cap">
+      <span class="mono-kicker text-gold">COAST-TO-COAST 48-HOUR FILMMAKING PARTNERS</span>
+      <a class="card-link" href="/#in-the-loop">Bring The 48 to Your City →</a>
+    </figcaption>
+  </figure>
+
+  <details class="faq-item">
+    <summary>View All 25+ Supporting Canada-Wide Film Organizations</summary>
+    <p>TIFF Bell Lightbox • Gimli International Film Festival • Winnipeg Film Group • National Screen Institute • ACTRA Manitoba • Film Training Manitoba • On Screen Manitoba • Buffalo Gal Pictures • Manitoba Music • Reelworld Film Festival • Run N Gun Vancouver • CSIF • CineVic • Dead North • Yukon Film Society • Saskatchewan Filmpool • New Brunswick Filmmakers' Co-op • Nickel Independent Film Festival • AFCOOP.</p>
+  </details>
+</section>
+
+<section id="inclusion" class="plate-card stack" aria-labelledby="inclusion-heading">
+  <h2 id="inclusion-heading">ABAR, DEI &amp; All-Languages Policy</h2>
+  <p>The 48 Film Festival is committed to Anti-Black, Anti-Indigenous Racism (ABAR), equity, and lowering barriers for independent filmmakers. Films are welcomed in all languages, including Indigenous languages, French, and English, with dedicated extra post-48-hour time granted specifically for subtitles.</p>
+</section>
+
+<section id="10m-squares" class="plate-card plate-card--gold-top stack" aria-labelledby="parent-heading">
+  <h2 id="parent-heading">Produced by 10 Million Squares Inc.</h2>
+  <p>The 48 Film Festival is produced by 10 Million Squares Inc. in Winnipeg, Manitoba, building independent cinema culture and artist-paid showcases Canada-wide.</p>
+</section>
+</Layout>

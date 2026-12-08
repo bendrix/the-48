@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const allPosts = await getCollection('posts');
+const publishedPosts = allPosts
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => {
+    const da = a.data.date ? a.data.date.getTime() : 0;
+    const db = b.data.date ? b.data.date.getTime() : 0;
+    return db - da;
+  });
+
+const resolveImg = (raw?: string) => {
+  if (!raw) return null;
+  const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
+  return prefixed.replaceAll(' ', '%20');
+};
+
+const leadPost = publishedPosts[0];
+const leadSrc = leadPost ? resolveImg(leadPost.data.cover || leadPost.data.image) : null;
+const morePosts = publishedPosts.slice(1);
+---
+
+<Layout
+  title={"Latest News | The 48 Film Festival"}
+  description={"Latest news, festival announcements, screening updates, and filmmaker spotlights from The 48 Film Festival."}
+  showAside={false}
+>
+<!-- TOP HERO SPLIT: LATEST NEWS HEADLINE (LEFT) + CLICKABLE 16:9 FEATURED STORY (RIGHT, ABOVE THE FOLD) -->
+<section class="cinema-hero cinema-hero--split" aria-labelledby="blog-heading">
+  <div class="cinema-hero__bg">
+    <img src="/images/faders-purple.jpg" alt="Late-night post-production audio mixing board" fetchpriority="high">
+  </div>
+
+  <div class="cinema-hero__content hero-split-grid">
+    <div class="stack">
+      <p class="mono-kicker text-gold">FESTIVAL NEWS &amp; FILMMAKER SPOTLIGHTS</p>
+      <h1 id="blog-heading">
+        <span class="hero-line">Latest</span>
+        <span class="hero-line"><span class="text-red">News.</span></span>
+      </h1>
+      <div class="hero-underline" aria-hidden="true"></div>
+      <p class="hero-lead">Before The 48, your vision stayed in the dark waiting for "someday." Now the spotlight is yours—announcements, screening dates, and the filmmakers making noise across Canada.</p>
+    </div>
+
+    {leadPost ? (
+      <a class="hero-news-card" href={`/posts/${leadPost.id}/`}>
+        <div class="media-frame media-frame--16x9">
+          {leadSrc ? (
+            <img src={leadSrc} alt={leadPost.data.title} loading="eager" />
+          ) : (
+            <img src="/images/48-crowd-2025.jpg" alt={leadPost.data.title} loading="eager" />
+          )}
+        </div>
+        <div class="hero-news-card__body stack">
+          <p class="mono-kicker text-red">{leadPost.data.category || 'LATEST NEWS'}</p>
+          <h2>{leadPost.data.title}</h2>
+          <span class="card-link">Read Full Story →</span>
+        </div>
+      </a>
+    ) : (
+      <a class="hero-news-card" href="/how-it-works/">
+        <div class="media-frame media-frame--16x9">
+          <img src="/images/48-crowd-2025.jpg" alt="The 48 Film Festival screening premiere" loading="eager">
+        </div>
+        <div class="hero-news-card__body stack">
+          <p class="mono-kicker text-red">LATEST NEWS // FEATURED STORY</p>
+          <h2>2026 Season Announcements &amp; Filmmaker Spotlights</h2>
+          <p class="text-muted">Publish your newest post inside Pages CMS and it automatically takes over this clickable 16:9 lead slot right at the top of the page.</p>
+          <span class="card-link">Read Full Story →</span>
+        </div>
+      </a>
+    )}
+  </div>
+</section>
+
+<!-- MORE NEWS GRID + FORWARD / BACK PAGINATION -->
+<section class="stack" aria-labelledby="archive-news-heading">
+  <h2 id="archive-news-heading">More <span class="text-gold">News</span></h2>
+
+  <div class="three-col-grid">
+    {morePosts.length > 0 ? (
+      morePosts.map((post) => {
+        const thumbSrc = resolveImg(post.data.cover || post.data.image);
+        const postUrl = `/posts/${post.id}/`;
+        return (
+          <article class="post-card">
+            {thumbSrc ? (
+              <a class="media-frame media-frame--16x9" href={postUrl}>
+                <img src={thumbSrc} alt={post.data.title} loading="lazy" />
+              </a>
+            ) : (
+              <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
+            )}
+            <h3 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h3>
+            <a class="card-link" href={postUrl}>Read Article →</a>
+          </article>
+        );
+      })
+    ) : (
+      <>
+        <article class="plate-card plate-card--gold-top plate-card--aligned">
+          <div class="stack">
+            <a class="media-frame media-frame--16x9" href="/showcase/">
+              <img src="/images/community-reel-still.jpg" alt="Made by 48 Filmmakers" loading="lazy">
+            </a>
+            <p class="mono-kicker text-gold">COMMUNITY</p>
+            <h3>Made By 48 Filmmakers: Launch Reel</h3>
+          </div>
+          <div class="card-cta-anchor">
+            <a class="card-link" href="/showcase/">Watch on Showcase →</a>
+          </div>
+        </article>
+
+        <article class="plate-card plate-card--gold-top plate-card--aligned">
+          <div class="stack">
+            <a class="media-frame media-frame--16x9" href="/sponsors/">
+              <img src="/images/lenses-copper.jpg" alt="Manitoba Independent Cinema Sponsors" loading="lazy">
+            </a>
+            <p class="mono-kicker text-gold">SUPPORT</p>
+            <h3>$25,000+ Paid Directly to MB Artists</h3>
+          </div>
+          <div class="card-cta-anchor">
+            <a class="card-link" href="/sponsors/">Explore Support Tiers →</a>
+          </div>
+        </article>
+
+        <article class="plate-card plate-card--gold-top plate-card--aligned">
+          <div class="stack">
+            <a class="media-frame media-frame--16x9" href="/shop/">
+              <img src="/images/merch-banner-triptych.jpg" alt="Authentic Filmic Merch" loading="lazy">
+            </a>
+            <p class="mono-kicker text-gold">FILMIC MERCH</p>
+            <h3>Authentic Filmic Merch: New Drops</h3>
+          </div>
+          <div class="card-cta-anchor">
+            <a class="card-link" href="/shop/">Explore Shop →</a>
+          </div>
+        </article>
+      </>
+    )}
+  </div>
+
+  <!-- FORWARD / BACK NEWS PAGINATION -->
+  <nav class="news-pagination" aria-label="News pagination">
+    <span class="btn btn--ghost news-pagination__btn is-disabled" aria-disabled="true">← Newer News</span>
+    <span class="mono-kicker text-gold">PAGE 01 // NEWS ARCHIVE</span>
+    <a class="btn btn--ghost news-pagination__btn" href="/showcase/">Filmmaker Voices →</a>
+  </nav>
+</section>
+</Layout>

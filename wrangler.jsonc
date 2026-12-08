@@ -1,0 +1,8 @@
+{
+  // Ready for Cloudflare Workers with Static Assets (works alongside Cloudflare Pages)
+  "name": "the-48-film-festival",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}

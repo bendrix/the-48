@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CanadaMap from '../components/CanadaMap.astro';
+---
+
+<Layout title={"The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!"} showAside={false}>
+<!-- SINGLE FULL-BLEED CINEMA HERO -->
+<section class="cinema-hero cinema-hero--home" aria-labelledby="hero-heading">
+  <div class="cinema-hero__bg">
+    <img src="/images/48-crowd-2025.jpg" alt="Packed cinema audience at The 48 Film Festival screening at Gimli International Film Festival" fetchpriority="high">
+  </div>
+
+  <div class="cinema-hero__content stack">
+    <h1 id="hero-heading">
+      <span class="hero-line"><span class="text-red">No</span> Permission!</span>
+      <span class="hero-line"><span class="text-red">No</span> Excuses!</span>
+      <span class="hero-line"><span class="text-red">You</span> Have 48 Hours!</span>
+    </h1>
+    <div class="hero-underline" aria-hidden="true"></div>
+    <p class="hero-lead">Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere on a real cinema screen. A Canada-wide film challenge, born in Winnipeg.</p>
+    <div class="action-cluster">
+      <a class="btn btn--primary" href="/how-it-works/">Enter The 48 →</a>
+      <a class="btn btn--ghost" href="/showcase/">Showcase &amp; Alumni →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6-COL CLICKABLE PROOF BAR -->
+<section class="proof-bar" aria-label="Festival Impact and Support">
+  <a class="proof-cell" href="/about/">
+    <span class="proof-cell__num">EST. 2014</span>
+    <span class="proof-cell__sub">MB Roots<br>Canada-Wide 2020</span>
+    <span class="proof-cell__pop">Over a decade of independent 48-hour filmmaking rooted in Winnipeg and expanding Canada-wide since 2020.</span>
+  </a>
+
+  <a class="proof-cell" href="/showcase/">
+    <span class="proof-cell__num">150+</span>
+    <span class="proof-cell__sub">Manitoba Shorts<br>Since 2021</span>
+    <span class="proof-cell__pop">More than 150 original Manitoba short films written, shot, cut, and screened since 2021 alone.</span>
+  </a>
+
+  <a class="proof-cell" href="/sponsors/">
+    <span class="proof-cell__num">$25,000+</span>
+    <span class="proof-cell__sub">Paid Directly<br>To MB Artists</span>
+    <span class="proof-cell__pop">Real honorariums, screening fees, and direct artist pay invested back into Manitoba filmmakers and crew.</span>
+  </a>
+
+  <a class="proof-cell" href="/showcase/">
+    <span class="proof-cell__num">550+</span>
+    <span class="proof-cell__sub">Manitoba Attendees<br>2025 Screenings</span>
+    <span class="proof-cell__pop">Packed theatres at CCFM Winnipeg and Gimli International Film Festival cheering on local cinema.</span>
+  </a>
+
+  <a class="proof-cell" href="/about/#canada">
+    <span class="proof-cell__num">25+</span>
+    <span class="proof-cell__sub">Canada-Wide Partners<br>View Network →</span>
+    <span class="proof-cell__pop">Supported by 25+ Canadian film co-ops and festivals across Canada, including TIFF Bell Lightbox.</span>
+  </a>
+
+  <a class="proof-cell proof-cell--sponsor" href="/sponsors/">
+    <span class="proof-cell__num">SUPPORT</span>
+    <span class="proof-cell__sub">Sponsor, Donate<br>Or Volunteer →</span>
+    <span class="proof-cell__pop">In-kind partnerships, open community donations, volunteer crew roles, and sponsorship tiers starting at $50.</span>
+  </a>
+</section>
+
+<!-- NAOLI-ALIGNED SPLIT: THE 48 FILM CHALLENGE + UNIFIED CANADA-WIDE NETWORK MAP -->
+<section class="challenge-network-split" aria-label="The 48 Film Challenge and Canada-Wide Network">
+  <div class="challenge-panel stack">
+    <div class="challenge-header">
+      <h2><span class="text-gold">THE 48</span> FILM CHALLENGE</h2>
+      <svg width="52" height="46" aria-hidden="true" focusable="false"><use href="#icon-clapper"/></svg>
+    </div>
+
+    <div class="challenge-steps">
+      <a class="challenge-step challenge-step--1" href="/how-it-works/">
+        <span class="challenge-step__title"><span class="text-gold">1 //</span> Friday Kickoff: Starts 6 PM</span>
+        <span class="challenge-step__cta">Enter The 48 →</span>
+      </a>
+      <a class="challenge-step challenge-step--2" href="/how-it-works/">
+        <span class="challenge-step__title"><span class="text-gold">2 //</span> Saturday Production</span>
+        <span class="challenge-step__cta">How It Works →</span>
+      </a>
+      <a class="challenge-step challenge-step--3" href="/how-it-works/">
+        <span class="challenge-step__title"><span class="text-gold">3 //</span> Sunday Submission: Ends 6 PM</span>
+        <span class="challenge-step__cta">In the Loop →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="network-panel">
+    <CanadaMap />
+  </div>
+</section>
+
+<!-- UNIVERSAL "GET IN THE LOOP" CONNECTION HUB (FILMMAKERS, VOLUNTEERS, SPONSORS & FANS) -->
+<section id="in-the-loop" class="launch-strip" aria-labelledby="in-the-loop-heading">
+  <div class="launch-strip__copy stack">
+    <p class="mono-kicker text-gold">CONNECT DIRECTLY // NO SOCIAL ALGORITHM IN THE WAY</p>
+    <h2 id="in-the-loop-heading">Get <span class="text-red">In The Loop.</span></h2>
+    <p class="text-muted">Ready to enter a film, volunteer your time, back Manitoba cinema as a sponsor, or hear when the next screening drops? Pick your lane and connect directly with The 48.</p>
+  </div>
+
+  <form class="loop-form" action="#" method="post">
+    <div class="loop-form__row">
+      <label class="sr-only" for="loop-name">Your name</label>
+      <input id="loop-name" name="name" type="text" placeholder="Your name" required>
+      <label class="sr-only" for="loop-email">Email address</label>
+      <input id="loop-email" name="email" type="email" placeholder="Your email address" required>
+    </div>
+
+    <div class="loop-form__row">
+      <label class="sr-only" for="loop-role">How do you want to be part of The 48?</label>
+      <select id="loop-role" name="role" required>
+        <option value="">How do you want to get involved?</option>
+        <option value="filmmaker">Filmmaker — I want to Enter The 48</option>
+        <option value="volunteer">Volunteer / Intern — I want to donate my time</option>
+        <option value="sponsor">Sponsor / Partner — I want to back The 48</option>
+        <option value="community">Film Lover — Keep me in the loop on screenings &amp; news</option>
+      </select>
+      <button class="btn btn--primary" type="submit">Get In The Loop →</button>
+    </div>
+
+    <label class="sr-only" for="loop-note">Optional note</label>
+    <input id="loop-note" name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)">
+  </form>
+</section>
+</Layout>
