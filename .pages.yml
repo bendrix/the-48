@@ -34,9 +34,9 @@ content:
         label: Cover Image
         type: image
       - name: draft
-        label: Draft Mode
+        label: Draft Mode (turn ON to hide from live site)
         type: boolean
-        default: true
+        default: false
       - name: body
         label: Body Copy
         type: rich-text
