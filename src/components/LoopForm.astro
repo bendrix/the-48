@@ -55,14 +55,14 @@ const PROVINCES = [
     <>
       <div class="loop-form__row">
         <label class="sr-only" for={`${idPrefix}-name`}>Your name</label>
-        <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" required />
+        <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
         <label class="sr-only" for={`${idPrefix}-email`}>Email address</label>
-        <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" required />
+        <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required />
       </div>
 
       <div class="loop-form__row">
         <label class="sr-only" for={`${idPrefix}-role`}>How do you want to get involved?</label>
-        <select id={`${idPrefix}-role`} name="role" required>
+        <select id={`${idPrefix}-role`} name="role" aria-label="How do you want to get involved?" required>
           <option value="">How do you want to get involved?</option>
           {ROLES.map((r) => (
             <option value={r.key}>{r.label}</option>
@@ -70,7 +70,7 @@ const PROVINCES = [
         </select>
 
         <label class="sr-only" for={`${idPrefix}-province`}>Where are you located?</label>
-        <select id={`${idPrefix}-province`} name="province" required>
+        <select id={`${idPrefix}-province`} name="province" aria-label="Where are you located?" required>
           <option value="">Where are you located?</option>
           {PROVINCES.map((prov) => (
             <option value={prov}>{prov}</option>
@@ -79,7 +79,7 @@ const PROVINCES = [
       </div>
 
       <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
-      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)" />
+      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)" aria-label="Optional note" />
 
       <!-- Bottom Row: Canadian CASL Express Opt-In + Gold Submit Button -->
       <div class="loop-form__footer">
@@ -95,25 +95,25 @@ const PROVINCES = [
   ) : (
     <>
       <label class="sr-only" for={`${idPrefix}-name`}>Your name</label>
-      <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" required />
+      <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
       <label class="sr-only" for={`${idPrefix}-email`}>Email address</label>
-      <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" required />
+      <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required />
       <label class="sr-only" for={`${idPrefix}-role`}>How do you want to get involved?</label>
-      <select id={`${idPrefix}-role`} name="role" required>
+      <select id={`${idPrefix}-role`} name="role" aria-label="How do you want to get involved?" required>
         <option value="">How do you want to get involved?</option>
         {ROLES.map((r) => (
           <option value={r.key}>{r.label}</option>
         ))}
       </select>
       <label class="sr-only" for={`${idPrefix}-province`}>Where are you located?</label>
-      <select id={`${idPrefix}-province`} name="province" required>
+      <select id={`${idPrefix}-province`} name="province" aria-label="Where are you located?" required>
         <option value="">Where are you located?</option>
         {PROVINCES.map((prov) => (
           <option value={prov}>{prov}</option>
         ))}
       </select>
       <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
-      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note (optional)" />
+      <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note (optional)" aria-label="Optional note" />
 
       <label class="loop-consent" for={`${idPrefix}-casl`}>
         <input id={`${idPrefix}-casl`} name="caslConsent" type="checkbox" required />

@@ -1,7 +1,7 @@
 {
   "name": "the-48-film-festival",
   "type": "module",
-  "version": "19.0.0",
+  "version": "21.0.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.0",
-    "astro": "^5.16.0"
+    "astro": "^5.16.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource/inter": "^5.2.0"
   }
 }

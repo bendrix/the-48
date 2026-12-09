@@ -53,9 +53,9 @@
         <button type="button" class="btn btn--ghost js-donate-preset" data-amount="150">$150</button>
         <button type="button" class="btn btn--ghost js-donate-preset" data-amount="250">$250</button>
       </div>
-      <label class="checkout-field">
+      <label class="checkout-field" for="donation-amount-input">
         <span class="mono-kicker">Amount (CAD)</span>
-        <input id="donation-amount-input" type="number" min="1" step="1" value="50" />
+        <input id="donation-amount-input" type="number" min="1" step="1" value="50" aria-label="Support amount in CAD" />
       </label>
     </div>
 
@@ -65,32 +65,47 @@
       <p class="mono-kicker text-gold">YOUR DETAILS</p>
 
       <div class="checkout-row">
-        <label class="checkout-field">
+        <label class="checkout-field" for="chk-name">
           <span class="sr-only">Full name</span>
-          <input id="chk-name" name="name" type="text" placeholder="Full name" required />
+          <input id="chk-name" name="name" type="text" placeholder="Full name" aria-label="Full name" required />
         </label>
-        <label class="checkout-field">
+        <label class="checkout-field" for="chk-email">
           <span class="sr-only">Email for receipt</span>
-          <input id="chk-email" name="email" type="email" placeholder="Email for receipt" required />
+          <input id="chk-email" name="email" type="email" placeholder="Email for receipt" aria-label="Email for receipt" required />
         </label>
       </div>
 
       <!-- Shipping fields (shown only for Merch) -->
       <div id="chk-shipping-fields" class="stack">
         <p class="mono-kicker text-gold">SHIPPING ADDRESS (WORLDWIDE INCLUDED)</p>
-        <input id="chk-addr1" name="address1" type="text" placeholder="Street address" />
-        <div class="checkout-row">
-          <input id="chk-city" name="city" type="text" placeholder="City (e.g., Winnipeg)" />
-          <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB)" />
+        <div class="checkout-field">
+          <label class="sr-only" for="chk-addr1">Street address</label>
+          <input id="chk-addr1" name="address1" type="text" placeholder="Street address" aria-label="Street address" autocomplete="street-address" />
         </div>
         <div class="checkout-row">
-          <input id="chk-zip" name="zip" type="text" placeholder="Postal / ZIP code" />
-          <select id="chk-country" name="countryCode">
-            <option value="CA" selected>Canada (CA)</option>
-            <option value="US">United States (US)</option>
-            <option value="GB">United Kingdom (GB)</option>
-            <option value="AU">Australia (AU)</option>
-          </select>
+          <div class="checkout-field">
+            <label class="sr-only" for="chk-city">City</label>
+            <input id="chk-city" name="city" type="text" placeholder="City (e.g., Winnipeg)" aria-label="City" autocomplete="address-level2" />
+          </div>
+          <div class="checkout-field">
+            <label class="sr-only" for="chk-state">Province or State</label>
+            <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB)" aria-label="Province or State" autocomplete="address-level1" />
+          </div>
+        </div>
+        <div class="checkout-row">
+          <div class="checkout-field">
+            <label class="sr-only" for="chk-zip">Postal or ZIP code</label>
+            <input id="chk-zip" name="zip" type="text" placeholder="Postal / ZIP code" aria-label="Postal or ZIP code" autocomplete="postal-code" />
+          </div>
+          <div class="checkout-field">
+            <label class="sr-only" for="chk-country">Country</label>
+            <select id="chk-country" name="countryCode" aria-label="Country" autocomplete="country">
+              <option value="CA" selected>Canada (CA)</option>
+              <option value="US">United States (US)</option>
+              <option value="GB">United Kingdom (GB)</option>
+              <option value="AU">Australia (AU)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -149,9 +164,9 @@
           <div id="vm-swatches" class="swatch-row" role="radiogroup" aria-label="Choose color"></div>
         </div>
 
-        <label class="checkout-field">
+        <label class="checkout-field" for="vm-variant-select">
           <span class="mono-kicker">Select Size / Option</span>
-          <select id="vm-variant-select"></select>
+          <select id="vm-variant-select" aria-label="Select Size or Option"></select>
         </label>
         <button type="button" id="vm-add-btn" class="btn btn--primary" style="inline-size:100%;">
           Add to Cart →

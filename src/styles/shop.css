@@ -9,6 +9,10 @@
   .merch-stage::before {
     content: ""; position: absolute; inset: -24px; z-index: -2;
     background: url("/images/filmstrip-teal.jpg") center / cover no-repeat;
+    background-image: image-set(
+      url("/images/filmstrip-teal.webp") type("image/webp"),
+      url("/images/filmstrip-teal.jpg") type("image/jpeg")
+    );
     filter: blur(10px) saturate(1.1); opacity: 0.42;
   }
   .merch-stage::after {

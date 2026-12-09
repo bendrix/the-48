@@ -1,4 +1,12 @@
 ---
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import barlow800Woff2 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import '../styles/style.css';
 import CartDrawer from '../components/CartDrawer.astro';
 
@@ -64,9 +72,8 @@ const ogImageUrl = resolvedImgSrc
   <meta name="twitter:title" content={pageTitle}>
   <meta name="twitter:description" content={pageDescription}>
   <meta name="twitter:image" content={ogImageUrl}>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href={barlow800Woff2} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={inter400Woff2} as="font" type="font/woff2" crossorigin>
 </head>
 <body class="site-grid">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -318,9 +325,7 @@ const ogImageUrl = resolvedImgSrc
     <!-- MINIMAL, CENTERED, MUTED GRAY SITEMAP, PRIVACY & MANITOBA AMA MICRO-BAR -->
     <nav class="site-footer__legal" aria-label="Site utilities">
       <a href="/sitemap/">Sitemap</a>
-      <span aria-hidden="true">·</span>
       <a href="/privacy/">Privacy Policy</a>
-      <span aria-hidden="true">·</span>
       <a href="/contact/">Alternate Formats Available Upon Request (AMA)</a>
     </nav>
   </footer>
