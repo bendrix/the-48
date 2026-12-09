@@ -2821,6 +2821,23 @@
     margin-block-end: 0;
   }
 
+
+  /* ========================================================================
+     v26 UNIFORM 44PX HEADER CONTROLS (ZERO SIZE JUMP ON RESIZE)
+     ======================================================================== */
+  .header-socials a,
+  .header-cart,
+  .nav-toggle {
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  .header-pill {
+    block-size: 44px;
+    min-block-size: 44px;
+  }
+
 }
 
 @layer utilities {
