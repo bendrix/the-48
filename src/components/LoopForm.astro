@@ -10,6 +10,31 @@ const {
   sourcePage = 'homepage',
   variant = 'homepage',
 } = Astro.props;
+
+const ROLES = [
+  { key: 'filmmaker', label: 'Filmmaker — I want to Enter The 48' },
+  { key: 'volunteer', label: 'Volunteer / Intern — I want to donate my time' },
+  { key: 'sponsor', label: 'Sponsor / Partner — I want to back The 48' },
+  { key: 'community', label: 'Film Lover — Screenings & News' },
+  { key: 'inquiry', label: 'General Inquiry — Questions, Press & Merch' },
+];
+
+const PROVINCES = [
+  'Manitoba',
+  'Alberta',
+  'British Columbia',
+  'New Brunswick',
+  'Newfoundland and Labrador',
+  'Northwest Territories',
+  'Nova Scotia',
+  'Nunavut',
+  'Ontario',
+  'Prince Edward Island',
+  'Quebec',
+  'Saskatchewan',
+  'Yukon',
+  'Outside Canada (International)',
+];
 ---
 
 <form
@@ -36,19 +61,36 @@ const {
       </div>
 
       <div class="loop-form__row">
-        <label class="sr-only" for={`${idPrefix}-role`}>How do you want to be part of The 48?</label>
+        <label class="sr-only" for={`${idPrefix}-role`}>How do you want to get involved?</label>
         <select id={`${idPrefix}-role`} name="role" required>
           <option value="">How do you want to get involved?</option>
-          <option value="filmmaker">Filmmaker — I want to Enter The 48</option>
-          <option value="volunteer">Volunteer / Intern — I want to donate my time</option>
-          <option value="sponsor">Sponsor / Partner — I want to back The 48</option>
-          <option value="community">Film Lover — Keep me in the loop on screenings &amp; news</option>
+          {ROLES.map((r) => (
+            <option value={r.key}>{r.label}</option>
+          ))}
         </select>
-        <button class="btn btn--primary" type="submit">Get In The Loop →</button>
+
+        <label class="sr-only" for={`${idPrefix}-province`}>Where are you located?</label>
+        <select id={`${idPrefix}-province`} name="province" required>
+          <option value="">Where are you located?</option>
+          {PROVINCES.map((prov) => (
+            <option value={prov}>{prov}</option>
+          ))}
+        </select>
       </div>
 
       <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
       <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note — crew role, sponsorship idea, or question (optional)" />
+
+      <!-- Bottom Row: Canadian CASL Express Opt-In + Gold Submit Button -->
+      <div class="loop-form__footer">
+        <label class="loop-consent" for={`${idPrefix}-casl`}>
+          <input id={`${idPrefix}-casl`} name="caslConsent" type="checkbox" required />
+          <span>
+            Yes, send me updates from <strong>The 48 Film Festival</strong> (produced by 10 Million Squares Inc., Winnipeg, MB). You can unsubscribe in one click anytime.
+          </span>
+        </label>
+        <button class="btn btn--primary" type="submit">Get In The Loop →</button>
+      </div>
     </>
   ) : (
     <>
@@ -56,26 +98,33 @@ const {
       <input id={`${idPrefix}-name`} name="name" type="text" placeholder="Your name" required />
       <label class="sr-only" for={`${idPrefix}-email`}>Email address</label>
       <input id={`${idPrefix}-email`} name="email" type="email" placeholder="Your email address" required />
-      <label class="sr-only" for={`${idPrefix}-role`}>Role</label>
+      <label class="sr-only" for={`${idPrefix}-role`}>How do you want to get involved?</label>
       <select id={`${idPrefix}-role`} name="role" required>
-        <option value="filmmaker">Filmmaker — Enter The 48</option>
-        <option value="volunteer">Volunteer / Crew Support</option>
-        <option value="sponsor">Sponsor / Industry Partner</option>
-        <option value="community">Film Lover — Screenings &amp; News</option>
+        <option value="">How do you want to get involved?</option>
+        {ROLES.map((r) => (
+          <option value={r.key}>{r.label}</option>
+        ))}
+      </select>
+      <label class="sr-only" for={`${idPrefix}-province`}>Where are you located?</label>
+      <select id={`${idPrefix}-province`} name="province" required>
+        <option value="">Where are you located?</option>
+        {PROVINCES.map((prov) => (
+          <option value={prov}>{prov}</option>
+        ))}
       </select>
       <label class="sr-only" for={`${idPrefix}-note`}>Optional note</label>
       <input id={`${idPrefix}-note`} name="note" type="text" placeholder="Quick note (optional)" />
+
+      <label class="loop-consent" for={`${idPrefix}-casl`}>
+        <input id={`${idPrefix}-casl`} name="caslConsent" type="checkbox" required />
+        <span>
+          Yes, send me updates from <strong>The 48 Film Festival</strong> (produced by 10 Million Squares Inc., Winnipeg, MB). You can unsubscribe in one click anytime.
+        </span>
+      </label>
+
       <button class="btn btn--primary" type="submit">Get In The Loop →</button>
     </>
   )}
-
-  <!-- Canadian CASL Express Opt-In Checkbox (Unchecked by default) -->
-  <label class="loop-consent" for={`${idPrefix}-casl`}>
-    <input id={`${idPrefix}-casl`} name="caslConsent" type="checkbox" required />
-    <span>
-      Yes, send me updates from <strong>The 48 Film Festival</strong> (produced by 10 Million Squares Inc., Winnipeg, MB). You can unsubscribe in one click anytime.
-    </span>
-  </label>
 
   <p class="loop-status" role="status" aria-live="polite" hidden></p>
 </form>
@@ -83,6 +132,70 @@ const {
 <script is:inline>
   if (!window.__the48LoopBound) {
     window.__the48LoopBound = true;
+
+    function ensureLoopModal() {
+      let modal = document.getElementById('the48-loop-modal');
+      if (modal) return modal;
+
+      modal = document.createElement('div');
+      modal.id = 'the48-loop-modal';
+      modal.className = 'loop-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'loop-modal-title');
+      modal.hidden = true;
+      modal.innerHTML = `
+        <div class="loop-modal__card">
+          <button type="button" class="loop-modal__close" id="loop-modal-close" aria-label="Close confirmation">✕</button>
+          <p class="mono-kicker text-gold">THE 48 FILM FESTIVAL // CONFIRMED</p>
+          <h2 id="loop-modal-title">You're <span class="text-red">in the Loop!</span></h2>
+          <p class="loop-modal__lead" id="loop-modal-msg">Your details have been received by The 48 Film Festival.</p>
+          <div class="loop-modal__meta" id="loop-modal-meta"></div>
+          <div class="loop-modal__actions">
+            <button type="button" class="btn btn--primary" id="loop-modal-done">Back to The 48 →</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const closeModal = () => {
+        modal.hidden = true;
+      };
+      modal.querySelector('#loop-modal-close').addEventListener('click', closeModal);
+      modal.querySelector('#loop-modal-done').addEventListener('click', closeModal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      return modal;
+    }
+
+    function openLoopModal(info) {
+      const modal = ensureLoopModal();
+      const msgEl = modal.querySelector('#loop-modal-msg');
+      const metaEl = modal.querySelector('#loop-modal-meta');
+      const firstName = String(info.name || '').trim().split(/\s+/)[0] || '';
+
+      if (msgEl) {
+        msgEl.textContent = firstName
+          ? `Thanks, ${firstName}! Your details have been received by The 48 Film Festival. Watch your inbox for updates.`
+          : "Your details have been received by The 48 Film Festival. Watch your inbox for updates.";
+      }
+      if (metaEl) {
+        const parts = [];
+        if (info.role) parts.push(`<span><strong>Role:</strong> ${info.role}</span>`);
+        if (info.province) parts.push(`<span><strong>Location:</strong> ${info.province}</span>`);
+        metaEl.innerHTML = parts.join('');
+        metaEl.hidden = parts.length === 0;
+      }
+      modal.hidden = false;
+      const doneBtn = modal.querySelector('#loop-modal-done');
+      if (doneBtn) doneBtn.focus();
+    }
+
     document.addEventListener('submit', async (e) => {
       const form = e.target;
       if (!form || !form.classList || !form.classList.contains('js-loop-form')) return;
@@ -107,6 +220,7 @@ const {
           name: fd.get('name') || '',
           email: fd.get('email') || '',
           role: fd.get('role') || '',
+          province: fd.get('province') || '',
           note: fd.get('note') || '',
           caslConsent: fd.get('caslConsent') === 'on',
           website: fd.get('website') || '',
@@ -120,16 +234,17 @@ const {
         });
         const data = await res.json();
 
-        if (statusEl) {
+        if (res.ok && data.ok) {
+          form.reset();
+          openLoopModal({
+            name: data.name || payload.name,
+            role: data.role || payload.role,
+            province: data.province || payload.province,
+          });
+        } else if (statusEl) {
           statusEl.hidden = false;
-          if (res.ok && data.ok) {
-            statusEl.textContent = data.message || "You're in the loop!";
-            statusEl.classList.add('loop-status--ok');
-            form.reset();
-          } else {
-            statusEl.textContent = data.error || 'Please check all required fields and try again.';
-            statusEl.classList.add('loop-status--err');
-          }
+          statusEl.textContent = data.error || 'Please check all required fields and try again.';
+          statusEl.classList.add('loop-status--err');
         }
       } catch (err) {
         if (statusEl) {

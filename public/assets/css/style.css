@@ -2325,6 +2325,112 @@
     color: var(--accent-48-gold);
   }
 
+
+  /* ========================================================================
+     v16 GET IN THE LOOP: BOTTOM CHECKBOX + BUTTON ROW & CONFIRMATION POP-UP
+     ======================================================================== */
+  .loop-form__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: center;
+    margin-block-start: 0.15rem;
+  }
+  @media (min-width: 42rem) {
+    .loop-form__footer {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.15rem;
+    }
+  }
+  .loop-form__footer .loop-consent {
+    margin-block-start: 0;
+  }
+  .loop-form__footer .btn {
+    white-space: nowrap;
+    min-block-size: 46px;
+    padding-inline: 1.45rem;
+  }
+  @media (max-width: 41.99rem) {
+    .loop-form__footer .btn {
+      inline-size: 100%;
+    }
+  }
+
+  /* Shop-Style Dimmed Confirmation Pop-Up Modal */
+  .loop-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 380;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: rgba(4, 4, 8, 0.86);
+    backdrop-filter: blur(6px);
+  }
+  .loop-modal[hidden] {
+    display: none;
+  }
+  .loop-modal__card {
+    position: relative;
+    inline-size: min(100%, 34rem);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    background: #0c0c12;
+    border: 1px solid var(--accent-48-gold);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    display: grid;
+    gap: 1rem;
+  }
+  .loop-modal__close {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    inline-size: 38px;
+    block-size: 38px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--surface-plate);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .loop-modal__close:hover {
+    border-color: var(--accent-48-gold);
+    color: var(--accent-48-gold);
+  }
+  .loop-modal__card h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    line-height: 1;
+    padding-inline-end: 2.25rem;
+  }
+  .loop-modal__lead {
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .loop-modal__meta {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.9rem 1.05rem;
+    background: var(--surface-plate);
+    border: 1px solid var(--border-hairline);
+    border-inline-start: 3px solid var(--accent-48-gold);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-secondary);
+  }
+  .loop-modal__meta strong {
+    color: var(--accent-48-gold);
+    text-transform: uppercase;
+  }
+  .loop-modal__actions {
+    display: flex;
+    justify-content: flex-start;
+    padding-block-start: 0.35rem;
+  }
+
 }
 
 @layer utilities {
