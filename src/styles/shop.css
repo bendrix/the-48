@@ -1,0 +1,205 @@
+/* Shop-only styles (imported exclusively on src/pages/shop.astro) */
+@layer components {
+  /* BLURRED FILMSTRIP MERCH STAGE */
+  .merch-stage {
+    position: relative; overflow: hidden;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--gutter-page);
+    border-block: 1px solid var(--border-hairline); isolation: isolate;
+  }
+  .merch-stage::before {
+    content: ""; position: absolute; inset: -24px; z-index: -2;
+    background: url("/images/filmstrip-teal.jpg") center / cover no-repeat;
+    filter: blur(10px) saturate(1.1); opacity: 0.42;
+  }
+  .merch-stage::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(8, 8, 12, 0.78) 0%, rgba(8, 8, 12, 0.65) 50%, rgba(8, 8, 12, 0.88) 100%);
+  }
+
+  .merch-stage > * { inline-size: 100%; max-inline-size: var(--content-max); margin-inline: auto; }
+
+  .merch-spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-brick); }
+  @media (min-width: 56rem) {
+    .merch-spread { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .merch-spread__anchor { grid-row: span 2; }
+  }
+
+  .merch-card {
+    display: grid; grid-template-rows: 1fr auto;
+    background: rgba(18, 18, 25, 0.92); border: 1px solid var(--border-hairline);
+    text-decoration: none; color: var(--ink-primary);
+    transition: border-color 180ms ease;
+  }
+  .merch-card:hover { border-color: var(--accent-48-gold); }
+
+  .merch-card__img {
+    position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--surface-void);
+  }
+  .merch-spread__anchor .merch-card__img { aspect-ratio: auto; block-size: 100%; min-block-size: 22rem; }
+  .merch-card__img img {
+    inline-size: 100%; block-size: 100%; object-fit: cover;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .merch-card:hover .merch-card__img img { transform: scale(1.03); }
+
+  .merch-card__img::after {
+    content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 2px;
+    background: var(--accent-48-gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .merch-card:hover .merch-card__img::after { transform: scaleX(1); }
+
+  .merch-card__meta { display: grid; gap: 0.3rem; padding: 1.05rem 1.15rem; border-block-start: 1px solid var(--border-hairline); }
+  .merch-card__meta p { color: var(--ink-secondary); font-size: 0.88rem; }
+
+  /* ELEVATED 3-BOX ARCHITECTURAL COMMERCE TRUST BAR (SHOP.HTML) */
+  .commerce-trust {
+    position: relative;
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    background:
+      radial-gradient(circle at 18% 20%, rgba(245, 184, 0, 0.10), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(230, 36, 41, 0.08), transparent 45%),
+      linear-gradient(180deg, #0e0e16 0%, #09090f 100%);
+    border: 1px solid var(--border-hairline);
+    border-block-start: 3px solid var(--accent-48-gold);
+  }
+
+  .commerce-trust__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  @media (min-width: 58rem) {
+    .commerce-trust__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .commerce-card {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+    background: rgba(18, 18, 27, 0.94);
+    border: 1px solid var(--border-hairline);
+    border-block-start: 2px solid var(--accent-48-gold);
+  }
+
+  .commerce-card__badge {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  .commerce-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: 0.02em;
+    color: var(--ink-primary);
+  }
+
+  .commerce-card__copy {
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    max-inline-size: 34ch;
+  }
+
+  /* Visual Payment Brand Tiles inside Secure Square Checkout */
+  .payment-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    list-style: none;
+    padding: 0;
+    margin-block-start: 0.35rem;
+  }
+  .payment-tile {
+    display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+    min-block-size: 46px;
+    padding: 0.45rem 0.75rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .payment-tile--visa { color: #ffffff; }
+
+
+  /* UPDATED PAYMENT BRAND TILES (WHITE/GRAY SQUARE, BLACK APPLE, 4-COLOR GOOGLE) */
+  .payment-tile--square {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, #f4f4f6 0%, #dcdce2 100%);
+    border-color: #c8c8d2;
+    color: #111116;
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+  .payment-tile--apple {
+    background: #000000;
+    border-color: #363642;
+    color: #ffffff;
+  }
+  .payment-tile--google {
+    background: #14141d;
+    border-color: #363642;
+  }
+
+
+  .live-store-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .shop-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .shop-filter-btn {
+    padding: 0.5rem 1rem;
+    background: var(--surface-plate);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+  .shop-filter-btn:hover {
+    border-color: var(--accent-48-gold);
+    color: var(--ink-primary);
+  }
+  .shop-filter-btn.is-active {
+    background: var(--accent-48-gold);
+    color: #08080c;
+    border-color: var(--accent-48-gold);
+    font-weight: 700;
+  }
+
+  .merch-card--live {
+    cursor: pointer;
+  }
+
+  .merch-card__media-wrap { position: relative; }
+
+  button.merch-card {
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    inline-size: 100%;
+    font: inherit;
+  }
+
+}

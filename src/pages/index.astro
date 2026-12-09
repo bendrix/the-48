@@ -15,7 +15,7 @@ const publishedPosts = allPosts
 
 const latestPost = publishedPosts[0];
 const resolveImg = (raw?: string) => {
-  if (!raw) return '/images/48-crowd-2025.jpg';
+  if (!raw) return '/images/community-reel-still.webp';
   const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
   return prefixed.replaceAll(' ', '%20');
 };
@@ -32,7 +32,7 @@ const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image)
 <!-- SINGLE FULL-BLEED CINEMA HERO + DOCKED LATEST NEWS STRIP -->
 <section class="cinema-hero cinema-hero--home" aria-labelledby="hero-heading">
   <div class="cinema-hero__bg">
-    <img src="/images/48-crowd-2025.jpg" alt="Packed cinema audience at The 48 Film Festival screening at Gimli International Film Festival" fetchpriority="high" width="1600" height="900" decoding="async">
+    <picture><source srcset="/images/community-reel-still.webp" type="image/webp"><img src="/images/community-reel-still.jpg" alt="Filmmakers and packed cinema audience at The 48 Film Festival" fetchpriority="high" width="1023" height="573" decoding="async"></picture>
   </div>
 
   <div class="cinema-hero__content cinema-hero__home-layout">
