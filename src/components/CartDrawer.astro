@@ -119,7 +119,7 @@
   </div>
 </aside>
 
-<!-- VARIANT PICKER MODAL (FOR SHOP ITEMS) -->
+<!-- VARIANT PICKER MODAL (FOR SHOP ITEMS — WITH COLOR SWATCHES & ARROWS) -->
 <div id="the48-variant-modal" class="variant-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
   <div class="variant-modal__card stack">
     <div class="cart-drawer__header">
@@ -130,12 +130,22 @@
       <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close">✕</button>
     </div>
     <div class="variant-modal__body">
-      <div class="media-frame media-frame--1x1">
-        <img id="vm-img" src="" alt="" />
+      <div class="vm-media-wrap">
+        <div class="media-frame media-frame--1x1">
+          <img id="vm-img" src="" alt="" />
+        </div>
+        <button type="button" class="img-nav-arrow img-nav-arrow--prev" id="vm-prev" aria-label="Previous color" hidden>‹</button>
+        <button type="button" class="img-nav-arrow img-nav-arrow--next" id="vm-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="stack">
         <p id="vm-desc" class="text-muted"></p>
         <p id="vm-price" class="variant-modal__price text-gold">$0.00 CAD</p>
+
+        <div id="vm-color-block" class="checkout-field" hidden>
+          <span class="mono-kicker">Color: <strong id="vm-color-name" class="text-white"></strong></span>
+          <div id="vm-swatches" class="swatch-row" role="radiogroup" aria-label="Choose color"></div>
+        </div>
+
         <label class="checkout-field">
           <span class="mono-kicker">Select Size / Option</span>
           <select id="vm-variant-select"></select>
@@ -347,7 +357,7 @@
       saveCart();
       openDrawer('merch');
     },
-    openVariantModal: (product) => {
+    openVariantModal: (product, initialColor) => {
       const modal = document.getElementById('the48-variant-modal');
       const vmTitle = document.getElementById('vm-title');
       const vmImg = document.getElementById('vm-img');
@@ -355,6 +365,11 @@
       const vmPrice = document.getElementById('vm-price');
       const vmSelect = document.getElementById('vm-variant-select');
       const vmAdd = document.getElementById('vm-add-btn');
+      const vmColorBlock = document.getElementById('vm-color-block');
+      const vmColorName = document.getElementById('vm-color-name');
+      const vmSwatches = document.getElementById('vm-swatches');
+      const vmPrev = document.getElementById('vm-prev');
+      const vmNext = document.getElementById('vm-next');
 
       vmTitle.textContent = product.name;
       vmImg.src = product.image || product.thumbnail || '/images/the-48-logo.svg';
@@ -364,31 +379,113 @@
       const variants = product.variants && product.variants.length
         ? product.variants
         : [
-            { syncVariantId: 0, label: 'Small (S)', price: product.price || 45, image: product.image },
-            { syncVariantId: 0, label: 'Medium (M)', price: product.price || 45, image: product.image },
-            { syncVariantId: 0, label: 'Large (L)', price: product.price || 45, image: product.image },
-            { syncVariantId: 0, label: 'XL', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, color: 'Standard', colorHex: '#141418', size: 'Small (S)', label: 'Small (S)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, color: 'Standard', colorHex: '#141418', size: 'Medium (M)', label: 'Medium (M)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, color: 'Standard', colorHex: '#141418', size: 'Large (L)', label: 'Large (L)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, color: 'Standard', colorHex: '#141418', size: 'XL', label: 'XL', price: product.price || 45, image: product.image },
           ];
 
-      vmSelect.innerHTML = '';
-      variants.forEach((v, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        const label = v.label || [v.color, v.size].filter(Boolean).join(' / ') || v.name || 'Standard';
-        opt.textContent = `${label} — $${Number(v.price).toFixed(2)} CAD`;
-        vmSelect.appendChild(opt);
-      });
+      // Build distinct color list
+      const colors = Array.isArray(product.colors) && product.colors.length
+        ? product.colors
+        : Array.from(
+            new Map(
+              variants.map((v) => [
+                String(v.color || 'Standard').toLowerCase(),
+                { color: v.color || 'Standard', hex: v.colorHex || '#141418', image: v.image || product.image || product.thumbnail },
+              ])
+            ).values()
+          );
+
+      const hasMultipleColors = colors.length > 1;
+      let activeColorIdx = 0;
+      if (initialColor) {
+        const found = colors.findIndex((c) => c.color.toLowerCase() === String(initialColor).toLowerCase());
+        if (found >= 0) activeColorIdx = found;
+      }
+
+      let activeVariants = variants;
+
+      const renderActiveColor = () => {
+        const colorObj = colors[activeColorIdx] || colors[0];
+        if (hasMultipleColors) {
+          vmColorBlock.hidden = false;
+          vmPrev.hidden = false;
+          vmNext.hidden = false;
+          vmColorName.textContent = colorObj.color;
+          vmSwatches.querySelectorAll('.swatch-dot').forEach((btn, idx) => {
+            btn.classList.toggle('is-active', idx === activeColorIdx);
+            btn.setAttribute('aria-checked', idx === activeColorIdx ? 'true' : 'false');
+          });
+          activeVariants = variants.filter(
+            (v) => String(v.color || 'Standard').toLowerCase() === colorObj.color.toLowerCase()
+          );
+          if (!activeVariants.length) activeVariants = variants;
+        } else {
+          vmColorBlock.hidden = true;
+          vmPrev.hidden = true;
+          vmNext.hidden = true;
+          activeVariants = variants;
+        }
+
+        const prevSize = vmSelect.selectedOptions?.[0]?.dataset?.size || '';
+        vmSelect.innerHTML = '';
+        let restoreIdx = 0;
+        activeVariants.forEach((v, i) => {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          const sizeText = hasMultipleColors
+            ? (v.size || v.label || 'One Size')
+            : (v.label || v.size || 'Standard');
+          opt.dataset.size = sizeText;
+          opt.textContent = `${sizeText} — $${Number(v.price).toFixed(2)} CAD`;
+          if (prevSize && sizeText === prevSize) restoreIdx = i;
+          vmSelect.appendChild(opt);
+        });
+        vmSelect.value = String(restoreIdx);
+        syncSelected();
+      };
 
       const syncSelected = () => {
-        const v = variants[Number(vmSelect.value)] || variants[0];
+        const v = activeVariants[Number(vmSelect.value)] || activeVariants[0];
+        if (!v) return;
         vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD (Shipping Included)`;
         if (v.image) vmImg.src = v.image;
       };
+
+      // Render swatch buttons
+      vmSwatches.innerHTML = '';
+      if (hasMultipleColors) {
+        colors.forEach((c, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'swatch-dot';
+          dot.title = c.color;
+          dot.setAttribute('aria-label', c.color);
+          dot.setAttribute('role', 'radio');
+          dot.style.setProperty('--swatch-hex', c.hex || '#666');
+          dot.addEventListener('click', () => {
+            activeColorIdx = idx;
+            renderActiveColor();
+          });
+          vmSwatches.appendChild(dot);
+        });
+      }
+
+      vmPrev.onclick = () => {
+        activeColorIdx = (activeColorIdx - 1 + colors.length) % colors.length;
+        renderActiveColor();
+      };
+      vmNext.onclick = () => {
+        activeColorIdx = (activeColorIdx + 1) % colors.length;
+        renderActiveColor();
+      };
+
       vmSelect.onchange = syncSelected;
-      syncSelected();
+      renderActiveColor();
 
       vmAdd.onclick = () => {
-        const v = variants[Number(vmSelect.value)] || variants[0];
+        const v = activeVariants[Number(vmSelect.value)] || activeVariants[0];
         const label = v.label || [v.color, v.size].filter(Boolean).join(' / ') || 'Standard';
         modal.hidden = true;
         window.The48Commerce.addToCart({
