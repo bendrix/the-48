@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       sourcePage = String(form.get('sourcePage') || 'website').trim();
     }
 
-    // Silent bot trap: if hidden honeypot field is filled, pretend it succeeded
+    // Silent anti-spam trap
     if (honeypot) {
       return new Response(
         JSON.stringify({ ok: true, message: "You're in the loop! Watch your inbox for updates from The 48." }),
@@ -77,20 +77,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const timestamp = new Date().toISOString();
     const roleLabel = ROLE_LABELS[role] || role;
 
-    // Read secrets safely from Cloudflare Workers runtime env (never hardcoded)
+    // Read secrets safely from Cloudflare Workers runtime env
     const runtimeEnv = (locals as any)?.runtime?.env || {};
     const sheetsWebhookUrl = runtimeEnv.GOOGLE_SHEETS_WEBHOOK_URL || import.meta.env.GOOGLE_SHEETS_WEBHOOK_URL;
-    const brevoApiKey = runtimeEnv.BREVO_API_KEY || import.meta.env.BREVO_API_KEY;
-    const brevoListIdRaw = runtimeEnv.BREVO_LIST_ID || import.meta.env.BREVO_LIST_ID;
-    const brevoListId = brevoListIdRaw ? Number(brevoListIdRaw) : undefined;
+    const senderApiToken = runtimeEnv.SENDER_API_TOKEN || import.meta.env.SENDER_API_TOKEN;
+    const senderGroupId = runtimeEnv.SENDER_GROUP_ID || import.meta.env.SENDER_GROUP_ID;
 
     const tasks: Promise<void>[] = [];
-    const results: { sheets: string; brevo: string } = {
+    const results: { sheets: string; sender: string } = {
       sheets: sheetsWebhookUrl ? 'pending' : 'not_configured',
-      brevo: brevoApiKey ? 'pending' : 'not_configured',
+      sender: senderApiToken ? 'pending' : 'not_configured',
     };
 
-    // 1. Send row to Google Sheets (via Google Apps Script Web App)
+    // 1. Save full record to Google Sheets
     if (sheetsWebhookUrl) {
       tasks.push(
         fetch(sheetsWebhookUrl, {
@@ -115,38 +114,32 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // 2. Send contact to Brevo (for CASL-compliant group emails & 1-click unsubscribe)
-    if (brevoApiKey) {
-      const brevoPayload: Record<string, unknown> = {
+    // 2. Add subscriber to Sender (sender.net API v2)
+    if (senderApiToken) {
+      const senderPayload: Record<string, unknown> = {
         email,
-        updateEnabled: true,
-        attributes: {
-          FIRSTNAME: name,
-          ROLE: roleLabel,
-          NOTE: note,
-          CASL_CONSENT: true,
-          CASL_TIMESTAMP: timestamp,
-        },
+        firstname: name,
+        trigger_automation: true,
       };
-      if (brevoListId && !Number.isNaN(brevoListId)) {
-        brevoPayload.listIds = [brevoListId];
+      if (senderGroupId) {
+        senderPayload.groups = [String(senderGroupId).trim()];
       }
 
       tasks.push(
-        fetch('https://api.brevo.com/v3/contacts', {
+        fetch('https://api.sender.net/v2/subscribers', {
           method: 'POST',
           headers: {
+            Authorization: `Bearer ${senderApiToken}`,
             'Content-Type': 'application/json',
-            'api-key': brevoApiKey,
             Accept: 'application/json',
           },
-          body: JSON.stringify(brevoPayload),
+          body: JSON.stringify(senderPayload),
         })
           .then((res) => {
-            results.brevo = res.ok ? 'saved' : `error_${res.status}`;
+            results.sender = res.ok ? 'saved' : `error_${res.status}`;
           })
           .catch(() => {
-            results.brevo = 'network_error';
+            results.sender = 'network_error';
           })
       );
     }
