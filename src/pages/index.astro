@@ -1,28 +1,65 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import CanadaMap from '../components/CanadaMap.astro';
 import LoopForm from '../components/LoopForm.astro';
+
+const allPosts = await getCollection('posts').catch(() => []);
+const publishedPosts = allPosts
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => {
+    const da = a.data.date ? a.data.date.getTime() : 0;
+    const db = b.data.date ? b.data.date.getTime() : 0;
+    return db - da;
+  });
+
+const latestPost = publishedPosts[0];
+const resolveImg = (raw?: string) => {
+  if (!raw) return '/images/48-crowd-2025.jpg';
+  const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
+  return prefixed.replaceAll(' ', '%20');
+};
+const latestHref = latestPost ? `/posts/${latestPost.id}/` : '/blog/';
+const latestTitle = latestPost?.data?.title || '2026 Season Announcements & Filmmaker Spotlights';
+const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image);
 ---
 
-<Layout title={"The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!"} showAside={false}>
-<!-- SINGLE FULL-BLEED CINEMA HERO -->
+<Layout
+  title={"The 48 Film Festival: One Weekend. One Story. You Have 48 Hours!"}
+  description={"Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere in a packed theatre. A Canada-wide film challenge, born in Winnipeg."}
+  showAside={false}
+>
+<!-- SINGLE FULL-BLEED CINEMA HERO + DOCKED LATEST NEWS STRIP -->
 <section class="cinema-hero cinema-hero--home" aria-labelledby="hero-heading">
   <div class="cinema-hero__bg">
     <img src="/images/48-crowd-2025.jpg" alt="Packed cinema audience at The 48 Film Festival screening at Gimli International Film Festival" fetchpriority="high">
   </div>
 
-  <div class="cinema-hero__content stack">
-    <h1 id="hero-heading">
-      <span class="hero-line"><span class="text-red">No</span> Permission!</span>
-      <span class="hero-line"><span class="text-red">No</span> Excuses!</span>
-      <span class="hero-line"><span class="text-red">You</span> Have 48 Hours!</span>
-    </h1>
-    <div class="hero-underline" aria-hidden="true"></div>
-    <p class="hero-lead">Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere on a real cinema screen. A Canada-wide film challenge, born in Winnipeg.</p>
-    <div class="action-cluster">
-      <a class="btn btn--primary" href="/how-it-works/">Enter The 48 →</a>
-      <a class="btn btn--ghost" href="/showcase/">Showcase &amp; Alumni →</a>
+  <div class="cinema-hero__content cinema-hero__home-layout">
+    <div class="stack">
+      <h1 id="hero-heading">
+        <span class="hero-line"><span class="text-red">One</span> Weekend.</span>
+        <span class="hero-line"><span class="text-red">One</span> Story.</span>
+        <span class="hero-line"><span class="text-red">You</span> Have 48 Hours!</span>
+      </h1>
+      <div class="hero-underline" aria-hidden="true"></div>
+      <p class="hero-lead">Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere in a packed theatre. A Canada-wide film challenge, born in Winnipeg.</p>
+      <div class="action-cluster">
+        <a class="btn btn--primary" href="/how-it-works/">Enter The 48 →</a>
+        <a class="btn btn--ghost" href="/showcase/">Showcase &amp; Alumni →</a>
+      </div>
     </div>
+
+    <a class="hero-latest-news" href={latestHref} aria-label={`Latest News: ${latestTitle}`}>
+      <div class="hero-latest-news__thumb">
+        <img src={latestImg} alt="" loading="eager" />
+      </div>
+      <div class="hero-latest-news__body">
+        <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>
+        <strong class="hero-latest-news__title">{latestTitle}</strong>
+        <span class="hero-latest-news__cta">Read Story →</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -70,7 +107,6 @@ import LoopForm from '../components/LoopForm.astro';
   <div class="challenge-panel stack">
     <div class="challenge-header">
       <h2><span class="text-gold">THE 48</span> FILM CHALLENGE</h2>
-      <svg width="52" height="46" aria-hidden="true" focusable="false"><use href="#icon-clapper"/></svg>
     </div>
 
     <div class="challenge-steps">

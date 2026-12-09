@@ -1902,6 +1902,183 @@
     box-shadow: 0 0 0 2px var(--surface-plate), 0 0 0 4px var(--accent-48-gold);
   }
 
+
+  /* ========================================================================
+     v12 PHASE 1 QA, LAYOUT & DESIGN FIXES
+     ======================================================================== */
+
+  /* 1. Anchor Scroll Offset: Stop cleanly above gold divider line */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* 2. Hamburger Drawer Hard Desktop Lock + Zero Duplicate Links */
+  @media (min-width: 74.0625rem) {
+    .mobile-drawer { display: none !important; }
+  }
+  @media (min-width: 52.0625rem) and (max-width: 74rem) {
+    .mobile-drawer__nav { display: none; }
+  }
+  @media (max-width: 34rem) {
+    .mobile-drawer__actions { grid-template-columns: minmax(0, 1fr); }
+    .mobile-drawer__socials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* 3. "Get in the Loop" Form Strict Containment (Zero Overflow Down to 320px) */
+  .launch-strip,
+  .launch-strip > *,
+  .loop-form,
+  .loop-form__row,
+  .loop-form__row > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  @media (min-width: 38rem) {
+    .loop-form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .loop-form input,
+  .loop-form select,
+  .loop-form textarea {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+  @media (max-width: 37.99rem) {
+    .loop-form button[type="submit"] {
+      inline-size: 100%;
+      white-space: normal;
+    }
+  }
+
+  /* 4. Consistent Challenge Steps Stacking (Friday, Saturday, Sunday Move Together) */
+  .challenge-step {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  @media (min-width: 66rem) {
+    .challenge-step {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  }
+
+  /* 5. Centered Footer Brand Column + Larger Logo + Matched Download Button Width */
+  .site-footer__frame--brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.15rem;
+  }
+  .brand-lockup--xl .brand-lockup__the { font-size: clamp(2.7rem, 3.8vw, 3.4rem); }
+  .brand-lockup--xl .brand-lockup__circle {
+    inline-size: clamp(4.5rem, 5.6vw, 5.3rem);
+    block-size: clamp(4.5rem, 5.6vw, 5.3rem);
+    font-size: clamp(3rem, 4.1vw, 3.8rem);
+  }
+  .brand-lockup--xl .brand-lockup__sub { font-size: clamp(1.3rem, 1.85vw, 1.65rem); }
+  .footer-brand-download {
+    inline-size: min(100%, 20.5rem);
+    margin-inline: auto;
+    min-block-size: 48px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  /* 6. Sponsors Hero Sub-Line Scale (Keeps 2nd Line Crisp & Proportional) */
+  .hero-line--sub {
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    line-height: 1.08;
+    margin-block-start: 0.25rem;
+    color: var(--ink-primary);
+  }
+
+  /* 7. Homepage Hero Docked "● LATEST NEWS" Floating Strip */
+  .cinema-hero__home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 1.75rem;
+  }
+  @media (min-width: 62rem) {
+    .cinema-hero__home-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+      align-items: end;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+  }
+  .hero-latest-news {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.85rem;
+    background: rgba(8, 8, 12, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-hairline);
+    border-block-start: 2px solid var(--signal-red);
+    text-decoration: none;
+    color: var(--ink-primary);
+    transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+  }
+  .hero-latest-news:hover {
+    border-color: var(--accent-48-gold);
+    background: rgba(14, 14, 20, 0.96);
+    transform: translateY(-2px);
+  }
+  .hero-latest-news__thumb {
+    inline-size: 96px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-plate);
+  }
+  .hero-latest-news__thumb img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .hero-latest-news__body {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+  .hero-latest-news__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-red);
+  }
+  .hero-latest-news__title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+  .hero-latest-news__cta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-48-gold);
+  }
+
 }
 
 @layer utilities {

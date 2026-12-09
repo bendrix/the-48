@@ -169,7 +169,7 @@ const resolvedImgSrc = rawImg
 
     <!-- RESPONSIVE SLIDE-DOWN NAVIGATION DRAWER -->
     <div id="mobile-nav-drawer" class="mobile-drawer" hidden data-nav-drawer>
-      <nav aria-label="Mobile Navigation">
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
         <ul class="mobile-drawer__links">
           <li><a href="/about/">About</a></li>
           <li><a href="/how-it-works/">Enter</a></li>
@@ -295,6 +295,8 @@ const resolvedImgSrc = rawImg
     <nav class="site-footer__legal" aria-label="Site utilities">
       <a href="/sitemap/">Sitemap</a>
       <span aria-hidden="true">·</span>
+      <a href="/sitemap.xml">XML Sitemap</a>
+      <span aria-hidden="true">·</span>
       <a href="/about/#inclusion">Accessibility &amp; Inclusion</a>
       <span aria-hidden="true">·</span>
       <a href="/about/#10m-squares">10 Million Squares Inc.</a>
@@ -320,6 +322,13 @@ const resolvedImgSrc = rawImg
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+      });
+      const desktopMq = window.matchMedia('(min-width: 74.0625rem)');
+      const closeOnDesktop = (ev) => { if (ev.matches && !drawer.hidden) setOpen(false); };
+      if (desktopMq.addEventListener) desktopMq.addEventListener('change', closeOnDesktop);
+      else if (desktopMq.addListener) desktopMq.addListener(closeOnDesktop);
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1184 && !drawer.hidden) setOpen(false);
       });
     }
 
