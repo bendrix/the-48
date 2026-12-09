@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import CanadaMap from '../components/CanadaMap.astro';
 ---
 
-<Layout title={"About The 48: Leadership, Board, Volunteers & Canada-Wide Network"} description={"Someday kills more films than budgets ever will. Meet Founder Ben T. Williams, our board, volunteers, and Canada-wide network."} showAside={false}>
+<Layout title={"About The 48: Leadership, Board, Volunteers & Canada-Wide Network"} description={"Meet Founder Ben T. Williams, our board, volunteers, Manitoba industry partners, and Canada-wide 48-hour film network."} showAside={false}>
 <section class="cinema-hero cinema-hero--split" aria-labelledby="about-heading">
   <div class="cinema-hero__bg">
     <img src="/images/lens-switar-magenta.jpg" alt="Magenta vintage Switar cinema lens" fetchpriority="high">
@@ -17,7 +17,7 @@ import CanadaMap from '../components/CanadaMap.astro';
         <span class="hero-line">The 48.</span>
       </h1>
       <div class="hero-underline" aria-hidden="true"></div>
-      <p class="hero-lead">"Someday" kills more films than budgets ever will. We built a fearless space for Manitoba and Canada-wide filmmakers to stop waiting for permission and claim the big screen.</p>
+      <p class="hero-lead">One weekend. One story. Since 2014, we have built a collaborative proving ground where Manitoba and Canada-wide filmmakers test their limits and premiere on a real cinema screen.</p>
       <nav class="action-cluster" aria-label="About Sections">
         <a class="btn btn--primary" href="#team">Leadership &amp; Board</a>
         <a class="btn btn--ghost" href="#volunteers">Volunteers &amp; Interns</a>
@@ -31,8 +31,8 @@ import CanadaMap from '../components/CanadaMap.astro';
         <img src="/images/lens-switar-blue.jpg" alt="Vintage Switar cinema lens craft" loading="eager">
       </div>
       <div class="hero-doc-plate__body stack">
-        <p class="mono-kicker text-gold">NO PERMISSION NEEDED // 10 MILLION SQUARES INC.</p>
-        <p class="text-muted">11+ years proving independent makers don't need gatekeepers—with $25,000+ paid directly to Manitoba artists since 2021 and 25+ Canada-wide partners standing behind the work.</p>
+        <p class="mono-kicker text-gold">INDEPENDENT SPIRIT // 10 MILLION SQUARES INC.</p>
+        <p class="text-muted">11+ years proving what emerging filmmakers can build under pressure—with $25,000+ paid directly to Manitoba artists since 2021 and 25+ Canada-wide partners standing behind the work.</p>
         <div class="action-cluster">
           <a class="btn btn--primary" href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Festival Dossier (PDF)</a>
           <a class="btn btn--ghost" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
@@ -144,42 +144,82 @@ import CanadaMap from '../components/CanadaMap.astro';
   </div>
 </section>
 
-<!-- MANITOBA NETWORK (LEFT) + CANADA-WIDE NETWORK (RIGHT) + COLLAGE UNDERNEATH -->
+<!-- MANITOBA NETWORK (LEFT + PARTNER GRID) & CANADA-WIDE NETWORK (RIGHT + COAST-TO-COAST COLLAGE) -->
 <section id="canada" class="stack" aria-labelledby="canada-heading">
   <div class="two-col-grid network-dual-grid">
-    <!-- LEFT: REGIONAL MANITOBA NETWORK -->
-    <div class="stack">
+    <!-- LEFT COLUMN: REGIONAL MANITOBA NETWORK + MANITOBA INDUSTRY PARTNERS -->
+    <div class="network-col stack">
       <h2 id="canada-heading"><span class="text-gold">MANITOBA</span> NETWORK</h2>
       <article class="plate-card plate-card--gold-top plate-card--aligned">
         <div class="stack">
           <p class="mono-kicker text-gold">REGIONAL HUB // EST. 2014</p>
           <h3>Winnipeg &amp; Gimli Ecosystem</h3>
           <p>Manitoba is our home engine—hosting the annual CCFM Encore Screening &amp; Awards Ceremony and Gimli International Film Festival showcases, with 150+ Manitoba shorts produced and $25,000+ paid directly to Manitoba artists since 2021.</p>
-          <p class="text-muted"><strong>Backed by Manitoba's Entire Industry:</strong> Winnipeg Film Group (gear, space, rentals &amp; training) • Gimli International Film Festival • CCFM • Directors Guild of Canada (DGC) • ACTRA Manitoba &amp; production unions • National Screen Institute • Film Training Manitoba • On Screen Manitoba • Buffalo Gal Pictures • Manitoba Music • local schools, city permits, safety oversight, and 20+ Manitoba sponsors.</p>
+          <p class="text-muted"><strong>Backed by Manitoba's Entire Industry:</strong> Gear, space, rentals, training, city permits, safety oversight, and 20+ Manitoba partners standing behind emerging crews.</p>
         </div>
         <div class="card-cta-anchor">
           <a class="btn btn--primary" href="/sponsors/">Support Manitoba Cinema →</a>
         </div>
       </article>
+
+      <div class="partner-wall-card stack" aria-label="Manitoba Industry Partners">
+        <div class="partner-wall__head">
+          <span class="mono-kicker text-gold">MANITOBA INDUSTRY &amp; UNION PARTNERS</span>
+          <a class="card-link" href="/sponsors/">Partner With Us →</a>
+        </div>
+        <ul class="partner-logo-grid">
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">WFG</span>
+            <span class="partner-tile__name">Winnipeg Film Group</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">GIFF</span>
+            <span class="partner-tile__name">Gimli Int'l Film Festival</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">DGC</span>
+            <span class="partner-tile__name">Directors Guild of Canada</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">ACTRA</span>
+            <span class="partner-tile__name">ACTRA Manitoba</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">OSM</span>
+            <span class="partner-tile__name">On Screen Manitoba</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">WINNIPEG</span>
+            <span class="partner-tile__name">City of Winnipeg</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">NSI</span>
+            <span class="partner-tile__name">National Screen Institute</span>
+          </li>
+          <li class="partner-tile">
+            <span class="partner-tile__abbr">FTM</span>
+            <span class="partner-tile__name">Film Training Manitoba</span>
+          </li>
+        </ul>
+      </div>
     </div>
 
-    <!-- RIGHT: NATIONAL CANADA-WIDE NETWORK -->
-    <div class="stack">
+    <!-- RIGHT COLUMN: NATIONAL CANADA-WIDE NETWORK + COAST-TO-COAST COLLAGE -->
+    <div class="network-col stack">
       <h2><span class="text-gold">CANADA-WIDE</span> NETWORK</h2>
       <div class="plate-card plate-card--red-top">
         <CanadaMap />
       </div>
+
+      <figure class="collage-banner collage-banner--col">
+        <img src="/images/canada-challenges-collage.jpg" alt="Canada-wide 48-hour film challenge partner festivals collage" loading="lazy">
+        <figcaption class="collage-banner__cap">
+          <span class="mono-kicker text-gold">COAST-TO-COAST 48-HOUR FILMMAKING PARTNERS</span>
+          <a class="card-link" href="/#in-the-loop">Bring The 48 to Your City →</a>
+        </figcaption>
+      </figure>
     </div>
   </div>
-
-  <!-- FULL-WIDTH CANADA-WIDE CHALLENGES COLLAGE UNDERNEATH BOTH COLUMNS -->
-  <figure class="collage-banner">
-    <img src="/images/canada-challenges-collage.jpg" alt="Canada-wide 48-hour film challenge partner festivals collage" loading="lazy">
-    <figcaption class="collage-banner__cap">
-      <span class="mono-kicker text-gold">COAST-TO-COAST 48-HOUR FILMMAKING PARTNERS</span>
-      <a class="card-link" href="/#in-the-loop">Bring The 48 to Your City →</a>
-    </figcaption>
-  </figure>
 
   <details class="faq-item">
     <summary>View All 25+ Supporting Canada-Wide Film Organizations</summary>
