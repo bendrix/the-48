@@ -19,28 +19,44 @@ export const GET: APIRoute = async ({ locals }) => {
     );
   }
 
+  const headers = { Authorization: `Bearer ${printfulToken}` };
+
   try {
-    const listRes = await fetch('https://api.printful.com/store/products?limit=24', {
-      headers: { Authorization: `Bearer ${printfulToken}` },
-    });
+    // Try /sync/products first (for Square / connected e-commerce stores),
+    // then fall back to /store/products (for Manual Order / API stores).
+    let basePath = 'https://api.printful.com/sync/products';
+    let listRes = await fetch(`${basePath}?limit=24`, { headers });
+    let listData = await listRes.json().catch(() => ({}));
+
+    if (listRes.status === 400) {
+      basePath = 'https://api.printful.com/store/products';
+      listRes = await fetch(`${basePath}?limit=24`, { headers });
+      listData = await listRes.json().catch(() => ({}));
+    }
 
     if (!listRes.ok) {
+      const detail =
+        (typeof listData?.result === 'string' && listData.result) ||
+        listData?.error?.message ||
+        `Printful API error (${listRes.status})`;
       return new Response(
-        JSON.stringify({ configured: true, error: `Printful API error (${listRes.status})`, products: [] }),
+        JSON.stringify({
+          configured: true,
+          error: detail,
+          status: listRes.status,
+          products: [],
+        }),
         { status: 200, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
-    const listData = await listRes.json();
     const rawProducts = Array.isArray(listData?.result) ? listData.result : [];
 
     // Fetch variant details (sizes, colors, baked-in retail prices, thumbnails)
     const detailed = await Promise.all(
       rawProducts.map(async (p: any) => {
         try {
-          const detailRes = await fetch(`https://api.printful.com/store/products/${p.id}`, {
-            headers: { Authorization: `Bearer ${printfulToken}` },
-          });
+          const detailRes = await fetch(`${basePath}/${p.id}`, { headers });
           if (!detailRes.ok) return null;
           const detailData = await detailRes.json();
           const syncProduct = detailData?.result?.sync_product || p;
@@ -54,9 +70,16 @@ export const GET: APIRoute = async ({ locals }) => {
               const previewFile = Array.isArray(v.files)
                 ? v.files.find((f: any) => f.type === 'preview') || v.files[0]
                 : null;
+              const rawName = String(v.name || syncProduct.name || '');
+              const shortLabel =
+                [v.color, v.size].filter(Boolean).join(' / ') ||
+                (rawName.includes(' - ') ? rawName.split(' - ').slice(1).join(' - ') : rawName) ||
+                'Standard';
+
               return {
                 syncVariantId: v.id,
-                name: v.name || syncProduct.name,
+                name: rawName,
+                label: shortLabel,
                 size: v.size || '',
                 color: v.color || '',
                 price: Number(v.retail_price || 0),
@@ -65,9 +88,8 @@ export const GET: APIRoute = async ({ locals }) => {
               };
             });
 
-          const minPrice = variants.length
-            ? Math.min(...variants.map((v: any) => v.price).filter((n: number) => n > 0))
-            : 0;
+          const validPrices = variants.map((v: any) => v.price).filter((n: number) => n > 0);
+          const minPrice = validPrices.length ? Math.min(...validPrices) : 0;
 
           return {
             id: syncProduct.id,
@@ -86,13 +108,14 @@ export const GET: APIRoute = async ({ locals }) => {
     return new Response(
       JSON.stringify({
         configured: true,
+        source: basePath.includes('/sync/') ? 'sync_products' : 'store_products',
         products: detailed.filter(Boolean),
       }),
       {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=300',
+          'Cache-Control': 'public, max-age=180',
         },
       }
     );
