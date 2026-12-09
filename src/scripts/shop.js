@@ -12,10 +12,26 @@
     const priceEl = cardEl.querySelector('.js-card-price');
     const colors = Array.isArray(product.colors) ? product.colors : [];
 
+    const DARK_PREFS = ['midnight navy', 'navy', 'black', 'charcoal', 'dark grey', 'dark heather', 'maroon', 'forest', 'olive', 'purple', 'royal', 'red'];
     let colorIdx = 0;
-    if (preferColor && colors.length) {
-      const prefIdx = colors.findIndex((c) => c.color.toLowerCase().includes(preferColor.toLowerCase()));
-      if (prefIdx >= 0) colorIdx = prefIdx;
+    if (colors.length) {
+      const prefs = preferColor
+        ? preferColor.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+        : (String(product.name || '').toLowerCase().includes('48')
+            ? ['pink', ...DARK_PREFS]
+            : DARK_PREFS);
+      for (const pref of prefs) {
+        const idx = colors.findIndex((c) => c.color.toLowerCase().includes(pref));
+        if (idx >= 0) {
+          colorIdx = idx;
+          break;
+        }
+      }
+      // Avoid defaulting to plain white/ash/grey if a darker color exists
+      if (colorIdx === 0 && /^(white|natural|cream|ivory|ash|sport grey|grey|gray)$/i.test(colors[0].color)) {
+        const nonWhite = colors.findIndex((c) => !/^(white|natural|cream|ivory|ash|sport grey|grey|gray)$/i.test(c.color));
+        if (nonWhite >= 0) colorIdx = nonWhite;
+      }
     }
 
     if (titleEl && product.name) {
@@ -175,9 +191,20 @@
       // Render Live Store Cards
       const renderGrid = (filter = 'all') => {
         liveGrid.innerHTML = '';
+        const sortRank = (p) => {
+          const n = String(p.name || '').toLowerCase();
+          if (/(mug|cup|tumbler)/.test(n)) return 60;
+          if (/(hat|cap|beanie|snapback|trucker|toque)/.test(n)) return 50;
+          if (/(jacket|anorak|windbreaker)/.test(n)) return 40;
+          if (/(hoodie|sweatshirt|crewneck|pullover|fleece)/.test(n)) return 30;
+          // T-Shirts: solo designs first, paired/couple/combo tees second
+          if (/(couple|duo|pair|double|&|j-cut.*l-cut|l-cut.*j-cut)/.test(n)) return 20;
+          return 10;
+        };
+        const sortedProducts = [...products].sort((a, b) => sortRank(a) - sortRank(b));
         const visible = filter === 'all'
-          ? products
-          : products.filter((p) => p.category === filter);
+          ? sortedProducts
+          : sortedProducts.filter((p) => p.category === filter);
 
         visible.forEach((product) => {
           const card = document.createElement('article');

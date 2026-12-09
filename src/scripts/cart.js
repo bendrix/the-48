@@ -145,7 +145,33 @@
     return squareInitPromise;
   }
 
+  const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastOverlayTrigger = null;
+  function trapOverlayTab(container, e) {
+    if (e.key !== 'Tab' || !container || container.hidden) return;
+    const nodes = Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter((el) => el.offsetParent !== null);
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const zoomEl = document.getElementById('the48-zoom-lightbox');
+    const vmEl = document.getElementById('the48-variant-modal');
+    if (zoomEl && !zoomEl.hidden) { trapOverlayTab(zoomEl, e); return; }
+    if (vmEl && !vmEl.hidden) { trapOverlayTab(vmEl, e); return; }
+    if (drawer && !drawer.hidden) { trapOverlayTab(drawer, e); }
+  });
+
   function openDrawer(mode = 'merch', opts = {}) {
+    lastOverlayTrigger = document.activeElement;
     activeMode = mode;
     receiptView.hidden = true;
     statusEl.hidden = true;

@@ -1,0 +1,45 @@
+{
+  "prefetch": [
+    {
+      "source": "document",
+      "where": {
+        "and": [
+          {
+            "href_matches": "/*"
+          },
+          {
+            "not": {
+              "href_matches": "/api/*"
+            }
+          },
+          {
+            "not": {
+              "href_matches": "/assets/*"
+            }
+          },
+          {
+            "not": {
+              "href_matches": "/images/*"
+            }
+          },
+          {
+            "not": {
+              "href_matches": "/feed.xml"
+            }
+          },
+          {
+            "not": {
+              "href_matches": "/sitemap.xml"
+            }
+          },
+          {
+            "not": {
+              "selector_matches": "[download]"
+            }
+          }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}

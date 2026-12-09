@@ -28,6 +28,9 @@ if (!window.__the48LoopBound) {
 
       const closeModal = () => {
         modal.hidden = true;
+        if (window.__the48LoopTrigger && typeof window.__the48LoopTrigger.focus === 'function') {
+          window.__the48LoopTrigger.focus();
+        }
       };
       modal.querySelector('#loop-modal-close').addEventListener('click', closeModal);
       modal.querySelector('#loop-modal-done').addEventListener('click', closeModal);
@@ -35,13 +38,23 @@ if (!window.__the48LoopBound) {
         if (ev.target === modal) closeModal();
       });
       document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape' && !modal.hidden) closeModal();
+        if (modal.hidden) return;
+        if (ev.key === 'Escape') {
+          closeModal();
+        } else if (ev.key === 'Tab') {
+          const btns = Array.from(modal.querySelectorAll('button:not([disabled]), a[href]'));
+          if (!btns.length) return;
+          const first = btns[0], last = btns[btns.length - 1];
+          if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+          else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+        }
       });
 
       return modal;
     }
 
     function openLoopModal(info) {
+      window.__the48LoopTrigger = document.activeElement;
       const modal = ensureLoopModal();
       const msgEl = modal.querySelector('#loop-modal-msg');
       const metaEl = modal.querySelector('#loop-modal-meta');

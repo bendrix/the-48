@@ -1,5 +1,4 @@
 ---
-import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
@@ -45,6 +44,46 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImageUrl = resolvedImgSrc
   ? (resolvedImgSrc.startsWith('http') ? resolvedImgSrc : `${siteOrigin}${resolvedImgSrc}`)
   : `${siteOrigin}/images/og-the48.jpg`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: '10 Million Squares Inc.',
+      alternateName: 'The 48 Film Festival',
+      url: siteOrigin,
+      logo: `${siteOrigin}/images/the-48-logo.svg`,
+      email: 'ben@the48filmfest.ca',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Winnipeg',
+        addressRegion: 'MB',
+        addressCountry: 'CA',
+      },
+    },
+    {
+      '@type': 'Festival',
+      '@id': `${siteOrigin}/#festival`,
+      name: 'The 48 Film Festival',
+      description: pageDescription,
+      url: siteOrigin,
+      image: `${siteOrigin}/images/og-the48.jpg`,
+      organizer: { '@id': `${siteOrigin}/#organization` },
+      location: {
+        '@type': 'Place',
+        name: 'Winnipeg & Gimli, Manitoba (Canada-Wide)',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Winnipeg',
+          addressRegion: 'MB',
+          addressCountry: 'CA',
+        },
+      },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -74,6 +113,7 @@ const ogImageUrl = resolvedImgSrc
   <meta name="twitter:image" content={ogImageUrl}>
   <link rel="preload" href={barlow800Woff2} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={inter400Woff2} as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>
 <body class="site-grid">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -310,14 +350,14 @@ const ogImageUrl = resolvedImgSrc
 
       <!-- RIGHT: CONNECT WITH THE 48 -->
       <section class="site-footer__frame site-footer__frame--social" aria-labelledby="footer-connect-heading">
-        <h2 id="footer-connect-heading" class="footer-heading">Connect With The 48</h2>
+        <h2 id="footer-connect-heading" class="footer-heading">Connect</h2>
         <ul class="social-grid-3x2" aria-label="Social channels">
-          <li><a href="mailto:ben@the48filmfest.ca" aria-label="Email"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg></a></li>
-          <li><a href="#" aria-label="Facebook"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a></li>
-          <li><a href="#" aria-label="Instagram"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a></li>
-          <li><a href="#" aria-label="YouTube"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg></a></li>
-          <li><a href="#" aria-label="TikTok"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-tiktok"/></svg></a></li>
-          <li><a href="#" aria-label="Spotify"><svg width="52" height="52" aria-hidden="true" focusable="false"><use href="#icon-spotify"/></svg></a></li>
+          <li><a href="mailto:ben@the48filmfest.ca" aria-label="Email"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="TikTok"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-tiktok"/></svg></a></li>
+          <li><a href="#" aria-label="Spotify"><svg width="58" height="58" aria-hidden="true" focusable="false"><use href="#icon-spotify"/></svg></a></li>
         </ul>
       </section>
     </div>

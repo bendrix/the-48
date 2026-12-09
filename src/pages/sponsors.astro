@@ -20,16 +20,19 @@ import Layout from '../layouts/Layout.astro';
       <a class="btn btn--primary" href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Download Support PDF</a>
       <a class="btn btn--ghost" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo Kit</a>
     </div>
-    <p class="ama-notice"><strong>Accessibility (Manitoba AMA):</strong> Every sponsorship tier, benefit, and in-kind opportunity in our 2026 Support PDF is mirrored in full accessible HTML below. Need an alternate format? <a href="/contact/">Contact us</a>.</p>
   </div>
 </section>
 
-<!-- ROW 1: IN-KIND PARTNERSHIPS + SPLIT OPEN COMMUNITY SUPPORT (DONATE + VOLUNTEER) -->
-<section class="stack" aria-labelledby="partner-donate-heading">
-  <h2 id="partner-donate-heading"><span class="text-red">WE WANT TO</span> PARTNER WITH YOU</h2>
-  <div class="two-col-grid">
-    <!-- Left Card: In-Kind Partnerships -->
-    <article class="plate-card plate-card--red-top plate-card--aligned">
+<!-- UNIFIED FRAME 1: WE WANT TO PARTNER WITH YOU (IN-KIND + DONATE + VOLUNTEER) -->
+<section class="support-unit stack" aria-labelledby="partner-donate-heading">
+  <div class="support-unit__head">
+    <p class="mono-kicker text-red">01 // COMMUNITY &amp; IN-KIND PARTNERSHIPS</p>
+    <h2 id="partner-donate-heading"><span class="text-red">WE WANT TO</span> PARTNER WITH YOU</h2>
+  </div>
+
+  <div class="support-partner-grid">
+    <!-- Left Column: In-Kind Partnerships -->
+    <article class="support-subcard support-subcard--red">
       <div class="stack">
         <p class="mono-kicker text-red">IN-KIND PARTNERSHIPS</p>
         <h3>Gear, Venues, Food &amp; Prizes</h3>
@@ -40,8 +43,8 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </article>
 
-    <!-- Right Card: Open Community Support Divided Into TWO Clean Sub-Boxes (Donate + Volunteer) -->
-    <article class="plate-card plate-card--gold-top community-split-card">
+    <!-- Right Column: Open Community Support (Donate + Volunteer side by side) -->
+    <div class="support-subcard support-subcard--gold support-community-wrap">
       <p class="mono-kicker text-gold">OPEN COMMUNITY SUPPORT // MONEY OR TIME</p>
       <div class="community-split-grid">
         <div class="community-subbox">
@@ -50,7 +53,10 @@ import Layout from '../layouts/Layout.astro';
             <p>Every dollar funds artist honorariums, local screening access, and fearless independent cinema.</p>
           </div>
           <div class="card-cta-anchor">
-            <button type="button" class="btn btn--primary js-open-donation" data-amount="50" data-tier="Open Community Support" data-desc="Choose any amount in CAD to back Manitoba artists and accessible local screenings.">Donate via Square →</button>
+            <button type="button" class="btn btn--primary js-open-donation" data-amount="50" data-tier="Open Community Support" data-desc="Choose any amount in CAD to back Manitoba artists and accessible local screenings.">
+              <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+              Donate via Square →
+            </button>
           </div>
         </div>
 
@@ -64,79 +70,126 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 
-<!-- ROW 2: COMMUNITY SUPPORTERS ($50 - $250 — ALL LINKS BASELINE-LOCKED) -->
-<section class="stack" aria-labelledby="supporters-heading">
-  <h2 id="supporters-heading"><span class="text-gold">COMMUNITY SUPPORTERS:</span> INSTANT SQUARE CHECKOUT</h2>
+<!-- UNIFIED FRAME 2: COMMUNITY & CORPORATE SPONSORSHIPS (ALL 6 TIERS IN ONE COHESIVE BOX) -->
+<section class="support-unit support-unit--gold stack" aria-labelledby="sponsorships-heading">
+  <div class="support-unit__head support-unit__head--split">
+    <div class="stack" style="--stack-gap: 0.45rem;">
+      <p class="mono-kicker text-gold">02 // OFFICIAL FESTIVAL SPONSORSHIP TIERS</p>
+      <h2 id="sponsorships-heading"><span class="text-gold">COMMUNITY &amp; CORPORATE</span> SPONSORSHIPS</h2>
+    </div>
+    <p class="support-unit__note">Every tier backs local cinema directly. Reach out to lock in your sponsorship—or complete your tier immediately via Square.</p>
+  </div>
+
   <div class="three-col-grid">
-    <article class="plate-card plate-card--gold-top plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">COMMUNITY TIER</p>
         <h3>$50: Friend of the Festival</h3>
         <p>Named Friend of the Festival plus 2 complimentary screening tickets.</p>
       </div>
-      <div class="card-cta-anchor">
-        <button type="button" class="card-link card-link--btn js-open-donation" data-amount="50" data-tier="$50 Friend of the Festival" data-desc="Named Friend of the Festival plus 2 complimentary screening tickets.">Support via Square →</button>
+      <div class="card-cta-anchor sponsor-tier-actions">
+        <a class="btn btn--ghost" href="/#in-the-loop">Inquire →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="50" data-tier="$50 Friend of the Festival" data-desc="Named Friend of the Festival plus 2 complimentary screening tickets.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
 
-    <article class="plate-card plate-card--gold-top plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">COMMUNITY TIER</p>
         <h3>$150: Artist Supporter</h3>
         <p>Announced live at the event, covers emcee honorarium or 10 local artist tickets, plus 4 comp tickets and promo credit.</p>
       </div>
-      <div class="card-cta-anchor">
-        <button type="button" class="card-link card-link--btn js-open-donation" data-amount="150" data-tier="$150 Artist Supporter" data-desc="Announced live at the event, covers emcee honorarium or 10 local artist tickets, plus 4 comp tickets and promo credit.">Support via Square →</button>
+      <div class="card-cta-anchor sponsor-tier-actions">
+        <a class="btn btn--ghost" href="/#in-the-loop">Inquire →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="150" data-tier="$150 Artist Supporter" data-desc="Announced live at the event, covers emcee honorarium or 10 local artist tickets, plus 4 comp tickets and promo credit.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
 
-    <article class="plate-card plate-card--gold-top plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">COMMUNITY TIER</p>
         <h3>$250: Print &amp; Stage Partner</h3>
         <p>Covers print marketing or Event Manager honorarium, company banner at venue, plus lower-tier benefits.</p>
       </div>
-      <div class="card-cta-anchor">
-        <button type="button" class="card-link card-link--btn js-open-donation" data-amount="250" data-tier="$250 Print & Stage Partner" data-desc="Covers print marketing or Event Manager honorarium, company banner at venue, plus lower-tier benefits.">Support via Square →</button>
+      <div class="card-cta-anchor sponsor-tier-actions">
+        <a class="btn btn--ghost" href="/#in-the-loop">Inquire →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="250" data-tier="$250 Print & Stage Partner" data-desc="Covers print marketing or Event Manager honorarium, company banner at venue, plus lower-tier benefits.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
-  </div>
-</section>
 
-<!-- ROW 3: CORPORATE & BRAND SPONSORSHIPS ($500 - $1,500 — ALL BUTTONS BASELINE-LOCKED) -->
-<section class="stack" aria-labelledby="b2b-heading">
-  <h2 id="b2b-heading"><span class="text-gold">CORPORATE &amp; BRAND</span> SPONSORSHIPS</h2>
-  <div class="three-col-grid">
-    <article class="plate-card plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">CORPORATE TIER</p>
         <h3>$500: Crew &amp; Volunteer Host</h3>
         <p>Feeds all festival staff and 30+ volunteers, company banner displayed at the venue, plus all community-tier benefits.</p>
       </div>
-      <div class="card-cta-anchor">
-        <a class="btn btn--ghost" href="/#in-the-loop">Sponsor This Tier →</a>
+      <div class="card-cta-anchor sponsor-tier-actions">
+        <a class="btn btn--ghost" href="/#in-the-loop">Inquire →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="500" data-tier="$500 Crew & Volunteer Host" data-desc="Feeds all festival staff and 30+ volunteers, company banner displayed at the venue, plus all community-tier benefits.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
 
-    <article class="plate-card plate-card--gold-top plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">CORPORATE TIER</p>
         <h3>$1,000: Official CCFM Sponsor</h3>
         <p>Named Official Sponsor, funds staff and support honorariums, 10 complimentary tickets, plus custom promotion of your choice.</p>
       </div>
-      <div class="card-cta-anchor">
+      <div class="card-cta-anchor sponsor-tier-actions">
         <a class="btn btn--primary" href="/#in-the-loop">Become Official Sponsor →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="1000" data-tier="$1,000 Official CCFM Sponsor" data-desc="Named Official Sponsor, funds staff and support honorariums, 10 complimentary tickets, plus custom promotion of your choice.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
 
-    <article class="plate-card plate-card--gold-top plate-card--aligned">
+    <article class="support-subcard support-subcard--gold">
       <div class="stack">
+        <p class="mono-kicker text-gold">HEADLINING TIER</p>
         <h3>$1,500: Headlining Sponsor</h3>
         <p>Covers the lion's share of venue rental, named Headlining Sponsor, 10 complimentary tickets, and customized promo package.</p>
       </div>
-      <div class="card-cta-anchor">
+      <div class="card-cta-anchor sponsor-tier-actions">
         <a class="btn btn--primary" href="/#in-the-loop">Claim Headlining Tier →</a>
+        <button type="button" class="btn btn--square js-open-donation" data-amount="1500" data-tier="$1,500 Headlining Sponsor" data-desc="Covers the lion's share of venue rental, named Headlining Sponsor, 10 complimentary tickets, and customized promo package.">
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          Pay via Square
+        </button>
       </div>
     </article>
   </div>
+
+  <div class="support-unit__footer">
+    <span class="mono-kicker text-muted">SECURE IN-SITE PAYMENTS POWERED BY</span>
+    <div class="support-pay-strip" aria-label="Accepted payment methods">
+      <span class="support-pay-pill"><svg width="15" height="15" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg> Square</span>
+      <span class="support-pay-pill"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-apple"/></svg> Apple Pay</span>
+      <span class="support-pay-pill"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-google-g"/></svg> Google Pay</span>
+      <span class="support-pay-pill"><svg width="24" height="15" aria-hidden="true" focusable="false"><use href="#icon-mastercard"/></svg></span>
+      <span class="support-pay-pill"><svg width="34" height="14" aria-hidden="true" focusable="false"><use href="#icon-visa"/></svg></span>
+    </div>
+  </div>
 </section>
+
+<!-- CLEAN BOTTOM MANITOBA AMA ACCESSIBILITY EQUIVALENT NOTICE -->
+<aside class="ama-footer-bar" aria-label="Accessibility notice">
+  <p><strong>Accessibility (Manitoba AMA):</strong> All sponsorship tiers and benefits in our 2026 Support PDF are provided in full accessible HTML above. Need an alternate format? <a href="/contact/">Contact us</a>.</p>
+</aside>
 </Layout>
