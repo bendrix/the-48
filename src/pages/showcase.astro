@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title={"Showcase, Alumni & Real Voices | The 48 Film Festival"} description={"Proof that someday lost. Watch The 48 trailer, community launch video, Alumni Spotlight, and Real Voices from filmmakers."} showAside={false}>
 <section class="cinema-hero cinema-hero--showcase" aria-labelledby="showcase-heading">
   <div class="cinema-hero__bg">
-    <img src="/images/community-call-still.jpg" alt="Canada-wide 48 Film Festival community filmmakers" fetchpriority="high">
+    <img src="/images/community-call-still.jpg" alt="Canada-wide 48 Film Festival community filmmakers" fetchpriority="high" width="1600" height="900" decoding="async">
   </div>
 
   <div class="cinema-hero__content stack">
@@ -29,7 +29,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="stack">
       <div class="media-frame media-frame--16x9 yt-facade" data-yt-stage>
         <button type="button" class="yt-facade__btn" data-yt-trigger aria-label="Play The 48 Film Festival Official Trailer">
-          <img src="/images/trailer-the-48-logo.jpg" alt="The 48 Film Festival Official Trailer" loading="lazy">
+          <picture><source srcset="/images/trailer-the-48-logo.webp" type="image/webp"><img src="/images/trailer-the-48-logo.jpg" alt="The 48 Film Festival Official Trailer" loading="lazy" width="1024" height="448" decoding="async"></picture>
           <span class="yt-play-badge" aria-hidden="true">
             <svg width="26" height="26"><use href="#icon-play"/></svg>
           </span>
@@ -48,7 +48,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="stack">
       <div class="media-frame media-frame--16x9 yt-facade" data-yt-stage>
         <button type="button" class="yt-facade__btn" data-yt-trigger aria-label="Play Made By 48 Filmmakers Launch Video">
-          <img src="/images/community-reel-still.jpg" alt="About The 48 made by 48 filmmakers" loading="lazy">
+          <picture><source srcset="/images/community-reel-still.webp" type="image/webp"><img src="/images/community-reel-still.jpg" alt="About The 48 made by 48 filmmakers" loading="lazy" width="1023" height="573" decoding="async"></picture>
           <span class="yt-play-badge" aria-hidden="true">
             <svg width="26" height="26"><use href="#icon-play"/></svg>
           </span>
@@ -67,14 +67,14 @@ import Layout from '../layouts/Layout.astro';
     <div class="stack">
       <div class="media-frame media-frame--16x9 yt-facade" data-yt-stage>
         <button type="button" class="yt-facade__btn alumni-loop" data-yt-trigger aria-label="Play Filmmaker Alumni Spotlight">
-          <img src="/images/alumni-spotlight-1.jpg" alt="The 48 Alumni Film Still 1" loading="lazy">
-          <img src="/images/alumni-spotlight-2.jpg" alt="The 48 Alumni Film Still 2" loading="lazy">
-          <img src="/images/alumni-spotlight-3.jpg" alt="The 48 Alumni Film Still 3" loading="lazy">
-          <img src="/images/alumni-spotlight-4.jpg" alt="The 48 Alumni Film Still 4" loading="lazy">
-          <img src="/images/alumni-spotlight-5.jpg" alt="The 48 Alumni Film Still 5" loading="lazy">
-          <img src="/images/alumni-spotlight-6.jpg" alt="The 48 Alumni Film Still 6" loading="lazy">
-          <img src="/images/alumni-spotlight-7.jpg" alt="The 48 Alumni Film Still 7" loading="lazy">
-          <img src="/images/alumni-spotlight-8.jpg" alt="The 48 Alumni Film Still 8" loading="lazy">
+          <picture><source srcset="/images/alumni-spotlight-1.webp" type="image/webp"><img src="/images/alumni-spotlight-1.jpg" alt="The 48 Alumni Film Still 1" loading="lazy" width="672" height="378" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-2.webp" type="image/webp"><img src="/images/alumni-spotlight-2.jpg" alt="The 48 Alumni Film Still 2" loading="lazy" width="752" height="364" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-3.webp" type="image/webp"><img src="/images/alumni-spotlight-3.jpg" alt="The 48 Alumni Film Still 3" loading="lazy" width="752" height="370" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-4.webp" type="image/webp"><img src="/images/alumni-spotlight-4.jpg" alt="The 48 Alumni Film Still 4" loading="lazy" width="746" height="364" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-5.webp" type="image/webp"><img src="/images/alumni-spotlight-5.jpg" alt="The 48 Alumni Film Still 5" loading="lazy" width="744" height="360" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-6.webp" type="image/webp"><img src="/images/alumni-spotlight-6.jpg" alt="The 48 Alumni Film Still 6" loading="lazy" width="758" height="362" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-7.webp" type="image/webp"><img src="/images/alumni-spotlight-7.jpg" alt="The 48 Alumni Film Still 7" loading="lazy" width="758" height="372" decoding="async"></picture>
+          <picture><source srcset="/images/alumni-spotlight-8.webp" type="image/webp"><img src="/images/alumni-spotlight-8.jpg" alt="The 48 Alumni Film Still 8" loading="lazy" width="754" height="368" decoding="async"></picture>
           <span class="yt-play-badge" aria-hidden="true">
             <svg width="26" height="26"><use href="#icon-play"/></svg>
           </span>

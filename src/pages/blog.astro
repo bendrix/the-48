@@ -30,7 +30,7 @@ const morePosts = publishedPosts.slice(1);
 <!-- TOP HERO SPLIT: LATEST NEWS HEADLINE (LEFT) + CLICKABLE 16:9 FEATURED STORY (RIGHT, ABOVE THE FOLD) -->
 <section class="cinema-hero cinema-hero--split" aria-labelledby="blog-heading">
   <div class="cinema-hero__bg">
-    <img src="/images/faders-purple.jpg" alt="Late-night post-production audio mixing board" fetchpriority="high">
+    <img src="/images/faders-purple.jpg" alt="Late-night post-production audio mixing board" fetchpriority="high" width="1600" height="900" decoding="async">
   </div>
 
   <div class="cinema-hero__content hero-split-grid">
@@ -48,9 +48,9 @@ const morePosts = publishedPosts.slice(1);
       <a class="hero-news-card" href={`/posts/${leadPost.id}/`}>
         <div class="media-frame media-frame--16x9">
           {leadSrc ? (
-            <img src={leadSrc} alt={leadPost.data.title} loading="eager" />
+            <img src={leadSrc} alt={leadPost.data.title} loading="eager" width="800" height="450" decoding="async">
           ) : (
-            <img src="/images/48-crowd-2025.jpg" alt={leadPost.data.title} loading="eager" />
+            <img src="/images/48-crowd-2025.jpg" alt={leadPost.data.title} loading="eager" width="1600" height="900" decoding="async">
           )}
         </div>
         <div class="hero-news-card__body stack">
@@ -62,7 +62,7 @@ const morePosts = publishedPosts.slice(1);
     ) : (
       <a class="hero-news-card" href="/how-it-works/">
         <div class="media-frame media-frame--16x9">
-          <img src="/images/48-crowd-2025.jpg" alt="The 48 Film Festival screening premiere" loading="eager">
+          <img src="/images/48-crowd-2025.jpg" alt="The 48 Film Festival screening premiere" loading="eager" width="1600" height="900" decoding="async">
         </div>
         <div class="hero-news-card__body stack">
           <p class="mono-kicker text-red">LATEST NEWS // FEATURED STORY</p>
@@ -88,7 +88,7 @@ const morePosts = publishedPosts.slice(1);
           <article class="post-card">
             {thumbSrc ? (
               <a class="media-frame media-frame--16x9" href={postUrl}>
-                <img src={thumbSrc} alt={post.data.title} loading="lazy" />
+                <img src={thumbSrc} alt={post.data.title} loading="lazy" width="800" height="450" decoding="async">
               </a>
             ) : (
               <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
@@ -103,7 +103,7 @@ const morePosts = publishedPosts.slice(1);
         <article class="plate-card plate-card--gold-top plate-card--aligned">
           <div class="stack">
             <a class="media-frame media-frame--16x9" href="/showcase/">
-              <img src="/images/community-reel-still.jpg" alt="Made by 48 Filmmakers" loading="lazy">
+              <picture><source srcset="/images/community-reel-still.webp" type="image/webp"><img src="/images/community-reel-still.jpg" alt="Made by 48 Filmmakers" loading="lazy" width="1023" height="573" decoding="async"></picture>
             </a>
             <p class="mono-kicker text-gold">COMMUNITY</p>
             <h3>Made By 48 Filmmakers: Launch Reel</h3>
@@ -116,7 +116,7 @@ const morePosts = publishedPosts.slice(1);
         <article class="plate-card plate-card--gold-top plate-card--aligned">
           <div class="stack">
             <a class="media-frame media-frame--16x9" href="/sponsors/">
-              <img src="/images/lenses-copper.jpg" alt="Manitoba Independent Cinema Sponsors" loading="lazy">
+              <img src="/images/lenses-copper.jpg" alt="Manitoba Independent Cinema Sponsors" loading="lazy" width="1600" height="900" decoding="async">
             </a>
             <p class="mono-kicker text-gold">SUPPORT</p>
             <h3>$25,000+ Paid Directly to MB Artists</h3>
@@ -129,7 +129,7 @@ const morePosts = publishedPosts.slice(1);
         <article class="plate-card plate-card--gold-top plate-card--aligned">
           <div class="stack">
             <a class="media-frame media-frame--16x9" href="/shop/">
-              <img src="/images/merch-banner-triptych.jpg" alt="Authentic Filmic Merch" loading="lazy">
+              <img src="/images/merch-banner-triptych.jpg" alt="Authentic Filmic Merch" loading="lazy" width="1600" height="900" decoding="async">
             </a>
             <p class="mono-kicker text-gold">FILMIC MERCH</p>
             <h3>Authentic Filmic Merch: New Drops</h3>

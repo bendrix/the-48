@@ -32,7 +32,7 @@ const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image)
 <!-- SINGLE FULL-BLEED CINEMA HERO + DOCKED LATEST NEWS STRIP -->
 <section class="cinema-hero cinema-hero--home" aria-labelledby="hero-heading">
   <div class="cinema-hero__bg">
-    <img src="/images/48-crowd-2025.jpg" alt="Packed cinema audience at The 48 Film Festival screening at Gimli International Film Festival" fetchpriority="high">
+    <img src="/images/48-crowd-2025.jpg" alt="Packed cinema audience at The 48 Film Festival screening at Gimli International Film Festival" fetchpriority="high" width="1600" height="900" decoding="async">
   </div>
 
   <div class="cinema-hero__content cinema-hero__home-layout">
@@ -52,7 +52,7 @@ const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image)
 
     <a class="hero-latest-news" href={latestHref} aria-label={`Latest News: ${latestTitle}`}>
       <div class="hero-latest-news__thumb">
-        <img src={latestImg} alt="" loading="eager" />
+        <img src={latestImg} alt="" loading="eager" width="160" height="104" decoding="async">
       </div>
       <div class="hero-latest-news__body">
         <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>

@@ -1,4 +1,5 @@
 ---
+import '../styles/style.css';
 import CartDrawer from '../components/CartDrawer.astro';
 
 export interface Props {
@@ -31,6 +32,11 @@ const rawImg = cover || image;
 const resolvedImgSrc = rawImg
   ? (rawImg.startsWith("/") || rawImg.startsWith("http") ? rawImg : "/" + rawImg).replaceAll(" ", "%20")
   : null;
+const siteOrigin = (Astro.site?.origin || 'https://the48filmfest.ca').replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = resolvedImgSrc
+  ? (resolvedImgSrc.startsWith('http') ? resolvedImgSrc : `${siteOrigin}${resolvedImgSrc}`)
+  : `${siteOrigin}/images/og-the48.jpg`;
 ---
 <!doctype html>
 <html lang="en">
@@ -39,10 +45,28 @@ const resolvedImgSrc = rawImg
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription}>
+  <meta name="theme-color" content="#08080C">
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="The 48 Film Festival News" href="/feed.xml">
+  <meta property="og:type" content={isPost ? "article" : "website"}>
+  <meta property="og:site_name" content="The 48 Film Festival">
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={pageDescription}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={ogImageUrl}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={pageTitle}>
+  <meta name="twitter:description" content={pageDescription}>
+  <meta name="twitter:image" content={ogImageUrl}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="site-grid">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -209,7 +233,7 @@ const resolvedImgSrc = rawImg
 
         {resolvedImgSrc && (
           <figure class="media-frame media-frame--16x9">
-            <img src={resolvedImgSrc} alt={title || 'The 48 Film Festival'} />
+            <img src={resolvedImgSrc} alt={title || 'The 48 Film Festival'} width="1200" height="675" decoding="async">
           </figure>
         )}
 
@@ -291,108 +315,18 @@ const resolvedImgSrc = rawImg
       </section>
     </div>
 
-    <!-- MINIMAL, CENTERED, MUTED GRAY SITEMAP & PRIVACY MICRO-BAR -->
+    <!-- MINIMAL, CENTERED, MUTED GRAY SITEMAP, PRIVACY & MANITOBA AMA MICRO-BAR -->
     <nav class="site-footer__legal" aria-label="Site utilities">
       <a href="/sitemap/">Sitemap</a>
       <span aria-hidden="true">·</span>
       <a href="/privacy/">Privacy Policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Alternate Formats Available Upon Request (AMA)</a>
     </nav>
   </footer>
 
   <!-- Lightweight Progressive Interactivity: Hamburger Drawer, Canada Map, Zero-Jerk Board, & Lite YouTube Embeds -->
-  <script is:inline>
-    /* Responsive Hamburger Menu */
-    const toggleBtn = document.querySelector('[data-nav-toggle]');
-    const drawer = document.querySelector('[data-nav-drawer]');
-    if (toggleBtn && drawer) {
-      const setOpen = (open) => {
-        toggleBtn.setAttribute('aria-expanded', String(open));
-        toggleBtn.classList.toggle('is-open', open);
-        drawer.hidden = !open;
-      };
-      toggleBtn.addEventListener('click', () => setOpen(drawer.hidden));
-      drawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setOpen(false));
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
-      });
-      const desktopMq = window.matchMedia('(min-width: 74.0625rem)');
-      const closeOnDesktop = (ev) => { if (ev.matches && !drawer.hidden) setOpen(false); };
-      if (desktopMq.addEventListener) desktopMq.addEventListener('change', closeOnDesktop);
-      else if (desktopMq.addListener) desktopMq.addListener(closeOnDesktop);
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 1184 && !drawer.hidden) setOpen(false);
-      });
-    }
-
-    /* Interactive 13-Region Canada Map */
-    document.querySelectorAll('[data-canada-map]').forEach((wrap) => {
-      const titleEl = wrap.querySelector('[data-map-title]');
-      const descEl = wrap.querySelector('[data-map-desc]');
-      const provinces = wrap.querySelectorAll('.province');
-      const activate = (el) => {
-        provinces.forEach((p) => p.classList.remove('is-active'));
-        el.classList.add('is-active');
-        if (titleEl) titleEl.textContent = (el.dataset.name + ': ' + el.dataset.city).toUpperCase();
-        if (descEl) descEl.textContent = el.dataset.info;
-      };
-      provinces.forEach((p) => {
-        p.addEventListener('mouseenter', () => activate(p));
-        p.addEventListener('focus', () => activate(p));
-        p.addEventListener('click', () => activate(p));
-      });
-    });
-
-    /* Zero-Jerk 6-Seat Leadership & Board Showcase */
-    document.querySelectorAll('[data-board-showcase]').forEach((wrap) => {
-      const nameEl = wrap.querySelector('[data-board-name]');
-      const roleEl = wrap.querySelector('[data-board-role]');
-      const bioEl = wrap.querySelector('[data-board-bio]');
-      const buttons = wrap.querySelectorAll('[data-member-btn]');
-      const selectMember = (btn) => {
-        buttons.forEach((b) => {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-pressed', 'true');
-        if (nameEl) nameEl.textContent = btn.dataset.name;
-        if (roleEl) roleEl.textContent = btn.dataset.role;
-        if (bioEl) bioEl.textContent = btn.dataset.bio;
-      };
-      buttons.forEach((b) => {
-        b.addEventListener('mouseenter', () => selectMember(b));
-        b.addEventListener('focus', () => selectMember(b));
-        b.addEventListener('click', () => selectMember(b));
-      });
-    });
-
-    /* Zero-Speed-Penalty Click-to-Play YouTube Facades */
-    document.querySelectorAll('[data-yt-card]').forEach((card) => {
-      const videoId = card.dataset.ytId;
-      const videoTitle = card.dataset.ytTitle || 'The 48 Film Festival Video';
-      const stage = card.querySelector('[data-yt-stage]');
-      const triggers = card.querySelectorAll('[data-yt-trigger]');
-      if (!videoId || !stage) return;
-
-      const mountPlayer = (e) => {
-        if (e) e.preventDefault();
-        if (stage.dataset.playing === 'true') return;
-        stage.dataset.playing = 'true';
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
-        iframe.title = videoTitle;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.className = 'yt-embed-frame';
-        stage.innerHTML = '';
-        stage.appendChild(iframe);
-      };
-
-      triggers.forEach((btn) => btn.addEventListener('click', mountPlayer));
-    });
-  </script>
+  <script src="/assets/js/site.js" defer></script>
   <CartDrawer />
 </body>
 </html>
