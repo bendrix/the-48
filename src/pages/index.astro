@@ -21,7 +21,9 @@ const resolveImg = (raw?: string) => {
 };
 const latestHref = latestPost ? `/posts/${latestPost.id}/` : '/blog/';
 const latestTitle = latestPost?.data?.title || '2026 Season Announcements & Filmmaker Spotlights';
-const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image);
+const rawLatestCover = latestPost?.data?.cover || latestPost?.data?.image;
+const hasCustomNewsCover = Boolean(rawLatestCover);
+const latestImg = resolveImg(rawLatestCover);
 ---
 
 <Layout
@@ -29,10 +31,14 @@ const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image)
   description={"Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere in a packed theatre. A Canada-wide film challenge, born in Winnipeg."}
   showAside={false}
 >
-<!-- SINGLE FULL-BLEED CINEMA HERO + DOCKED LATEST NEWS STRIP -->
+<!-- SINGLE FULL-BLEED DYNAMIC CINEMA HERO (AUTO-UPDATES WITH LATEST NEWS COVER) -->
 <section class="cinema-hero cinema-hero--home" aria-labelledby="hero-heading">
   <div class="cinema-hero__bg">
-    <picture><source srcset="/images/community-reel-still.webp" type="image/webp"><img src="/images/community-reel-still.jpg" alt="Filmmakers and packed cinema audience at The 48 Film Festival" fetchpriority="high" width="1023" height="573" decoding="async"></picture>
+    {hasCustomNewsCover ? (
+      <img src={latestImg} alt={latestTitle} fetchpriority="high" width="1600" height="900" decoding="async">
+    ) : (
+      <picture><source srcset="/images/community-reel-still.webp" type="image/webp"><img src="/images/community-reel-still.jpg" alt="Filmmakers and packed cinema audience at The 48 Film Festival" fetchpriority="high" width="1023" height="573" decoding="async"></picture>
+    )}
   </div>
 
   <div class="cinema-hero__content cinema-hero__home-layout">
@@ -135,7 +141,7 @@ const latestImg = resolveImg(latestPost?.data?.cover || latestPost?.data?.image)
   <div class="launch-strip__copy stack">
     <p class="mono-kicker text-gold">CONNECT DIRECTLY // NO SOCIAL ALGORITHM IN THE WAY</p>
     <h2 id="in-the-loop-heading">Get <span class="text-red">In The Loop.</span></h2>
-    <p class="text-muted">Ready to enter a film, volunteer your time, back Manitoba cinema as a sponsor, or hear when the next screening drops? Pick your lane and connect directly with The 48.</p>
+    <p class="text-muted launch-strip__lead">Ready to enter a film, volunteer your time, back Manitoba cinema as a sponsor, or hear when the next screening drops? Pick your lane and connect directly with The&nbsp;48.</p>
   </div>
 
   <LoopForm idPrefix="home-loop" sourcePage="homepage" variant="homepage" />

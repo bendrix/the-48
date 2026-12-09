@@ -2748,6 +2748,79 @@
     cursor: pointer;
   }
 
+
+  /* ========================================================================
+     v25 PIXEL-LOCKED ALIGNMENT, VIVID CANADA MAP, ORPHAN FIX & FOOTER BALANCE
+     ======================================================================== */
+
+  /* 1. KILL .stack COLUMN-GAP ON SUBGRID CONTAINERS: Proof Bar aligns 1:1 with Logo & Cart */
+  .site-grid,
+  .site-header,
+  .site-main,
+  .site-footer {
+    column-gap: 0;
+  }
+
+  /* 2. GET IN THE LOOP COPY: Intentional measure, zero single-word orphans */
+  .launch-strip__lead {
+    max-inline-size: 46ch;
+    text-wrap: pretty;
+  }
+
+  /* 3. CANADA MAP: Vivid bright 48-Gold highlight on hover/active + mobile-only dropdown */
+  .canada-map .province {
+    fill: #181822;
+    stroke: #08080c;
+    stroke-width: 1.35;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: fill 150ms ease, stroke 150ms ease;
+  }
+  .canada-map .province--hub {
+    fill: #5c4608;
+    stroke: var(--accent-48-gold);
+    stroke-width: 1.5;
+  }
+  .canada-map .province:hover,
+  .canada-map .province.is-active,
+  .canada-map .province--hub:hover,
+  .canada-map .province--hub.is-active {
+    fill: var(--accent-48-gold);
+    stroke: #ffffff;
+    stroke-width: 1.8;
+  }
+  @media (hover: hover) and (min-width: 52.0625rem) {
+    .map-region-control {
+      display: none;
+    }
+  }
+
+  /* 4. FOOTER PIXEL-LOCKED SYMMETRY: NAVIGATE, CENTERPIECE & CONNECT ALIGN TOP-TO-BOTTOM */
+  .site-footer__nav-grid li,
+  .social-grid-3x2 li {
+    display: flex;
+    block-size: 100%;
+  }
+  .site-footer__nav-grid a {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 48px;
+  }
+  .social-grid-3x2 a {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .site-footer__frame--brand {
+    justify-content: space-between;
+    padding-block: clamp(1.75rem, 3vw, 2.35rem);
+  }
+  .site-footer__frame--brand .brand-lockup--xl {
+    margin-block-start: 0.35rem;
+  }
+  .site-footer__frame--brand .site-footer__meta {
+    margin-block-end: 0;
+  }
+
 }
 
 @layer utilities {

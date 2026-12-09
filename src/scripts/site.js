@@ -78,10 +78,12 @@ function initThe48Site() {
       p.addEventListener('click', () => activate(p));
     });
     if (selectEl) {
-      selectEl.addEventListener('change', () => {
+      const syncFromSelect = () => {
         const match = provinces.find((p) => p.dataset.name === selectEl.value);
         if (match) activate(match);
-      });
+      };
+      selectEl.addEventListener('change', syncFromSelect);
+      selectEl.addEventListener('input', syncFromSelect);
     }
   });
 
