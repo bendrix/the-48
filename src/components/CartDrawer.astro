@@ -1,0 +1,558 @@
+---
+// Persistent Slide-Out Cart & In-Site Square Checkout Drawer (Merch + Donations/Sponsors)
+---
+
+<div id="the48-cart-backdrop" class="cart-backdrop" hidden></div>
+
+<aside
+  id="the48-cart-drawer"
+  class="cart-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+  hidden
+>
+  <header class="cart-drawer__header">
+    <div>
+      <p id="cart-drawer-kicker" class="mono-kicker text-gold">IN-SITE SQUARE CHECKOUT</p>
+      <h2 id="cart-drawer-title">Your Cart</h2>
+    </div>
+    <button type="button" class="cart-drawer__close" id="cart-drawer-close" aria-label="Close drawer">✕</button>
+  </header>
+
+  <div class="cart-drawer__body">
+    <!-- MODE A: MERCH CART ITEMS -->
+    <div id="cart-merch-view" class="stack">
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <div id="cart-empty-state" class="cart-empty stack" hidden>
+        <p class="text-muted">Your Filmic Merch cart is currently empty.</p>
+        <a class="btn btn--primary" href="/shop/">Browse Filmic Merch →</a>
+      </div>
+
+      <div id="cart-summary-box" class="cart-summary" hidden>
+        <div class="cart-summary__row">
+          <span>Shipping (Worldwide)</span>
+          <span class="text-gold">INCLUDED</span>
+        </div>
+        <div class="cart-summary__row cart-summary__total">
+          <span>Total (CAD)</span>
+          <span id="cart-total-display">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE B: SUPPORT / DONATION VIEW -->
+    <div id="cart-donation-view" class="stack" hidden>
+      <p id="donation-tier-desc" class="text-muted">
+        Every dollar backs Manitoba independent cinema, artist honorariums, and accessible screenings.
+      </p>
+      <div class="donation-presets">
+        <button type="button" class="btn btn--ghost js-donate-preset" data-amount="25">$25</button>
+        <button type="button" class="btn btn--ghost js-donate-preset" data-amount="50">$50</button>
+        <button type="button" class="btn btn--ghost js-donate-preset" data-amount="150">$150</button>
+        <button type="button" class="btn btn--ghost js-donate-preset" data-amount="250">$250</button>
+      </div>
+      <label class="checkout-field">
+        <span class="mono-kicker">Amount (CAD)</span>
+        <input id="donation-amount-input" type="number" min="1" step="1" value="50" />
+      </label>
+    </div>
+
+    <!-- SHARED BUYER + SHIPPING + SQUARE CARD FORM -->
+    <form id="the48-checkout-form" class="checkout-form stack" hidden>
+      <div class="checkout-divider"></div>
+      <p class="mono-kicker text-gold">YOUR DETAILS</p>
+
+      <div class="checkout-row">
+        <label class="checkout-field">
+          <span class="sr-only">Full name</span>
+          <input id="chk-name" name="name" type="text" placeholder="Full name" required />
+        </label>
+        <label class="checkout-field">
+          <span class="sr-only">Email for receipt</span>
+          <input id="chk-email" name="email" type="email" placeholder="Email for receipt" required />
+        </label>
+      </div>
+
+      <!-- Shipping fields (shown only for Merch) -->
+      <div id="chk-shipping-fields" class="stack">
+        <p class="mono-kicker text-gold">SHIPPING ADDRESS (WORLDWIDE INCLUDED)</p>
+        <input id="chk-addr1" name="address1" type="text" placeholder="Street address" />
+        <div class="checkout-row">
+          <input id="chk-city" name="city" type="text" placeholder="City (e.g., Winnipeg)" />
+          <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB)" />
+        </div>
+        <div class="checkout-row">
+          <input id="chk-zip" name="zip" type="text" placeholder="Postal / ZIP code" />
+          <select id="chk-country" name="countryCode">
+            <option value="CA" selected>Canada (CA)</option>
+            <option value="US">United States (US)</option>
+            <option value="GB">United Kingdom (GB)</option>
+            <option value="AU">Australia (AU)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="mono-kicker text-gold">SECURE SQUARE PAYMENT (NEVER LEAVES THIS SITE)</p>
+      <div id="square-card-container" class="square-card-box">
+        <p class="text-muted" style="font-size:0.82rem;">Loading encrypted Square card box...</p>
+      </div>
+
+      <p id="chk-status" class="loop-status" role="status" aria-live="polite" hidden></p>
+
+      <button id="chk-pay-btn" type="submit" class="btn btn--primary" style="inline-size:100%;">
+        Pay Securely via Square →
+      </button>
+    </form>
+
+    <!-- INSTANT RECEIPT CONFIRMATION -->
+    <div id="chk-receipt-view" class="stack" hidden>
+      <p class="mono-kicker text-gold">PAYMENT CONFIRMED</p>
+      <h3 id="chk-receipt-msg">Thank you!</h3>
+      <p id="chk-receipt-meta" class="text-muted"></p>
+      <a id="chk-receipt-link" class="btn btn--ghost" href="#" target="_blank" rel="noopener" hidden>
+        View Official Square Receipt ↗
+      </a>
+      <button type="button" class="btn btn--primary" id="chk-done-btn">Continue Exploring The 48</button>
+    </div>
+  </div>
+</aside>
+
+<!-- VARIANT PICKER MODAL (FOR SHOP ITEMS) -->
+<div id="the48-variant-modal" class="variant-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
+  <div class="variant-modal__card stack">
+    <div class="cart-drawer__header">
+      <div>
+        <p class="mono-kicker text-gold">FILMIC MERCH // SHIPPING INCLUDED</p>
+        <h3 id="vm-title">Select Variant</h3>
+      </div>
+      <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close">✕</button>
+    </div>
+    <div class="variant-modal__body">
+      <div class="media-frame media-frame--1x1">
+        <img id="vm-img" src="" alt="" />
+      </div>
+      <div class="stack">
+        <p id="vm-desc" class="text-muted"></p>
+        <p id="vm-price" class="variant-modal__price text-gold">$0.00 CAD</p>
+        <label class="checkout-field">
+          <span class="mono-kicker">Select Size / Option</span>
+          <select id="vm-variant-select"></select>
+        </label>
+        <button type="button" id="vm-add-btn" class="btn btn--primary" style="inline-size:100%;">
+          Add to Cart →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+(() => {
+  if (window.__the48CommerceInit) return;
+  window.__the48CommerceInit = true;
+
+  const CART_KEY = 'the48_cart_v1';
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (!Array.isArray(cart)) cart = [];
+  } catch { cart = []; }
+
+  let activeMode = 'merch'; // 'merch' | 'donation'
+  let activeTierLabel = 'Community Support Donation';
+  let squareCard = null;
+  let squareReady = false;
+  let squareInitPromise = null;
+
+  const backdrop = document.getElementById('the48-cart-backdrop');
+  const drawer = document.getElementById('the48-cart-drawer');
+  const closeBtn = document.getElementById('cart-drawer-close');
+  const titleEl = document.getElementById('cart-drawer-title');
+  const kickerEl = document.getElementById('cart-drawer-kicker');
+  const merchView = document.getElementById('cart-merch-view');
+  const donationView = document.getElementById('cart-donation-view');
+  const itemsList = document.getElementById('cart-items-list');
+  const emptyState = document.getElementById('cart-empty-state');
+  const summaryBox = document.getElementById('cart-summary-box');
+  const totalDisplay = document.getElementById('cart-total-display');
+  const checkoutForm = document.getElementById('the48-checkout-form');
+  const shippingFields = document.getElementById('chk-shipping-fields');
+  const donationInput = document.getElementById('donation-amount-input');
+  const donationDesc = document.getElementById('donation-tier-desc');
+  const payBtn = document.getElementById('chk-pay-btn');
+  const statusEl = document.getElementById('chk-status');
+  const receiptView = document.getElementById('chk-receipt-view');
+  const receiptMsg = document.getElementById('chk-receipt-msg');
+  const receiptMeta = document.getElementById('chk-receipt-meta');
+  const receiptLink = document.getElementById('chk-receipt-link');
+  const doneBtn = document.getElementById('chk-done-btn');
+
+  function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartBadges();
+  }
+
+  function updateCartBadges() {
+    const count = cart.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+    document.querySelectorAll('.js-cart-count').forEach((badge) => {
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+    });
+  }
+
+  function getCartTotal() {
+    return cart.reduce((sum, it) => sum + Number(it.price || 0) * Number(it.quantity || 1), 0);
+  }
+
+  function renderCart() {
+    updateCartBadges();
+    if (activeMode !== 'merch') return;
+
+    itemsList.innerHTML = '';
+    if (!cart.length) {
+      emptyState.hidden = false;
+      summaryBox.hidden = true;
+      checkoutForm.hidden = true;
+      return;
+    }
+
+    emptyState.hidden = true;
+    summaryBox.hidden = false;
+    checkoutForm.hidden = false;
+    shippingFields.hidden = false;
+
+    cart.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <img class="cart-item__img" src="${item.image || '/images/the-48-logo.svg'}" alt="" />
+        <div class="cart-item__info">
+          <strong>${item.name}</strong>
+          <span class="mono-kicker">${item.variantLabel || 'Standard'}</span>
+          <span class="text-gold">$${Number(item.price).toFixed(2)} CAD</span>
+        </div>
+        <div class="cart-item__qty">
+          <button type="button" data-qty-idx="${idx}" data-delta="-1" aria-label="Decrease quantity">−</button>
+          <span>${item.quantity}</span>
+          <button type="button" data-qty-idx="${idx}" data-delta="1" aria-label="Increase quantity">+</button>
+        </div>
+      `;
+      itemsList.appendChild(row);
+    });
+
+    const total = getCartTotal();
+    totalDisplay.textContent = `$${total.toFixed(2)} CAD`;
+    payBtn.textContent = `Pay $${total.toFixed(2)} CAD via Square →`;
+  }
+
+  async function ensureSquareLoaded() {
+    if (squareReady) return true;
+    if (squareInitPromise) return squareInitPromise;
+
+    squareInitPromise = (async () => {
+      const container = document.getElementById('square-card-container');
+      try {
+        const res = await fetch('/api/square-config');
+        const cfg = await res.json();
+        if (!cfg.configured) {
+          container.innerHTML =
+            '<p class="mono-kicker text-gold" style="margin:0;">SQUARE READY FOR KEYS</p>' +
+            '<p class="text-muted" style="font-size:0.82rem;margin-top:0.35rem;">Add SQUARE_APPLICATION_ID, SQUARE_LOCATION_ID, and SQUARE_ACCESS_TOKEN in Cloudflare Settings to activate live card entry right here.</p>';
+          return false;
+        }
+
+        if (!window.Square) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = cfg.sdkUrl;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+
+        container.innerHTML = '';
+        const payments = window.Square.payments(cfg.applicationId, cfg.locationId);
+        squareCard = await payments.card({
+          style: {
+            '.input-container': { borderColor: '#2a2a36', borderRadius: '2px' },
+            '.input-container.is-focus': { borderColor: '#f5b800' },
+            input: { backgroundColor: '#08080c', color: '#ffffff' },
+            'input::placeholder': { color: '#8a8a9e' },
+          },
+        });
+        await squareCard.attach('#square-card-container');
+        squareReady = true;
+        return true;
+      } catch (err) {
+        container.innerHTML = '<p class="text-muted" style="font-size:0.82rem;">Unable to load Square card form. Please refresh or check your Square keys.</p>';
+        return false;
+      }
+    })();
+
+    return squareInitPromise;
+  }
+
+  function openDrawer(mode = 'merch', opts = {}) {
+    activeMode = mode;
+    receiptView.hidden = true;
+    statusEl.hidden = true;
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    if (mode === 'donation') {
+      kickerEl.textContent = 'SUPPORT THE 48 // IN-SITE SQUARE CHECKOUT';
+      activeTierLabel = opts.tierLabel || 'Open Community Support';
+      titleEl.textContent = activeTierLabel;
+      donationDesc.textContent = opts.description || 'Every dollar funds artist honorariums, local screening access, and fearless independent cinema.';
+      donationInput.value = String(opts.amount || 50);
+      merchView.hidden = true;
+      donationView.hidden = false;
+      checkoutForm.hidden = false;
+      shippingFields.hidden = true;
+      payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
+    } else {
+      kickerEl.textContent = 'FILMIC MERCH // WORLDWIDE SHIPPING INCLUDED';
+      titleEl.textContent = 'Your Cart';
+      merchView.hidden = false;
+      donationView.hidden = true;
+      renderCart();
+    }
+
+    ensureSquareLoaded();
+  }
+
+  function closeDrawer() {
+    backdrop.hidden = true;
+    drawer.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  // Global helper for Shop & Sponsors pages
+  window.The48Commerce = {
+    openCart: () => openDrawer('merch'),
+    openDonation: (opts) => openDrawer('donation', opts),
+    addToCart: (item) => {
+      const existing = cart.find(
+        (it) => it.id === item.id && it.variantLabel === item.variantLabel
+      );
+      if (existing) {
+        existing.quantity += Number(item.quantity || 1);
+      } else {
+        cart.push({ ...item, quantity: Number(item.quantity || 1) });
+      }
+      saveCart();
+      openDrawer('merch');
+    },
+    openVariantModal: (product) => {
+      const modal = document.getElementById('the48-variant-modal');
+      const vmTitle = document.getElementById('vm-title');
+      const vmImg = document.getElementById('vm-img');
+      const vmDesc = document.getElementById('vm-desc');
+      const vmPrice = document.getElementById('vm-price');
+      const vmSelect = document.getElementById('vm-variant-select');
+      const vmAdd = document.getElementById('vm-add-btn');
+
+      vmTitle.textContent = product.name;
+      vmImg.src = product.image || product.thumbnail || '/images/the-48-logo.svg';
+      vmImg.alt = product.name;
+      vmDesc.textContent = product.description || 'Custom-crafted on demand via Printful. Worldwide shipping included.';
+
+      const variants = product.variants && product.variants.length
+        ? product.variants
+        : [
+            { syncVariantId: 0, label: 'Small (S)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, label: 'Medium (M)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, label: 'Large (L)', price: product.price || 45, image: product.image },
+            { syncVariantId: 0, label: 'XL', price: product.price || 45, image: product.image },
+          ];
+
+      vmSelect.innerHTML = '';
+      variants.forEach((v, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        const label = v.label || [v.color, v.size].filter(Boolean).join(' / ') || v.name || 'Standard';
+        opt.textContent = `${label} — $${Number(v.price).toFixed(2)} CAD`;
+        vmSelect.appendChild(opt);
+      });
+
+      const syncSelected = () => {
+        const v = variants[Number(vmSelect.value)] || variants[0];
+        vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD (Shipping Included)`;
+        if (v.image) vmImg.src = v.image;
+      };
+      vmSelect.onchange = syncSelected;
+      syncSelected();
+
+      vmAdd.onclick = () => {
+        const v = variants[Number(vmSelect.value)] || variants[0];
+        const label = v.label || [v.color, v.size].filter(Boolean).join(' / ') || 'Standard';
+        modal.hidden = true;
+        window.The48Commerce.addToCart({
+          id: product.id || product.name,
+          syncVariantId: v.syncVariantId || 0,
+          name: product.name,
+          variantLabel: label,
+          price: Number(v.price),
+          image: v.image || product.image || product.thumbnail,
+          quantity: 1,
+        });
+      };
+
+      modal.hidden = false;
+    },
+  };
+
+  // Click bindings
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  doneBtn.addEventListener('click', closeDrawer);
+
+  document.getElementById('vm-close').addEventListener('click', () => {
+    document.getElementById('the48-variant-modal').hidden = true;
+  });
+
+  document.addEventListener('click', (e) => {
+    const cartTrigger = e.target.closest('.js-open-cart');
+    if (cartTrigger) {
+      e.preventDefault();
+      openDrawer('merch');
+      return;
+    }
+
+    const donateTrigger = e.target.closest('.js-open-donation');
+    if (donateTrigger) {
+      e.preventDefault();
+      openDrawer('donation', {
+        amount: Number(donateTrigger.dataset.amount || 50),
+        tierLabel: donateTrigger.dataset.tier || 'Open Community Support',
+        description: donateTrigger.dataset.desc || '',
+      });
+      return;
+    }
+
+    const presetBtn = e.target.closest('.js-donate-preset');
+    if (presetBtn) {
+      donationInput.value = presetBtn.dataset.amount || '50';
+      payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
+      return;
+    }
+
+    const qtyBtn = e.target.closest('[data-qty-idx]');
+    if (qtyBtn) {
+      const idx = Number(qtyBtn.dataset.qtyIdx);
+      const delta = Number(qtyBtn.dataset.delta);
+      if (cart[idx]) {
+        cart[idx].quantity += delta;
+        if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+        saveCart();
+        renderCart();
+      }
+    }
+  });
+
+  donationInput.addEventListener('input', () => {
+    const val = Math.max(1, Number(donationInput.value || 0));
+    payBtn.textContent = `Support $${val.toFixed(2)} CAD via Square →`;
+  });
+
+  // Handle Square Checkout Submit
+  checkoutForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.hidden = true;
+    statusEl.className = 'loop-status';
+
+    if (!squareReady || !squareCard) {
+      statusEl.hidden = false;
+      statusEl.classList.add('loop-status--err');
+      statusEl.textContent = 'Add your Square keys in Cloudflare Settings to process live payments.';
+      return;
+    }
+
+    if (activeMode === 'merch') {
+      const addr1 = document.getElementById('chk-addr1').value.trim();
+      const city = document.getElementById('chk-city').value.trim();
+      const zip = document.getElementById('chk-zip').value.trim();
+      if (!addr1 || !city || !zip) {
+        statusEl.hidden = false;
+        statusEl.classList.add('loop-status--err');
+        statusEl.textContent = 'Please complete your shipping street address, city, and postal/ZIP code.';
+        return;
+      }
+    }
+
+    const prevText = payBtn.textContent;
+    payBtn.disabled = true;
+    payBtn.textContent = 'Processing with Square...';
+
+    try {
+      const tokenResult = await squareCard.tokenize();
+      if (tokenResult.status !== 'OK') {
+        throw new Error(tokenResult.errors?.[0]?.message || 'Please check your card details.');
+      }
+
+      const payload = {
+        mode: activeMode,
+        sourceId: tokenResult.token,
+        name: document.getElementById('chk-name').value.trim(),
+        email: document.getElementById('chk-email').value.trim(),
+        tierLabel: activeTierLabel,
+        amount: activeMode === 'donation' ? Number(donationInput.value || 0) : undefined,
+        items: activeMode === 'merch' ? cart : [],
+        shipping:
+          activeMode === 'merch'
+            ? {
+                name: document.getElementById('chk-name').value.trim(),
+                address1: document.getElementById('chk-addr1').value.trim(),
+                city: document.getElementById('chk-city').value.trim(),
+                stateCode: document.getElementById('chk-state').value.trim(),
+                zip: document.getElementById('chk-zip').value.trim(),
+                countryCode: document.getElementById('chk-country').value,
+              }
+            : undefined,
+      };
+
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Payment could not be completed.');
+      }
+
+      if (activeMode === 'merch') {
+        cart = [];
+        saveCart();
+      }
+
+      merchView.hidden = true;
+      donationView.hidden = true;
+      checkoutForm.hidden = true;
+      receiptView.hidden = false;
+      receiptMsg.textContent = data.message;
+      receiptMeta.textContent = `Square Payment ID: ${data.paymentId}${data.printfulOrderId ? ` • Printful Order #${data.printfulOrderId}` : ''}`;
+      if (data.receiptUrl) {
+        receiptLink.href = data.receiptUrl;
+        receiptLink.hidden = false;
+      } else {
+        receiptLink.hidden = true;
+      }
+    } catch (err) {
+      statusEl.hidden = false;
+      statusEl.classList.add('loop-status--err');
+      statusEl.textContent = err.message || 'Payment failed. Please try again.';
+    } finally {
+      payBtn.disabled = false;
+      payBtn.textContent = prevText;
+    }
+  });
+
+  updateCartBadges();
+})();
+</script>

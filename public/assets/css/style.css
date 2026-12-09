@@ -1581,6 +1581,224 @@
     color: #ff6b6f;
   }
 
+
+  /* ========================================================================
+     v10 STAGE 3: IN-SITE CART DRAWER, VARIANT MODAL & BUTTON WIDTH FIX
+     ======================================================================== */
+  /* Fix wrapped yellow "GET IN THE LOOP ->" button on homepage */
+  @media (min-width: 38rem) {
+    .loop-form__row:has(button[type="submit"]) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  .loop-form button[type="submit"] {
+    white-space: nowrap;
+    padding-inline: 1.4rem;
+  }
+
+  /* Header Cart Badge */
+  .header-cart {
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+  }
+  .header-cart__badge {
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline-end: -6px;
+    min-inline-size: 18px;
+    block-size: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--signal-red);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: inline-grid;
+    place-items: center;
+    line-height: 1;
+  }
+  .header-cart__badge[hidden] { display: none; }
+
+  /* Buttonized Merch Cards & Card Links */
+  button.merch-card {
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    inline-size: 100%;
+    font: inherit;
+  }
+  .card-link--btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  /* Slide-Out Cart & Square Checkout Drawer */
+  .cart-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(4, 4, 8, 0.78);
+    backdrop-filter: blur(4px);
+  }
+  .cart-backdrop[hidden], .cart-drawer[hidden], .variant-modal[hidden] { display: none; }
+
+  .cart-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 310;
+    inline-size: min(100vw, 31rem);
+    background: var(--surface-plate);
+    border-inline-start: 2px solid var(--accent-48-gold);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+  .cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-block-end: 1px solid var(--border-hairline);
+    background: var(--surface-void);
+  }
+  .cart-drawer__close {
+    inline-size: 38px;
+    block-size: 38px;
+    background: var(--surface-plate);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .cart-drawer__close:hover { border-color: var(--accent-48-gold); color: var(--accent-48-gold); }
+
+  .cart-drawer__body {
+    padding: 1.35rem 1.5rem 2.25rem;
+    overflow-y: auto;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .cart-items-list { display: grid; gap: 0.85rem; }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+  }
+  .cart-item__img {
+    inline-size: 60px;
+    block-size: 60px;
+    object-fit: cover;
+    border: 1px solid var(--border-hairline);
+  }
+  .cart-item__info { display: grid; gap: 0.15rem; font-size: 0.88rem; }
+  .cart-item__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .cart-item__qty button {
+    inline-size: 28px;
+    block-size: 28px;
+    background: var(--surface-plate);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    cursor: pointer;
+  }
+  .cart-item__qty button:hover { border-color: var(--accent-48-gold); color: var(--accent-48-gold); }
+
+  .cart-summary {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .cart-summary__row { display: flex; justify-content: space-between; gap: 1rem; }
+  .cart-summary__total {
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--border-hairline);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .donation-presets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .donation-presets .btn { padding-inline: 0.4rem; }
+
+  .checkout-divider { block-size: 1px; background: var(--border-hairline); }
+  .checkout-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .checkout-field { display: grid; gap: 0.35rem; }
+  .checkout-form input,
+  .checkout-form select,
+  .variant-modal select {
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: 0.6rem 0.85rem;
+    background: var(--surface-void);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+
+  .square-card-box {
+    padding: 0.85rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    min-block-size: 56px;
+  }
+
+  /* Variant Picker Modal */
+  .variant-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: rgba(4, 4, 8, 0.82);
+    backdrop-filter: blur(4px);
+  }
+  .variant-modal__card {
+    inline-size: min(100%, 40rem);
+    background: var(--surface-plate);
+    border: 2px solid var(--accent-48-gold);
+    overflow: hidden;
+  }
+  .variant-modal__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.35rem 1.5rem 1.65rem;
+  }
+  @media (min-width: 36rem) {
+    .variant-modal__body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+  }
+  .variant-modal__price {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+  }
+
 }
 
 @layer utilities {

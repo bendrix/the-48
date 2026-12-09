@@ -20,93 +20,141 @@ import Layout from '../layouts/Layout.astro';
     <div class="action-cluster">
       <a class="btn btn--primary" href="#featured">Explore Collection ↓</a>
       <a class="btn btn--ghost" href="#headwear-mugs">Tees, Hats &amp; Mugs</a>
-      <a class="btn btn--ghost" href="#" rel="noopener">
+      <button type="button" class="btn btn--ghost js-open-cart">
         <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-cart"/></svg>
-        View Square Cart →
-      </a>
+        View Cart (<span class="js-cart-count">0</span>) →
+      </button>
     </div>
   </div>
+</section>
+
+<!-- LIVE PRINTFUL CATALOG (AUTO-HYDRATES WHEN PRINTFUL_API_TOKEN IS SET IN CLOUDFLARE) -->
+<section id="printful-live-section" class="merch-stage stack" aria-labelledby="live-catalog-heading" hidden>
+  <h2 id="live-catalog-heading"><span class="text-gold">LIVE STORE:</span> ORDER DIRECT <span class="text-red">IN-SITE</span></h2>
+  <div id="printful-live-grid" class="three-col-grid"></div>
 </section>
 
 <section id="featured" class="merch-stage stack" aria-labelledby="featured-heading">
   <h2 id="featured-heading"><span class="text-gold">FILMIC MERCH:</span> OWN THE <span class="text-red">CRAFT</span></h2>
   <div class="merch-spread">
-    <a class="merch-card merch-spread__anchor" href="#" rel="noopener">
+    <button type="button" class="merch-card merch-spread__anchor js-shop-item"
+      data-id="fade-in-tee"
+      data-name="FADE IN: Screenplay Tee"
+      data-price="42"
+      data-image="/images/fade-in-screenplay-tee.jpg"
+      data-desc="For the screenwriter who stopped talking about 'someday' and wrote the script.">
       <div class="merch-card__img"><img src="/images/fade-in-screenplay-tee.jpg" alt="FADE IN Screenplay Tee" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>FADE IN: Screenplay Tee</h3>
         <p>For the screenwriter who stopped talking about "someday" and wrote the script.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="l-cut-j-cut-hoodie"
+      data-name="L-Cut / J-Cut Hoodies"
+      data-price="78"
+      data-image="/images/l-cut-j-cut-hoodies.jpg"
+      data-desc="Audio leads, video follows. Proudly worn by editing geeks.">
       <div class="merch-card__img"><img src="/images/l-cut-j-cut-hoodies.jpg" alt="L-Cut and J-Cut Matching Hoodies" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>L-Cut / J-Cut Hoodies</h3>
         <p>Audio leads, video follows. Proudly worn by editing geeks.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="permit-hoodie"
+      data-name="Permit Hoodie"
+      data-price="78"
+      data-image="/images/permit-wink-hoodie.jpg"
+      data-desc="Front says friendly. Back says keep walking—we're rolling.">
       <div class="merch-card__img"><img src="/images/permit-wink-hoodie.jpg" alt="Trust Me I Have a Permit Hoodie" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Permit Hoodie</h3>
         <p>Front says friendly. Back says keep walking—we're rolling.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="official-48-anorak"
+      data-name="Official 48 Anorak"
+      data-price="95"
+      data-image="/images/official-48-anorak.jpg"
+      data-desc="Weatherproof set shell built for Winnipeg shoots in any forecast.">
       <div class="merch-card__img"><img src="/images/official-48-anorak.jpg" alt="Official The 48 Anorak Jacket" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Official 48 Anorak</h3>
         <p>Weatherproof set shell built for Winnipeg shoots in any forecast.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="media-offline-hoodie"
+      data-name="Media Offline Hoodie"
+      data-price="78"
+      data-image="/images/media-offline-hoodie.jpg"
+      data-desc="The scariest red box in the edit bay—now much warmer to wear.">
       <div class="merch-card__img"><img src="/images/media-offline-hoodie.jpg" alt="Media Offline Hoodie" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Media Offline Hoodie</h3>
         <p>The scariest red box in the edit bay—now much warmer to wear.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
   </div>
 </section>
 
 <section id="headwear-mugs" class="stack" aria-labelledby="headwear-heading">
   <h2 id="headwear-heading"><span class="text-gold">TEES,</span> HEADWEAR &amp; MUGS</h2>
   <div class="three-col-grid">
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="official-48-magenta-tee"
+      data-name="Official 48 Magenta Tee"
+      data-price="42"
+      data-image="/images/official-48-magenta-tee.jpg"
+      data-desc="Rep the clock. Official festival edition.">
       <div class="merch-card__img"><img src="/images/official-48-magenta-tee.jpg" alt="Official The 48 Magenta Logo Tee" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Official 48 Magenta Tee</h3>
         <p>Rep the clock. Official festival edition.</p>
         <span class="card-link">Select Size &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="permit-beanie"
+      data-name="Permit Beanie"
+      data-price="36"
+      data-image="/images/permit-beanie.jpg"
+      data-desc="Essential winter gear for guerrilla shoots on real streets."
+      data-single="One Size">
       <div class="merch-card__img"><img src="/images/permit-beanie.jpg" alt="Trust Me I Have a Permit Beanie" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Permit Beanie</h3>
         <p>Essential winter gear for guerrilla shoots on real streets.</p>
-        <span class="card-link">Select Size &amp; Buy →</span>
+        <span class="card-link">Select &amp; Buy →</span>
       </div>
-    </a>
+    </button>
 
-    <a class="merch-card" href="#" rel="noopener">
+    <button type="button" class="merch-card js-shop-item"
+      data-id="independent-filmmaker-mug"
+      data-name="Independent Filmmaker Mug"
+      data-price="28"
+      data-image="/images/independent-filmmaker-mug.jpg"
+      data-desc="Matte black fuel for the 3:00 AM Sunday export."
+      data-single="11oz Matte Black">
       <div class="merch-card__img"><img src="/images/independent-filmmaker-mug.jpg" alt="The Independent Filmmaker Matte Black Mug" loading="lazy"></div>
       <div class="merch-card__meta">
         <h3>Independent Filmmaker Mug</h3>
         <p>Matte black fuel for the 3:00 AM Sunday export.</p>
-        <span class="card-link">Buy Now →</span>
+        <span class="card-link">Add to Cart →</span>
       </div>
-    </a>
+    </button>
   </div>
 </section>
 
@@ -162,4 +210,62 @@ import Layout from '../layouts/Layout.astro';
     </article>
   </div>
 </section>
+
+<script is:inline>
+(() => {
+  // Bind static fallback cards to Variant Modal
+  document.querySelectorAll('.js-shop-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!window.The48Commerce) return;
+      const single = btn.dataset.single;
+      const price = Number(btn.dataset.price || 45);
+      const image = btn.dataset.image || '';
+      window.The48Commerce.openVariantModal({
+        id: btn.dataset.id,
+        name: btn.dataset.name,
+        price,
+        image,
+        description: btn.dataset.desc,
+        variants: single
+          ? [{ syncVariantId: 0, label: single, price, image }]
+          : undefined,
+      });
+    });
+  });
+
+  // Auto-load live Printful Store products when PRINTFUL_API_TOKEN is set in Cloudflare
+  fetch('/api/products')
+    .then((r) => r.json())
+    .then((data) => {
+      if (!data.configured || !Array.isArray(data.products) || !data.products.length) return;
+      const liveSection = document.getElementById('printful-live-section');
+      const liveGrid = document.getElementById('printful-live-grid');
+      if (!liveSection || !liveGrid) return;
+
+      liveGrid.innerHTML = '';
+      data.products.forEach((product) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'merch-card';
+        card.innerHTML = `
+          <div class="merch-card__img">
+            <img src="${product.thumbnail || '/images/the-48-logo.svg'}" alt="${product.name}" loading="lazy" />
+          </div>
+          <div class="merch-card__meta">
+            <h3>${product.name}</h3>
+            <p class="text-gold">$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
+            <span class="card-link">Select Size &amp; Color →</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          window.The48Commerce?.openVariantModal(product);
+        });
+        liveGrid.appendChild(card);
+      });
+
+      liveSection.hidden = false;
+    })
+    .catch(() => {});
+})();
+</script>
 </Layout>

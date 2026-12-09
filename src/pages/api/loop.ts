@@ -40,7 +40,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       sourcePage = String(form.get('sourcePage') || 'website').trim();
     }
 
-    // Silent anti-spam trap
     if (honeypot) {
       return new Response(
         JSON.stringify({ ok: true, message: "You're in the loop! Watch your inbox for updates from The 48." }),
@@ -48,7 +47,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // Basic validation
     if (!name || !email || !email.includes('@')) {
       return new Response(
         JSON.stringify({ ok: false, error: 'Please enter your name and a valid email address.' }),
@@ -63,7 +61,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // Canadian CASL express opt-in check
     if (!caslConsent) {
       return new Response(
         JSON.stringify({
@@ -77,7 +74,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const timestamp = new Date().toISOString();
     const roleLabel = ROLE_LABELS[role] || role;
 
-    // Read secrets safely from Cloudflare Workers runtime env
     const runtimeEnv = (locals as any)?.runtime?.env || {};
     const sheetsWebhookUrl = runtimeEnv.GOOGLE_SHEETS_WEBHOOK_URL || import.meta.env.GOOGLE_SHEETS_WEBHOOK_URL;
     const senderApiToken = runtimeEnv.SENDER_API_TOKEN || import.meta.env.SENDER_API_TOKEN;
@@ -89,7 +85,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       sender: senderApiToken ? 'pending' : 'not_configured',
     };
 
-    // 1. Save full record to Google Sheets
     if (sheetsWebhookUrl) {
       tasks.push(
         fetch(sheetsWebhookUrl, {
@@ -114,7 +109,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // 2. Add subscriber to Sender (sender.net API v2)
     if (senderApiToken) {
       const senderPayload: Record<string, unknown> = {
         email,

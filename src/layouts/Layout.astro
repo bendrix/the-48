@@ -1,4 +1,6 @@
 ---
+import CartDrawer from '../components/CartDrawer.astro';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -152,9 +154,10 @@ const resolvedImgSrc = rawImg
 
         <!-- Always-Accessible Right Actions: Cart + Responsive Hamburger -->
         <div class="header-persistent">
-          <a class="header-cart" href="/shop/" aria-label="Shopping Cart">
+          <button type="button" class="header-cart js-open-cart" aria-label="Open Shopping Cart">
             <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-cart"/></svg>
-          </a>
+            <span class="header-cart__badge js-cart-count" hidden>0</span>
+          </button>
           <button type="button" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-nav-toggle>
             <span class="nav-toggle__bar" aria-hidden="true"></span>
             <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -387,5 +390,6 @@ const resolvedImgSrc = rawImg
       triggers.forEach((btn) => btn.addEventListener('click', mountPlayer));
     });
   </script>
+  <CartDrawer />
 </body>
 </html>
