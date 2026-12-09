@@ -132,8 +132,11 @@
     <div class="variant-modal__body">
       <div class="vm-media-wrap">
         <div class="media-frame media-frame--1x1">
-          <img id="vm-img" src="" alt="" />
+          <img id="vm-img" src="" alt="" class="js-vm-zoom-img" />
         </div>
+        <button type="button" class="img-zoom-btn" id="vm-zoom-btn" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev" id="vm-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next" id="vm-next" aria-label="Next color" hidden>›</button>
       </div>
@@ -156,6 +159,16 @@
       </div>
     </div>
   </div>
+</div>
+
+
+<!-- FULL-SCREEN IMAGE ZOOM LIGHTBOX -->
+<div id="the48-zoom-lightbox" class="zoom-lightbox" role="dialog" aria-modal="true" aria-label="Full-scale product image" hidden>
+  <button type="button" class="zoom-lightbox__close" id="zoom-lightbox-close" aria-label="Close full-scale image">✕</button>
+  <figure class="zoom-lightbox__figure">
+    <img id="zoom-lightbox-img" src="" alt="" />
+    <figcaption id="zoom-lightbox-caption" class="mono-kicker text-gold"></figcaption>
+  </figure>
 </div>
 
 <script is:inline>
@@ -237,6 +250,7 @@
       const row = document.createElement('div');
       row.className = 'cart-item';
       row.innerHTML = `
+        <button type="button" class="cart-item__remove" data-remove-idx="${idx}" aria-label="Remove ${item.name} from cart" title="Remove item">✕</button>
         <img class="cart-item__img" src="${item.image || '/images/the-48-logo.svg'}" alt="" />
         <div class="cart-item__info">
           <strong>${item.name}</strong>
@@ -341,8 +355,44 @@
     document.body.style.overflow = '';
   }
 
+  const zoomLightbox = document.getElementById('the48-zoom-lightbox');
+  const zoomImg = document.getElementById('zoom-lightbox-img');
+  const zoomCaption = document.getElementById('zoom-lightbox-caption');
+  const zoomClose = document.getElementById('zoom-lightbox-close');
+
+  function openZoom(src, caption) {
+    if (!zoomLightbox || !zoomImg || !src) return;
+    zoomImg.src = src;
+    zoomImg.alt = caption || 'Product preview';
+    if (zoomCaption) zoomCaption.textContent = caption || '';
+    zoomLightbox.hidden = false;
+  }
+
+  function closeZoom() {
+    if (zoomLightbox) zoomLightbox.hidden = true;
+  }
+
+  if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+  if (zoomLightbox) {
+    zoomLightbox.addEventListener('click', (e) => {
+      if (e.target === zoomLightbox) closeZoom();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (zoomLightbox && !zoomLightbox.hidden) {
+        closeZoom();
+      } else if (!document.getElementById('the48-variant-modal').hidden) {
+        document.getElementById('the48-variant-modal').hidden = true;
+      } else if (!drawer.hidden) {
+        closeDrawer();
+      }
+    }
+  });
+
   // Global helper for Shop & Sponsors pages
   window.The48Commerce = {
+    openZoom,
     openCart: () => openDrawer('merch'),
     openDonation: (opts) => openDrawer('donation', opts),
     addToCart: (item) => {
@@ -472,6 +522,17 @@
         });
       }
 
+      const triggerVmZoom = () => {
+        const activeColor = colors[activeColorIdx]?.color;
+        const cap = activeColor && activeColor !== 'Standard'
+          ? `${product.name} — ${activeColor}`
+          : product.name;
+        openZoom(vmImg.src, cap);
+      };
+      const vmZoomBtn = document.getElementById('vm-zoom-btn');
+      if (vmZoomBtn) vmZoomBtn.onclick = triggerVmZoom;
+      vmImg.onclick = triggerVmZoom;
+
       vmPrev.onclick = () => {
         activeColorIdx = (activeColorIdx - 1 + colors.length) % colors.length;
         renderActiveColor();
@@ -535,6 +596,17 @@
     if (presetBtn) {
       donationInput.value = presetBtn.dataset.amount || '50';
       payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
+      return;
+    }
+
+    const removeBtn = e.target.closest('[data-remove-idx]');
+    if (removeBtn) {
+      const idx = Number(removeBtn.dataset.removeIdx);
+      if (idx >= 0 && idx < cart.length) {
+        cart.splice(idx, 1);
+        saveCart();
+        renderCart();
+      }
       return;
     }
 

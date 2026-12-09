@@ -6,6 +6,7 @@ const COLOR_HEX_MAP: Record<string, string> = {
   black: '#141418',
   'jet black': '#111114',
   'solid black': '#141418',
+  'black heather': '#24252a',
   white: '#f4f4f6',
   natural: '#ece4d4',
   cream: '#f3ead8',
@@ -34,6 +35,7 @@ const COLOR_HEX_MAP: Record<string, string> = {
   'heather true royal': '#3a6db8',
   royal: '#2155b3',
   blue: '#2563eb',
+  aqua: '#1696b8',
   'carolina blue': '#7ba4db',
   'light blue': '#9ac2e6',
   'sky blue': '#87ceeb',
@@ -47,6 +49,7 @@ const COLOR_HEX_MAP: Record<string, string> = {
   cardinal: '#8c1d2c',
   maroon: '#631d28',
   burgundy: '#661d2a',
+  oxblood: '#591c22',
   berry: '#8f2d56',
   magenta: '#b82570',
   pink: '#f2a2b8',
@@ -54,6 +57,7 @@ const COLOR_HEX_MAP: Record<string, string> = {
   'soft pink': '#f2b8c6',
   'hot pink': '#e03e87',
   coral: '#e86f68',
+  peach: '#f4b69c',
   orange: '#e06224',
   rust: '#9e472a',
   gold: '#e8b000',
@@ -66,20 +70,23 @@ const COLOR_HEX_MAP: Record<string, string> = {
   'military green': '#4f5841',
   olive: '#5b6340',
   'army green': '#4b5338',
+  sage: '#8ca08c',
   mint: '#98d8c8',
   purple: '#5b3a82',
   'team purple': '#522d80',
   lavender: '#b9a3d6',
+  lilac: '#c5b0de',
   brown: '#5c3c28',
   chocolate: '#4b3222',
   coffee: '#523a2c',
 };
 
+const SIZE_PATTERN = /^(?:xx?s|xs|s|m|l|xl|2xl|3xl|4xl|5xl|xxl|xxxl|xxxxl|one\s*size|osfa|11\s*oz|15\s*oz|20\s*oz)$/i;
+
 function resolveColorHex(colorName: string): string {
   const key = colorName.trim().toLowerCase();
   if (!key) return '#666677';
   if (COLOR_HEX_MAP[key]) return COLOR_HEX_MAP[key];
-  // Partial keyword match (longest key wins)
   const keys = Object.keys(COLOR_HEX_MAP).sort((a, b) => b.length - a.length);
   for (const k of keys) {
     if (key.includes(k)) return COLOR_HEX_MAP[k];
@@ -87,22 +94,60 @@ function resolveColorHex(colorName: string): string {
   return '#7a7a8c';
 }
 
-function parseColorAndSize(v: any, productName: string): { color: string; size: string } {
+function cleanProductTitle(raw: string): string {
+  return String(raw || '')
+    .replace(/\*+\s*all\s+shipping\s*[+&]\s*taxes?\s+included\s*\*+/gi, '')
+    .replace(/\*+\s*shipping\s*[+&]?\s*taxes?\s+included\s*\*+/gi, '')
+    .replace(/\(\s*all\s+shipping\s*[+&]\s*taxes?\s+included\s*\)/gi, '')
+    .replace(/\s*\*+\s*$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function isExcludedProduct(name: string): boolean {
+  const n = name.toLowerCase();
+  // Hide the 3 ISO items requested by the Architect
+  if (n.includes('iso basics') || n.includes('iso art')) return true;
+  if (/iso/.test(n) && /(t-shirt|tee|shirt|mug)/.test(n)) return true;
+  return false;
+}
+
+function parseColorAndSize(v: any, rawProductName: string): { color: string; size: string } {
   let color = String(v.color || '').trim();
   let size = String(v.size || '').trim();
 
   if (!color || !size) {
     const rawName = String(v.name || '');
-    const suffix = rawName.includes(' - ')
-      ? rawName.split(' - ').slice(1).join(' - ').trim()
-      : rawName.replace(productName, '').replace(/^[\s\-–—/]+/, '').trim();
+    // Strip the exact product name prefix (case-insensitive) so hyphens inside "J-Cut" or "T-Shirt" never break splitting
+    let suffix = rawName;
+    if (rawProductName && rawName.toLowerCase().startsWith(rawProductName.toLowerCase())) {
+      suffix = rawName.slice(rawProductName.length);
+    } else if (rawName.includes(' - ')) {
+      suffix = rawName.split(' - ').slice(1).join(' - ');
+    }
+    suffix = cleanProductTitle(suffix).replace(/^[\s\-–—/|:]+/, '').trim();
 
-    if (suffix.includes('/')) {
-      const parts = suffix.split('/').map((s) => s.trim()).filter(Boolean);
-      if (!color && parts[0]) color = parts[0];
-      if (!size && parts[1]) size = parts[1];
-    } else if (!size && suffix) {
-      size = suffix;
+    if (suffix) {
+      const tokens = suffix
+        .split(/\s*(?:\/|\s-\s|,|\|)\s*/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      for (const tok of tokens) {
+        if (!size && SIZE_PATTERN.test(tok)) {
+          size = tok.toUpperCase();
+        } else if (!color && !SIZE_PATTERN.test(tok)) {
+          color = tok;
+        }
+      }
+
+      // Fallback if 2 tokens remained and neither matched regex
+      if (tokens.length >= 2) {
+        if (!color) color = tokens[0];
+        if (!size) size = tokens[1];
+      } else if (tokens.length === 1 && !size && !color) {
+        size = tokens[0];
+      }
     }
   }
 
@@ -167,14 +212,19 @@ export const GET: APIRoute = async ({ locals }) => {
     }
 
     const rawProducts = Array.isArray(listData?.result) ? listData.result : [];
+    const visibleRaw = rawProducts.filter((p: any) => !isExcludedProduct(String(p?.name || '')));
 
     const detailed = await Promise.all(
-      rawProducts.map(async (p: any) => {
+      visibleRaw.map(async (p: any) => {
         try {
           const detailRes = await fetch(`${basePath}/${p.id}`, { headers });
           if (!detailRes.ok) return null;
           const detailData = await detailRes.json();
           const syncProduct = detailData?.result?.sync_product || p;
+          const rawTitle = String(syncProduct.name || p.name || '');
+          if (isExcludedProduct(rawTitle)) return null;
+
+          const cleanTitle = cleanProductTitle(rawTitle);
           const syncVariants = Array.isArray(detailData?.result?.sync_variants)
             ? detailData.result.sync_variants
             : [];
@@ -185,13 +235,13 @@ export const GET: APIRoute = async ({ locals }) => {
               const previewFile = Array.isArray(v.files)
                 ? v.files.find((f: any) => f.type === 'preview') || v.files[0]
                 : null;
-              const { color, size } = parseColorAndSize(v, syncProduct.name || '');
+              const { color, size } = parseColorAndSize(v, rawTitle);
               const shortLabel =
                 color && color !== 'Standard' ? `${color} / ${size}` : size;
 
               return {
                 syncVariantId: v.id,
-                name: String(v.name || syncProduct.name || ''),
+                name: cleanTitle,
                 label: shortLabel,
                 size,
                 color,
@@ -202,7 +252,6 @@ export const GET: APIRoute = async ({ locals }) => {
               };
             });
 
-          // Build deduplicated color swatches for instant image switching
           const colorMap = new Map<string, { color: string; hex: string; image: string; minPrice: number }>();
           for (const v of variants) {
             const key = v.color.toLowerCase();
@@ -228,8 +277,8 @@ export const GET: APIRoute = async ({ locals }) => {
 
           return {
             id: syncProduct.id,
-            name: syncProduct.name,
-            category: inferCategory(syncProduct.name || ''),
+            name: cleanTitle,
+            category: inferCategory(cleanTitle),
             thumbnail: variants[0]?.image || syncProduct.thumbnail_url || '',
             minPrice: Number.isFinite(minPrice) ? minPrice : 0,
             currency: variants[0]?.currency || 'CAD',

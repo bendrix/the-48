@@ -16,7 +16,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="hero-line">By Filmmakers.</span>
     </h1>
     <div class="hero-underline" aria-hidden="true"></div>
-    <p class="hero-lead">Stop hiding behind "someday." Wear the craft you actually do—made for the editors who live in L-cuts and Media Offline warnings, the writers who think in FADE IN, and the guerrilla crews who roll with or without a permit. Worldwide shipping included.</p>
+    <p class="hero-lead">Wear the craft you actually do—made for the editors who live in L-cuts and J-cuts, the writers who think in screenplays, and the guerrilla crews who roll with or without a permit. Worldwide shipping included.</p>
     <div class="action-cluster">
       <a class="btn btn--primary" href="#featured">Featured Collection ↓</a>
       <a class="btn btn--ghost" href="#printful-live-section">Full Live Store ↓</a>
@@ -28,113 +28,134 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 
-<!-- SECTION 1 (TOP): FILMIC MERCH EDITORIAL SPOTLIGHT -->
+<!-- SECTION 1 (TOP): FILMIC MERCH EDITORIAL SPOTLIGHT (LOCKED 1:1 TO LIVE PRINTFUL SKUS) -->
 <section id="featured" class="merch-stage stack" aria-labelledby="featured-heading">
   <h2 id="featured-heading"><span class="text-gold">FILMIC MERCH:</span> OWN THE <span class="text-red">CRAFT</span></h2>
   <div class="merch-spread">
+    <!-- Slot 1 (Hero Left): A Stranger's Gaze -->
     <article class="merch-card merch-card--live merch-spread__anchor js-featured-card"
-      data-id="fade-in-tee"
-      data-match="fade in"
-      data-name="FADE IN: Screenplay Tee"
+      data-id="strangers-gaze"
+      data-match="stranger's gaze,strangers gaze,stranger"
+      data-name="A Stranger's Gaze Filmic Tee"
       data-price="45"
       data-image="/images/fade-in-screenplay-tee.jpg"
-      data-desc="For the screenwriter who stopped talking about 'someday' and wrote the script.">
+      data-desc="For the screenwriter who turned an idea into pages on the table.">
       <div class="merch-card__media-wrap">
-        <div class="merch-card__img"><img src="/images/fade-in-screenplay-tee.jpg" alt="FADE IN Screenplay Tee" loading="lazy"></div>
+        <div class="merch-card__img"><img src="/images/fade-in-screenplay-tee.jpg" alt="A Stranger's Gaze Filmic Tee" loading="lazy"></div>
+        <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="merch-card__meta">
         <div class="swatch-row js-card-swatches" hidden></div>
-        <h3>FADE IN: Screenplay Tee</h3>
-        <p>For the screenwriter who stopped talking about "someday" and wrote the script.</p>
+        <h3 class="js-card-title">A Stranger's Gaze Filmic Tee</h3>
+        <p class="text-gold js-card-price">Loading live price...</p>
         <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
       </div>
     </article>
 
+    <!-- Slot 2: J-Cut / L-Cut -->
     <article class="merch-card merch-card--live js-featured-card"
-      data-id="l-cut-j-cut-hoodie"
-      data-match="l-cut,j-cut"
-      data-name="L-Cut / J-Cut Hoodies"
-      data-price="78"
+      data-id="j-cut-l-cut"
+      data-match="j-cut,l-cut"
+      data-name="J-Cut / L-Cut Filmic Apparel"
+      data-price="45"
       data-image="/images/l-cut-j-cut-hoodies.jpg"
       data-desc="Audio leads, video follows. Proudly worn by editing geeks.">
       <div class="merch-card__media-wrap">
-        <div class="merch-card__img"><img src="/images/l-cut-j-cut-hoodies.jpg" alt="L-Cut and J-Cut Matching Hoodies" loading="lazy"></div>
+        <div class="merch-card__img"><img src="/images/l-cut-j-cut-hoodies.jpg" alt="J-Cut / L-Cut Filmic Apparel" loading="lazy"></div>
+        <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="merch-card__meta">
         <div class="swatch-row js-card-swatches" hidden></div>
-        <h3>L-Cut / J-Cut Hoodies</h3>
-        <p>Audio leads, video follows. Proudly worn by editing geeks.</p>
+        <h3 class="js-card-title">J-Cut / L-Cut Filmic Apparel</h3>
+        <p class="text-gold js-card-price">Loading live price...</p>
         <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
       </div>
     </article>
 
+    <!-- Slot 3: Trust Me I Have a Permit Hat (Black preferred) -->
     <article class="merch-card merch-card--live js-featured-card"
-      data-id="permit-hoodie"
-      data-match="permit"
-      data-name="Permit Hoodie"
-      data-price="78"
-      data-image="/images/permit-wink-hoodie.jpg"
-      data-desc="Front says friendly. Back says keep walking—we're rolling.">
+      data-id="permit-hat"
+      data-match="permit+hat,permit+cap,permit+snapback,permit+beanie,permit"
+      data-prefer-color="black"
+      data-name="&quot;Trust Me I Have a Permit&quot; Hat"
+      data-price="36"
+      data-image="/images/permit-beanie.jpg"
+      data-desc="Essential set headwear for guerrilla crews rolling on real streets.">
       <div class="merch-card__media-wrap">
-        <div class="merch-card__img"><img src="/images/permit-wink-hoodie.jpg" alt="Trust Me I Have a Permit Hoodie" loading="lazy"></div>
+        <div class="merch-card__img"><img src="/images/permit-beanie.jpg" alt="Trust Me I Have a Permit Hat" loading="lazy"></div>
+        <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="merch-card__meta">
         <div class="swatch-row js-card-swatches" hidden></div>
-        <h3>Permit Hoodie</h3>
-        <p>Front says friendly. Back says keep walking—we're rolling.</p>
+        <h3 class="js-card-title">"Trust Me I Have a Permit" Hat</h3>
+        <p class="text-gold js-card-price">Loading live price...</p>
         <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
       </div>
     </article>
 
+    <!-- Slot 4: Official 48 Embroidered Jacket -->
     <article class="merch-card merch-card--live js-featured-card"
-      data-id="official-48-anorak"
+      data-id="official-48-jacket"
       data-match="jacket,anorak"
-      data-name="Official 48 Anorak"
+      data-name="Official 48 Embroidered Jacket"
       data-price="95"
       data-image="/images/official-48-anorak.jpg"
       data-desc="Weatherproof set shell built for Winnipeg shoots in any forecast.">
       <div class="merch-card__media-wrap">
-        <div class="merch-card__img"><img src="/images/official-48-anorak.jpg" alt="Official The 48 Anorak Jacket" loading="lazy"></div>
+        <div class="merch-card__img"><img src="/images/official-48-anorak.jpg" alt="Official The 48 Embroidered Jacket" loading="lazy"></div>
+        <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="merch-card__meta">
         <div class="swatch-row js-card-swatches" hidden></div>
-        <h3>Official 48 Anorak</h3>
-        <p>Weatherproof set shell built for Winnipeg shoots in any forecast.</p>
+        <h3 class="js-card-title">Official 48 Embroidered Jacket</h3>
+        <p class="text-gold js-card-price">Loading live price...</p>
         <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
       </div>
     </article>
 
+    <!-- Slot 5: Filmic Mug -->
     <article class="merch-card merch-card--live js-featured-card"
-      data-id="media-offline-hoodie"
-      data-match="media offline"
-      data-name="Media Offline Hoodie"
-      data-price="78"
-      data-image="/images/media-offline-hoodie.jpg"
-      data-desc="The scariest red box in the edit bay—now much warmer to wear.">
+      data-id="filmic-mug"
+      data-match="mug"
+      data-name="Independent Filmmaker Mug"
+      data-price="28"
+      data-image="/images/independent-filmmaker-mug.jpg"
+      data-desc="Fuel for the 3:00 AM Sunday export.">
       <div class="merch-card__media-wrap">
-        <div class="merch-card__img"><img src="/images/media-offline-hoodie.jpg" alt="Media Offline Hoodie" loading="lazy"></div>
+        <div class="merch-card__img"><img src="/images/independent-filmmaker-mug.jpg" alt="Independent Filmmaker Mug" loading="lazy"></div>
+        <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
         <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
         <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
       </div>
       <div class="merch-card__meta">
         <div class="swatch-row js-card-swatches" hidden></div>
-        <h3>Media Offline Hoodie</h3>
-        <p>The scariest red box in the edit bay—now much warmer to wear.</p>
-        <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
+        <h3 class="js-card-title">Independent Filmmaker Mug</h3>
+        <p class="text-gold js-card-price">Loading live price...</p>
+        <button type="button" class="card-link card-link--btn js-card-open">Select Option →</button>
       </div>
     </article>
   </div>
 </section>
 
-<!-- SECTION 2 (BELOW FEATURED): LIVE PRINTFUL CATALOG WITH COLOR SWATCHES, ARROWS & CATEGORY FILTERS -->
+<!-- SECTION 2 (BELOW FEATURED): LIVE PRINTFUL CATALOG WITH COLOR SWATCHES, ARROWS, ZOOM & CATEGORY FILTERS -->
 <section id="printful-live-section" class="merch-stage stack" aria-labelledby="live-catalog-heading" hidden>
   <div class="live-store-header">
     <h2 id="live-catalog-heading"><span class="text-gold">LIVE STORE:</span> ORDER DIRECT <span class="text-red">IN-SITE</span></h2>
@@ -203,25 +224,46 @@ import Layout from '../layouts/Layout.astro';
 
 <script is:inline>
 (() => {
-  // Helper: wire interactive Prev/Next arrows + Color Swatches onto any merch card
-  function attachInteractiveCard(cardEl, product, keepEditorialImg = false) {
+  const ZOOM_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+
+  // Helper: wire interactive Prev/Next arrows + Color Swatches + Magnifying Glass Zoom
+  function attachInteractiveCard(cardEl, product, preferColor = '') {
     const imgEl = cardEl.querySelector('.merch-card__img img');
+    const titleEl = cardEl.querySelector('.js-card-title') || cardEl.querySelector('h3');
     const prevBtn = cardEl.querySelector('.js-card-prev');
     const nextBtn = cardEl.querySelector('.js-card-next');
+    const zoomBtn = cardEl.querySelector('.js-card-zoom');
     const swatchRow = cardEl.querySelector('.js-card-swatches');
     const priceEl = cardEl.querySelector('.js-card-price');
     const colors = Array.isArray(product.colors) ? product.colors : [];
-    let colorIdx = 0;
 
-    const applyColor = (idx, updateImg = true) => {
-      if (!colors.length) return;
+    let colorIdx = 0;
+    if (preferColor && colors.length) {
+      const prefIdx = colors.findIndex((c) => c.color.toLowerCase().includes(preferColor.toLowerCase()));
+      if (prefIdx >= 0) colorIdx = prefIdx;
+    }
+
+    if (titleEl && product.name) {
+      titleEl.textContent = product.name;
+    }
+
+    const applyColor = (idx) => {
+      if (!colors.length) {
+        if (imgEl && product.thumbnail) imgEl.src = product.thumbnail;
+        if (priceEl && product.minPrice > 0) {
+          priceEl.textContent = `$${Number(product.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+        }
+        return;
+      }
       colorIdx = (idx + colors.length) % colors.length;
       const c = colors[colorIdx];
-      if (updateImg && imgEl && c.image) {
+      if (imgEl && c.image) {
         imgEl.src = c.image;
+        imgEl.alt = `${product.name} — ${c.color}`;
       }
-      if (priceEl && c.minPrice > 0) {
-        priceEl.textContent = `$${Number(c.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+      if (priceEl) {
+        const displayPrice = c.minPrice > 0 ? c.minPrice : product.minPrice;
+        priceEl.textContent = `$${Number(displayPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
       }
       if (swatchRow) {
         swatchRow.querySelectorAll('.swatch-dot').forEach((d, i) => {
@@ -236,14 +278,14 @@ import Layout from '../layouts/Layout.astro';
       colors.forEach((c, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = 'swatch-dot' + (idx === 0 ? ' is-active' : '');
+        dot.className = 'swatch-dot' + (idx === colorIdx ? ' is-active' : '');
         dot.title = c.color;
         dot.setAttribute('aria-label', `Preview ${c.color}`);
-        dot.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        dot.setAttribute('aria-pressed', idx === colorIdx ? 'true' : 'false');
         dot.style.setProperty('--swatch-hex', c.hex || '#666');
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
-          applyColor(idx, true);
+          applyColor(idx);
         });
         swatchRow.appendChild(dot);
       });
@@ -253,31 +295,38 @@ import Layout from '../layouts/Layout.astro';
 
       prevBtn.onclick = (e) => {
         e.stopPropagation();
-        applyColor(colorIdx - 1, true);
+        applyColor(colorIdx - 1);
       };
       nextBtn.onclick = (e) => {
         e.stopPropagation();
-        applyColor(colorIdx + 1, true);
+        applyColor(colorIdx + 1);
       };
     }
 
-    if (!keepEditorialImg && colors.length && colors[0].image && imgEl) {
-      imgEl.src = colors[0].image;
+    applyColor(colorIdx);
+
+    if (zoomBtn) {
+      zoomBtn.onclick = (e) => {
+        e.stopPropagation();
+        const activeColor = colors[colorIdx]?.color;
+        const cap = activeColor && activeColor !== 'Standard'
+          ? `${product.name} — ${activeColor}`
+          : product.name;
+        window.The48Commerce?.openZoom(imgEl?.src || product.thumbnail, cap);
+      };
     }
 
-    const openModal = () => {
+    cardEl.onclick = (e) => {
+      if (e.target.closest('.swatch-dot, .img-nav-arrow, .img-zoom-btn')) return;
       const selectedColor = colors[colorIdx]?.color || '';
       window.The48Commerce?.openVariantModal(product, selectedColor);
-    };
-
-    cardEl.onclick = (e) => {
-      if (e.target.closest('.swatch-dot, .img-nav-arrow')) return;
-      openModal();
     };
   }
 
   // Fallback binding for Featured Cards before Printful loads
   document.querySelectorAll('.js-featured-card').forEach((card) => {
+    const imgEl = card.querySelector('.merch-card__img img');
+    const zoomBtn = card.querySelector('.js-card-zoom');
     const fallbackProduct = {
       id: card.dataset.id,
       name: card.dataset.name,
@@ -285,13 +334,38 @@ import Layout from '../layouts/Layout.astro';
       image: card.dataset.image || '',
       description: card.dataset.desc || '',
     };
+    if (zoomBtn) {
+      zoomBtn.onclick = (e) => {
+        e.stopPropagation();
+        window.The48Commerce?.openZoom(imgEl?.src || fallbackProduct.image, fallbackProduct.name);
+      };
+    }
     card.onclick = (e) => {
-      if (e.target.closest('.swatch-dot, .img-nav-arrow')) return;
+      if (e.target.closest('.swatch-dot, .img-nav-arrow, .img-zoom-btn')) return;
       window.The48Commerce?.openVariantModal(fallbackProduct);
     };
   });
 
-  // Load live Printful catalog, wire swatches + arrows, and auto-link Featured Cards
+  // Match helper supporting compound "permit+hat" rules in priority order
+  function findBestMatch(products, matchSpec, usedIds) {
+    const rules = String(matchSpec || '')
+      .split(',')
+      .map((r) => r.trim().toLowerCase())
+      .filter(Boolean);
+
+    for (const rule of rules) {
+      const parts = rule.split('+').map((s) => s.trim()).filter(Boolean);
+      const found = products.find((p) => {
+        if (usedIds.has(p.id)) return false;
+        const pname = String(p.name || '').toLowerCase();
+        return parts.every((kw) => pname.includes(kw));
+      });
+      if (found) return found;
+    }
+    return null;
+  }
+
+  // Load live Printful catalog, lock Featured Cards 1:1 to live SKUs, and render Live Store
   fetch('/api/products')
     .then((r) => r.json())
     .then((data) => {
@@ -301,21 +375,25 @@ import Layout from '../layouts/Layout.astro';
       const liveGrid = document.getElementById('printful-live-grid');
       if (!liveSection || !liveGrid) return;
 
-      // Upgrade Featured Cards with matching live Printful colors + swatches + arrows
+      // Lock all 5 Featured Cards strictly 1:1 to real live Printful SKUs
+      const usedIds = new Set();
       document.querySelectorAll('.js-featured-card').forEach((card) => {
-        const keywords = String(card.dataset.match || '')
-          .split(',')
-          .map((k) => k.trim().toLowerCase())
-          .filter(Boolean);
-        const matched = products.find((p) => {
-          const pname = String(p.name || '').toLowerCase();
-          return keywords.some((kw) => pname.includes(kw));
-        });
+        let matched = findBestMatch(products, card.dataset.match, usedIds);
+        if (!matched) {
+          matched = products.find((p) => !usedIds.has(p.id)) || null;
+        }
         if (matched) {
-          attachInteractiveCard(card, {
-            ...matched,
-            description: card.dataset.desc || 'Custom-crafted on demand via Printful. Worldwide shipping included.',
-          }, true);
+          usedIds.add(matched.id);
+          attachInteractiveCard(
+            card,
+            {
+              ...matched,
+              description: card.dataset.desc || 'Custom-crafted on demand via Printful. Worldwide shipping included.',
+            },
+            card.dataset.preferColor || ''
+          );
+        } else {
+          card.hidden = true;
         }
       });
 
@@ -334,17 +412,18 @@ import Layout from '../layouts/Layout.astro';
               <div class="merch-card__img">
                 <img src="${product.thumbnail || '/images/the-48-logo.svg'}" alt="${product.name}" loading="lazy" />
               </div>
+              <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">${ZOOM_SVG}</button>
               <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
               <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
             </div>
             <div class="merch-card__meta">
               <div class="swatch-row js-card-swatches" hidden></div>
-              <h3>${product.name}</h3>
+              <h3 class="js-card-title">${product.name}</h3>
               <p class="text-gold js-card-price">$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
               <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
             </div>
           `;
-          attachInteractiveCard(card, product, false);
+          attachInteractiveCard(card, product);
           liveGrid.appendChild(card);
         });
       };

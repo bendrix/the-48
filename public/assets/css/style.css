@@ -2079,6 +2079,107 @@
     color: var(--accent-48-gold);
   }
 
+
+  /* ========================================================================
+     v13 PHASE 2 SHOP & CART POLISH: REMOVE "X", ZOOM BUTTON & LIGHTBOX
+     ======================================================================== */
+  .cart-item {
+    position: relative;
+    padding-block-start: 1rem;
+    padding-inline-end: 2.25rem;
+  }
+  .cart-item__remove {
+    position: absolute;
+    inset-block-start: 0.45rem;
+    inset-inline-end: 0.45rem;
+    inline-size: 26px;
+    block-size: 26px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--surface-plate);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+  .cart-item__remove:hover {
+    border-color: var(--signal-red);
+    color: #ffffff;
+    background: var(--signal-red);
+  }
+
+  /* Magnifying Glass Zoom Button (Cards & Variant Modal) */
+  .img-zoom-btn {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline-end: 0.6rem;
+    z-index: 5;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(8, 8, 12, 0.78);
+    color: #ffffff;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 150ms ease;
+  }
+  .img-zoom-btn:hover {
+    border-color: var(--accent-48-gold);
+    color: var(--accent-48-gold);
+    background: rgba(8, 8, 12, 0.95);
+    transform: scale(1.06);
+  }
+  .js-vm-zoom-img { cursor: zoom-in; }
+
+  /* Full-Screen Foreground Image Zoom Lightbox */
+  .zoom-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    background: rgba(4, 4, 8, 0.92);
+    backdrop-filter: blur(8px);
+  }
+  .zoom-lightbox__close {
+    position: fixed;
+    inset-block-start: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 410;
+    inline-size: 44px;
+    block-size: 44px;
+    background: var(--surface-plate);
+    color: var(--ink-primary);
+    border: 1px solid var(--accent-48-gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .zoom-lightbox__close:hover {
+    background: var(--accent-48-gold);
+    color: var(--ink-on-gold);
+  }
+  .zoom-lightbox__figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    max-inline-size: min(92vw, 56rem);
+    max-block-size: 88vh;
+    margin: 0;
+  }
+  .zoom-lightbox__figure img {
+    max-inline-size: 100%;
+    max-block-size: 78vh;
+    object-fit: contain;
+    background: #ffffff;
+    border: 2px solid var(--accent-48-gold);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+  }
+
 }
 
 @layer utilities {
