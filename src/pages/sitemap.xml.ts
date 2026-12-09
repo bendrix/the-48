@@ -34,8 +34,7 @@ ${allUrls
     <lastmod>${today}</lastmod>
   </url>`
   )
-  .join('
-')}
+  .join('\n')}
 </urlset>`;
 
   return new Response(xml, {
