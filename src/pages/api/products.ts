@@ -94,7 +94,7 @@ export const GET: APIRoute = async ({ locals }) => {
           return {
             id: syncProduct.id,
             name: syncProduct.name,
-            thumbnail: syncProduct.thumbnail_url || variants[0]?.image || '',
+            thumbnail: variants[0]?.image || syncProduct.thumbnail_url || '',
             minPrice: Number.isFinite(minPrice) ? minPrice : 0,
             currency: variants[0]?.currency || 'CAD',
             variants,
