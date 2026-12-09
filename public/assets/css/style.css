@@ -2299,6 +2299,32 @@
     max-block-size: 18rem;
   }
 
+
+  /* ========================================================================
+     v15 PRIVACY POLICY READABILITY
+     ======================================================================== */
+  .privacy-doc {
+    gap: 1.75rem;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+  .privacy-doc h2 {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    color: var(--accent-48-gold);
+  }
+  .privacy-doc ul {
+    display: grid;
+    gap: 0.55rem;
+    padding-inline-start: 1.25rem;
+    color: var(--ink-secondary);
+  }
+  .privacy-doc p {
+    color: var(--ink-secondary);
+    max-inline-size: 74ch;
+  }
+  .privacy-doc a {
+    color: var(--accent-48-gold);
+  }
+
 }
 
 @layer utilities {
