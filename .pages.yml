@@ -1,42 +1,161 @@
-settings: false
+settings:
+  content:
+    merge: true
 
 media:
-  input: public/images
-  output: /images
+  input: public/images/posts
+  output: /images/posts
+  extensions: [jpg, jpeg, png, webp, avif]
+
+components:
+  seo:
+    label: SEO & Social Overrides (Optional)
+    type: object
+    fields:
+      - name: meta_title
+        label: Custom Page Title (Optional)
+        type: string
+      - name: meta_description
+        label: Custom Search Description (Optional)
+        type: text
+      - name: og_image
+        label: Custom Social Share Image (Optional)
+        type: image
+      - name: noindex
+        label: Hide from Search Engines (Noindex)
+        type: boolean
+        default: false
 
 content:
   - name: posts
     label: Festival Blog
     path: src/content/posts
     type: collection
-    filename: "{year}-{month}-{day}-{fields.title}.md"
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}-{primary}.md"
     view:
-      fields: [title, category, date, draft]
+      fields: [title, status, category, date, tags]
+      primary: title
+      sort: [date, title, status]
+      search: [title, tags, category]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Headline
         type: string
         required: true
+      - name: status
+        label: Publish Status
+        type: select
+        default: published
+        options:
+          values:
+            - value: published
+              label: Published (Live or Scheduled)
+            - value: draft
+              label: Draft (Hidden)
+      - name: date
+        label: Publish Date & Time (Winnipeg Time — Future Dates Auto-Schedule)
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+          step: 60
       - name: category
         label: Category
         type: select
+        default: news
         options:
           values:
-            - News
-            - Filmmaker Spotlight
-        default: News
-      - name: date
-        label: Publish Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: cover
-        label: Cover Image
+            - value: news
+              label: News
+            - value: spotlight
+              label: Filmmaker Spotlight
+            - value: press
+              label: Press Release
+            - value: community
+              label: Community
+            - value: events
+              label: Events
+      - name: featured_image
+        label: Cover Image (16:9 Horizontal Recommended)
         type: image
-      - name: draft
-        label: Draft Mode (turn ON to hide from live site)
+      - name: featured_alt
+        label: Cover Image Description (Accessibility Alt Text)
+        type: string
+      - name: excerpt
+        label: Short Summary (1–2 Sentences for Cards & Google)
+        type: text
+      - name: tags
+        label: Tags / Hashtags (e.g. WinnipegFilm, 48HourChallenge)
+        type: string
+        list: true
+      - name: body
+        label: Article Body
+        type: rich-text
+      - name: key_takeaways
+        label: Key Takeaways / TL;DR Bullets (Optional, Max 5)
+        type: string
+        list:
+          max: 5
+      - name: blocks
+        label: Optional Magazine Blocks (Pull Quote, YouTube Video, CTA Banner)
+        type: block
+        list: true
+        blocks:
+          - name: pull_quote
+            label: Filmmaker Pull Quote
+            fields:
+              - name: quote
+                label: Quote Text
+                type: text
+                required: true
+              - name: attribution
+                label: Speaker / Credit
+                type: string
+          - name: video_embed
+            label: YouTube Video Embed (Zero-Lag Facade)
+            fields:
+              - name: youtube_url
+                label: YouTube URL or Video ID
+                type: string
+                required: true
+              - name: caption
+                label: Video Title / Caption
+                type: string
+          - name: callout_cta
+            label: Call-to-Action Banner
+            fields:
+              - name: heading
+                label: Banner Heading
+                type: string
+                required: true
+              - name: text
+                label: Short Description
+                type: text
+              - name: button_label
+                label: Button Label
+                type: string
+                default: Enter The 48
+              - name: button_url
+                label: Button Link (e.g. /how-it-works/ or /shop/)
+                type: string
+                default: /how-it-works/
+      - name: pinned
+        label: Pin to Top of News & Homepage Hero
         type: boolean
         default: false
-      - name: body
-        label: Body Copy
-        type: rich-text
+      - name: author
+        label: Author Credit
+        type: string
+        default: The 48 Film Festival
+      - name: updated
+        label: Last Updated Date & Time (Optional)
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: seo
+        component: seo
