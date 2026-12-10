@@ -3,18 +3,13 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import CanadaMap from '../components/CanadaMap.astro';
 import LoopForm from '../components/LoopForm.astro';
+import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
 
 const allPosts = await getCollection('posts').catch(() => []);
-const publishedPosts = allPosts
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => {
-    const da = a.data.date ? a.data.date.getTime() : 0;
-    const db = b.data.date ? b.data.date.getTime() : 0;
-    if (db !== da) return db - da;
-    return b.id.localeCompare(a.id);
-  });
+const publishedPosts = sortPublishedPosts(allPosts);
 
 const latestPost = publishedPosts[0];
+const latestMeta = latestPost ? getPostTimestamp(latestPost) : null;
 const resolveImg = (raw?: string) => {
   if (!raw) return '/images/community-reel-still.webp';
   const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
@@ -62,9 +57,14 @@ const latestImg = resolveImg(rawLatestCover);
         <img src={latestImg} alt="" loading="eager" width="160" height="104" decoding="async">
       </div>
       <div class="hero-latest-news__body">
-        <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>
+        <div class="hero-latest-news__meta">
+          <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>
+          {latestMeta?.formatted && (
+            <time class="hero-latest-news__time" datetime={latestMeta.iso}>{latestMeta.formatted}</time>
+          )}
+        </div>
         <strong class="hero-latest-news__title">{latestTitle}</strong>
-        <span class="hero-latest-news__cta">Read Story →</span>
+        <span class="hero-latest-news__cta">Read Story</span>
       </div>
     </a>
   </div>

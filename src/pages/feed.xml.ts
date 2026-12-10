@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
 
 export const prerender = false;
 
@@ -15,19 +16,13 @@ function escapeXml(str: string): string {
 export const GET: APIRoute = async ({ url }) => {
   const origin = url.origin || 'https://the48filmfest.ca';
   const posts = await getCollection('posts').catch(() => []);
-  const published = posts
-    .filter((p) => !p.data.draft)
-    .sort((a, b) => {
-      const da = a.data.date ? a.data.date.getTime() : 0;
-      const db = b.data.date ? b.data.date.getTime() : 0;
-      if (db !== da) return db - da;
-      return b.id.localeCompare(a.id);
-    });
+  const published = sortPublishedPosts(posts);
 
   const items = published
     .map((post) => {
       const link = `${origin}/posts/${post.id}/`;
-      const pubDate = post.data.date ? post.data.date.toUTCString() : new Date().toUTCString();
+      const ts = getPostTimestamp(post);
+      const pubDate = ts.dateObj ? ts.dateObj.toUTCString() : new Date().toUTCString();
       const desc = post.data.description || post.data.excerpt || 'Latest news from The 48 Film Festival.';
       return [
         '    <item>',

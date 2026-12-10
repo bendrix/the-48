@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { getPostTimestamp } from '../lib/posts';
 
 export const prerender = false;
 
@@ -25,7 +26,7 @@ export const GET: APIRoute = async ({ url }) => {
     .filter((p) => !p.data.draft)
     .map((p) => ({
       path: `/posts/${p.id}/`,
-      lastmod: p.data.date ? p.data.date.toISOString().split('T')[0] : today,
+      lastmod: getPostTimestamp(p).iso ? getPostTimestamp(p).iso.slice(0, 10) : today,
     }));
 
   const entries = [

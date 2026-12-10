@@ -1,16 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
 
 const allPosts = await getCollection('posts');
-const publishedPosts = allPosts
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => {
-    const da = a.data.date ? a.data.date.getTime() : 0;
-    const db = b.data.date ? b.data.date.getTime() : 0;
-    if (db !== da) return db - da;
-    return b.id.localeCompare(a.id);
-  });
+const publishedPosts = sortPublishedPosts(allPosts);
 
 const resolveImg = (raw?: string) => {
   if (!raw) return null;
@@ -19,6 +13,7 @@ const resolveImg = (raw?: string) => {
 };
 
 const leadPost = publishedPosts[0];
+const leadMeta = leadPost ? getPostTimestamp(leadPost) : null;
 const leadSrc = leadPost ? resolveImg(leadPost.data.cover || leadPost.data.image) : null;
 const morePosts = publishedPosts.slice(1);
 ---
@@ -55,9 +50,14 @@ const morePosts = publishedPosts.slice(1);
           )}
         </div>
         <div class="hero-news-card__body stack">
-          <p class="mono-kicker text-red">{leadPost.data.category || 'LATEST NEWS'}</p>
+          <div class="news-card-meta">
+            <p class="mono-kicker text-red">{leadPost.data.category || 'LATEST NEWS'}</p>
+            {leadMeta?.formatted && (
+              <time class="news-card-time" datetime={leadMeta.iso}>{leadMeta.formatted}</time>
+            )}
+          </div>
           <h2>{leadPost.data.title}</h2>
-          <span class="card-link">Read Full Story →</span>
+          <span class="card-link">Read Full Story</span>
         </div>
       </a>
     ) : (
@@ -85,6 +85,7 @@ const morePosts = publishedPosts.slice(1);
       morePosts.map((post) => {
         const thumbSrc = resolveImg(post.data.cover || post.data.image);
         const postUrl = `/posts/${post.id}/`;
+        const meta = getPostTimestamp(post);
         return (
           <article class="post-card">
             {thumbSrc ? (
@@ -95,7 +96,12 @@ const morePosts = publishedPosts.slice(1);
               <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
             )}
             <h3 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h3>
-            <a class="card-link" href={postUrl}>Read Article →</a>
+            <div class="post-card__footer">
+              <a class="card-link" href={postUrl}>Read Article</a>
+              {meta.formatted && (
+                <time class="post-card__time" datetime={meta.iso}>{meta.formatted}</time>
+              )}
+            </div>
           </article>
         );
       })

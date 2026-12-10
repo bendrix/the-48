@@ -17,6 +17,8 @@ export interface Props {
   category?: string;
   cover?: string;
   image?: string;
+  publishedLabel?: string;
+  publishedIso?: string;
 }
 
 const {
@@ -27,6 +29,8 @@ const {
   category,
   cover,
   image,
+  publishedLabel,
+  publishedIso,
 } = Astro.props;
 
 const pageTitle =
@@ -280,7 +284,12 @@ const structuredData = {
       <article class="post-article stack">
         {title && (
           <header class="post-article__header stack">
-            {category && <p class="mono-kicker text-red">{category}</p>}
+            <div class="post-article__meta">
+              {category && <p class="mono-kicker text-red">{category}</p>}
+              {publishedLabel && (
+                <time class="post-article__time" datetime={publishedIso || ''}>{publishedLabel}</time>
+              )}
+            </div>
             <h1>{title}</h1>
           </header>
         )}
