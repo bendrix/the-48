@@ -158,10 +158,13 @@ export function getPostTimestamp(post: { id: string; data: { date?: Date | strin
   return parseDateValue(post?.data?.date, post?.id);
 }
 
-export function getPostUpdatedTimestamp(post: { data: { updated?: Date | string } }): PostTimestampInfo | null {
+export function getPostUpdatedTimestamp(post: { id?: string; data: { date?: Date | string; updated?: Date | string } }): PostTimestampInfo | null {
   if (!post?.data?.updated) return null;
   const info = parseDateValue(post.data.updated, '');
-  return info.sortMs > 0 ? info : null;
+  if (info.sortMs <= 0) return null;
+  const pub = parseDateValue(post.data.date, post.id || '');
+  if (pub.sortMs > 0 && Math.abs(info.sortMs - pub.sortMs) < 60_000) return null;
+  return info;
 }
 
 export function isPostLive(post: {
@@ -172,10 +175,13 @@ export function isPostLive(post: {
   if (status === 'draft') return false;
   if (!status && post?.data?.draft === true) return false;
 
-  // Scheduled Publishing Guard (America/Winnipeg): hide future-dated posts until their exact publish minute
-  const ts = getPostTimestamp(post);
-  if (ts.sortMs > 0 && ts.sortMs > getWinnipegNowMs() + 60_000) {
-    return false;
+  // Only enforce future-date hiding when explicitly set to 'scheduled'
+  // ('published' ALWAYS goes live immediately regardless of editor laptop timezone!)
+  if (status === 'scheduled') {
+    const ts = getPostTimestamp(post);
+    if (ts.sortMs > 0 && ts.sortMs > getWinnipegNowMs() + 60_000) {
+      return false;
+    }
   }
   return true;
 }
@@ -219,8 +225,26 @@ export function normalizeTag(raw: string): TagInfo | null {
   return { label: cleaned.replace(/\s+/g, ' '), slug };
 }
 
-export function getPostTags(post: { data: { tags?: string[] } }): TagInfo[] {
-  const rawList = Array.isArray(post?.data?.tags) ? post.data.tags : [];
+export function extractInlineHashtags(body?: string): string[] {
+  if (!body) return [];
+  // Strip fenced code blocks and URLs so #anchors in links aren't mistaken for hashtags
+  const cleaned = String(body)
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/https?:\/\/\S+/g, ' ');
+  const found: string[] = [];
+  const re = /(?:^|[\s(>])#([A-Za-z][A-Za-z0-9_-]{1,39})\b/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(cleaned)) !== null) {
+    found.push(m[1]);
+  }
+  return found;
+}
+
+export function getPostTags(post: { body?: string; data: { tags?: string[] } }): TagInfo[] {
+  const rawList = [
+    ...(Array.isArray(post?.data?.tags) ? post.data.tags : []),
+    ...extractInlineHashtags(post?.body),
+  ];
   const seen = new Set<string>();
   const result: TagInfo[] = [];
   for (const item of rawList) {
