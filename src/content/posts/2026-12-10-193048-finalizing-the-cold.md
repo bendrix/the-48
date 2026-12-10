@@ -3,11 +3,15 @@ title: Finalizing the Cold
 status: published
 date: 2026-12-10T14:29
 category: news
+featured_image: /images/posts/DSC04977.jpeg
 excerpt: >-
   I will now repair the48-moviola-mockup.html by completing the truncated FRAME
   02A card in Option 05, properly closing the <main> container, and restoring
   the <script> tag and variables so all five layout modes and interactive
   controls work cleanly.
+tags: []
+key_takeaways: []
+blocks: []
 pinned: true
 author: The 48 Film Festival
 updated: 2026-12-10T14:29
