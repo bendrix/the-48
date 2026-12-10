@@ -20,7 +20,8 @@ export const GET: APIRoute = async ({ url }) => {
     .sort((a, b) => {
       const da = a.data.date ? a.data.date.getTime() : 0;
       const db = b.data.date ? b.data.date.getTime() : 0;
-      return db - da;
+      if (db !== da) return db - da;
+      return b.id.localeCompare(a.id);
     });
 
   const items = published

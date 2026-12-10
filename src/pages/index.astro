@@ -10,7 +10,8 @@ const publishedPosts = allPosts
   .sort((a, b) => {
     const da = a.data.date ? a.data.date.getTime() : 0;
     const db = b.data.date ? b.data.date.getTime() : 0;
-    return db - da;
+    if (db !== da) return db - da;
+    return b.id.localeCompare(a.id);
   });
 
 const latestPost = publishedPosts[0];
@@ -51,8 +52,8 @@ const latestImg = resolveImg(rawLatestCover);
       <div class="hero-underline" aria-hidden="true"></div>
       <p class="hero-lead">Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere in a packed theatre. A Canada-wide film challenge, born in Winnipeg.</p>
       <div class="action-cluster">
-        <a class="btn btn--primary" href="/how-it-works/">Enter The 48 →</a>
-        <a class="btn btn--ghost" href="/showcase/">Showcase &amp; Alumni →</a>
+        <a class="btn btn--primary" href="/how-it-works/">Enter The 48</a>
+        <a class="btn btn--ghost" href="/showcase/">Showcase &amp; Alumni</a>
       </div>
     </div>
 
@@ -117,16 +118,16 @@ const latestImg = resolveImg(rawLatestCover);
 
     <div class="challenge-steps">
       <a class="challenge-step challenge-step--1" href="/how-it-works/">
-        <span class="challenge-step__title"><span class="text-gold">1 //</span> Friday Kickoff: Starts 6 PM</span>
-        <span class="challenge-step__cta">Enter The 48 →</span>
+        <span class="challenge-step__title"><span class="text-gold">1 //</span> Friday: Clock Starts at 6 PM</span>
+        <span class="challenge-step__cta">Enter The 48</span>
       </a>
       <a class="challenge-step challenge-step--2" href="/how-it-works/">
-        <span class="challenge-step__title"><span class="text-gold">2 //</span> Saturday Production</span>
-        <span class="challenge-step__cta">How It Works →</span>
+        <span class="challenge-step__title"><span class="text-gold">2 //</span> Friday to Sunday: Ongoing</span>
+        <span class="challenge-step__cta">How It Works</span>
       </a>
       <a class="challenge-step challenge-step--3" href="/how-it-works/">
-        <span class="challenge-step__title"><span class="text-gold">3 //</span> Sunday Submission: Ends 6 PM</span>
-        <span class="challenge-step__cta">In the Loop →</span>
+        <span class="challenge-step__title"><span class="text-gold">3 //</span> Sunday: Submission at 6 PM</span>
+        <span class="challenge-step__cta">In The Loop</span>
       </a>
     </div>
   </div>

@@ -2838,6 +2838,102 @@
     min-block-size: 44px;
   }
 
+
+  /* ========================================================================
+     v27 ALUMNI SPOTLIGHT FIX, HAMBURGER DRAWER WIDTH, BUTTON TYPOGRAPHY & SQUARE CTA
+     ======================================================================== */
+
+  /* 1. FIX ALUMNI SPOTLIGHT 8-STILL CROSSFADE (Works with <picture> wrappers!) */
+  .alumni-loop picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    animation: alumni-cycle 24s infinite;
+  }
+  .alumni-loop picture img {
+    position: static;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 1;
+    animation: none;
+  }
+  .alumni-loop:hover picture {
+    animation-play-state: paused;
+  }
+  .alumni-loop picture:nth-of-type(1) { animation-delay: 0s; opacity: 1; }
+  .alumni-loop picture:nth-of-type(2) { animation-delay: 3s; }
+  .alumni-loop picture:nth-of-type(3) { animation-delay: 6s; }
+  .alumni-loop picture:nth-of-type(4) { animation-delay: 9s; }
+  .alumni-loop picture:nth-of-type(5) { animation-delay: 12s; }
+  .alumni-loop picture:nth-of-type(6) { animation-delay: 15s; }
+  .alumni-loop picture:nth-of-type(7) { animation-delay: 18s; }
+  .alumni-loop picture:nth-of-type(8) { animation-delay: 21s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .alumni-loop picture { animation: none; opacity: 0; }
+    .alumni-loop picture:first-of-type { opacity: 1; }
+  }
+
+  /* 2. FIX HAMBURGER DRAWER FULL-WIDTH CENTERED BUTTONS & SOCIAL TILES */
+  .mobile-drawer__links li,
+  .mobile-drawer__socials li {
+    display: flex;
+    inline-size: 100%;
+  }
+  .mobile-drawer__links a,
+  .mobile-drawer__actions .header-pill,
+  .mobile-drawer__socials a {
+    display: flex;
+    inline-size: 100%;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+  }
+  .mobile-drawer__links a {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* 3. ELEVATED BUTTON TYPOGRAPHY (Clean Bold Sans-Serif — Zero Monospace Clutter) */
+  .btn {
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.72rem 1.35rem;
+  }
+  .card-link,
+  .card-link--btn {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+  }
+
+  /* 4. PROMINENT OFFICIAL SQUARE PAYMENT BUTTON (High-Craft Silver/White Brand Surface) */
+  .btn--square {
+    background: linear-gradient(180deg, #ffffff 0%, #e5e7ec 100%);
+    color: #08080c;
+    border: 1px solid #d4d7df;
+    font-weight: 700;
+    gap: 0.55rem;
+  }
+  .btn--square .sq-btn-icon {
+    flex-shrink: 0;
+  }
+  .btn--square:hover {
+    background: var(--accent-48-gold);
+    color: var(--ink-on-gold);
+    border-color: var(--accent-48-gold);
+    transform: translate(2px, 1px);
+  }
+
 }
 
 @layer utilities {
