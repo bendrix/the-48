@@ -1153,8 +1153,8 @@
   .nav-toggle.is-open .nav-toggle__bar:nth-child(2) { opacity: 0; }
   .nav-toggle.is-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* PROGRESSIVE COLLAPSE STAGE 1 (<= 74rem): Hide Socials, In the Loop & Download Logo -> Reveal Hamburger */
-  @media (max-width: 74rem) {
+  /* PROGRESSIVE COLLAPSE STAGE 1 (<= 86rem): Hide Socials, In the Loop & Download Logo -> Reveal Hamburger */
+  @media (max-width: 86rem) {
     .header-utility-rail { display: none; }
     .nav-toggle { display: inline-flex; }
   }
@@ -1738,13 +1738,7 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* 2. Hamburger Drawer Hard Desktop Lock + Zero Duplicate Links */
-  @media (min-width: 74.0625rem) {
-    .mobile-drawer { display: none !important; }
-  }
-  @media (min-width: 52.0625rem) and (max-width: 74rem) {
-    .mobile-drawer__nav { display: none; }
-  }
+  /* 2. Hamburger Drawer Hard Desktop Lock moved to 86rem / 86.0625rem in v23+ */
   @media (max-width: 34rem) {
     .mobile-drawer__actions { grid-template-columns: minmax(0, 1fr); }
     .mobile-drawer__socials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2843,14 +2837,21 @@
      v27 ALUMNI SPOTLIGHT FIX, HAMBURGER DRAWER WIDTH, BUTTON TYPOGRAPHY & SQUARE CTA
      ======================================================================== */
 
-  /* 1. FIX ALUMNI SPOTLIGHT 8-STILL CROSSFADE (Works with <picture> wrappers!) */
+  /* 1. ALUMNI SPOTLIGHT 7-STILL CROSSFADE (21s seamless loop — 3s per still, zero blank gap) */
+  @keyframes alumni-cycle-7 {
+    0%     { opacity: 0; }
+    3.5%   { opacity: 1; }
+    14.3%  { opacity: 1; }
+    17.8%  { opacity: 0; }
+    100%   { opacity: 0; }
+  }
   .alumni-loop picture {
     position: absolute;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
     opacity: 0;
-    animation: alumni-cycle 24s infinite;
+    animation: alumni-cycle-7 21s infinite;
   }
   .alumni-loop picture img {
     position: static;
@@ -2870,7 +2871,6 @@
   .alumni-loop picture:nth-of-type(5) { animation-delay: 12s; }
   .alumni-loop picture:nth-of-type(6) { animation-delay: 15s; }
   .alumni-loop picture:nth-of-type(7) { animation-delay: 18s; }
-  .alumni-loop picture:nth-of-type(8) { animation-delay: 21s; }
 
   @media (prefers-reduced-motion: reduce) {
     .alumni-loop picture { animation: none; opacity: 0; }
