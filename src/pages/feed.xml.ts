@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
+import {
+  sortPublishedPosts,
+  getPostTimestamp,
+  getCategoryInfo,
+  getPostExcerpt,
+} from '../lib/posts';
 
 export const prerender = false;
 
@@ -23,14 +28,16 @@ export const GET: APIRoute = async ({ url }) => {
       const link = `${origin}/posts/${post.id}/`;
       const ts = getPostTimestamp(post);
       const pubDate = ts.dateObj ? ts.dateObj.toUTCString() : new Date().toUTCString();
-      const desc = post.data.description || post.data.excerpt || 'Latest news from The 48 Film Festival.';
+      const desc = getPostExcerpt(post);
+      const cat = getCategoryInfo(post.data.category).label;
       return [
         '    <item>',
         `      <title>${escapeXml(post.data.title)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
         `      <pubDate>${pubDate}</pubDate>`,
-        `      <description>${escapeXml(String(desc))}</description>`,
+        `      <category>${escapeXml(cat)}</category>`,
+        `      <description>${escapeXml(desc)}</description>`,
         '    </item>',
       ].join('\n');
     })

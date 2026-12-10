@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { getPostTimestamp } from '../lib/posts';
+import {
+  CATEGORY_DEFINITIONS,
+  sortPublishedPosts,
+  getPostTimestamp,
+  getAllTags,
+} from '../lib/posts';
 
 export const prerender = false;
 
@@ -22,16 +27,31 @@ export const GET: APIRoute = async ({ url }) => {
   const today = new Date().toISOString().split('T')[0];
 
   const posts = await getCollection('posts').catch(() => []);
-  const postEntries = posts
-    .filter((p) => !p.data.draft)
-    .map((p) => ({
+  const published = sortPublishedPosts(posts).filter((p) => !p.data.seo?.noindex);
+
+  const postEntries = published.map((p) => {
+    const iso = getPostTimestamp(p).iso;
+    return {
       path: `/posts/${p.id}/`,
-      lastmod: getPostTimestamp(p).iso ? getPostTimestamp(p).iso.slice(0, 10) : today,
-    }));
+      lastmod: iso ? iso.slice(0, 10) : today,
+    };
+  });
+
+  const tagEntries = getAllTags(published).map((tag) => ({
+    path: `/blog/tag/${tag.slug}/`,
+    lastmod: today,
+  }));
+
+  const categoryEntries = CATEGORY_DEFINITIONS.map((cat) => ({
+    path: `/blog/category/${cat.slug}/`,
+    lastmod: today,
+  }));
 
   const entries = [
     ...STATIC_ROUTES.map((path) => ({ path, lastmod: today })),
     ...postEntries,
+    ...categoryEntries,
+    ...tagEntries,
   ];
 
   const urlNodes = entries

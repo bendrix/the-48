@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import {
+  CATEGORY_DEFINITIONS,
+  sortPublishedPosts,
+  getPostTags,
+  getPostTimestamp,
+  getPostImage,
+  getCategoryInfo,
+  getReadingTime,
+} from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('posts').catch(() => []);
+  const published = sortPublishedPosts(allPosts);
+
+  return CATEGORY_DEFINITIONS.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      cat,
+      posts: published.filter((post) => getCategoryInfo(post.data.category).slug === cat.slug),
+    },
+  }));
+}
+
+const { cat, posts } = Astro.props;
+---
+
+<Layout
+  title={`${cat.label} | Latest News | The 48 Film Festival`}
+  description={`${cat.label} updates and stories from The 48 Film Festival in Winnipeg and across Canada.`}
+  showAside={false}
+>
+<section class="archive-header stack" aria-labelledby="cat-heading">
+  <nav class="post-breadcrumb" aria-label="Breadcrumb">
+    <a href="/blog/">← Back to All News</a>
+  </nav>
+  <p class="mono-kicker text-gold">CATEGORY // {posts.length} {posts.length === 1 ? 'STORY' : 'STORIES'}</p>
+  <h1 id="cat-heading">{cat.label}</h1>
+
+  <nav class="category-pill-row" aria-label="News categories">
+    <a class="category-pill" href="/blog/">All Stories</a>
+    {CATEGORY_DEFINITIONS.map((item) => (
+      <a
+        class={`category-pill ${item.slug === cat.slug ? 'is-active' : ''}`}
+        href={`/blog/category/${item.slug}/`}
+        aria-current={item.slug === cat.slug ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</section>
+
+<section class="stack" aria-label={`${cat.label} stories`}>
+  {posts.length > 0 ? (
+    <div class="three-col-grid">
+      {posts.map((post) => {
+        const thumbSrc = getPostImage(post);
+        const postUrl = `/posts/${post.id}/`;
+        const meta = getPostTimestamp(post);
+        const tags = getPostTags(post).slice(0, 3);
+        return (
+          <article class="post-card">
+            {thumbSrc ? (
+              <a class="media-frame media-frame--16x9" href={postUrl}>
+                <img src={thumbSrc} alt={post.data.featured_alt || post.data.title} loading="lazy" width="800" height="450" decoding="async">
+              </a>
+            ) : (
+              <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
+            )}
+            <div class="post-card__body stack">
+              <div class="news-card-meta">
+                <span class="post-cat-inline">{cat.label}</span>
+                <span class="post-reading-inline">{getReadingTime(post)}</span>
+              </div>
+              <h2 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h2>
+              {post.data.excerpt && <p class="post-card__excerpt">{post.data.excerpt}</p>}
+              {tags.length > 0 && (
+                <ul class="tag-chip-list" aria-label="Post tags">
+                  {tags.map((t) => (
+                    <li><a class="tag-chip tag-chip--sm" href={`/blog/tag/${t.slug}/`}>#{t.label}</a></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="post-card__footer">
+              <a class="card-link" href={postUrl}>Read Article</a>
+              {meta.formatted && (
+                <time class="post-card__time" datetime={meta.iso}>{meta.formatted}</time>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="plate-card plate-card--gold-top stack">
+      <h2>No {cat.label} Stories Published Yet</h2>
+      <p class="text-muted">As soon as a {cat.label.toLowerCase()} story is published in Pages CMS, it will automatically appear here.</p>
+      <div class="action-cluster">
+        <a class="btn btn--primary" href="/blog/">View All Latest News</a>
+        <a class="btn btn--ghost" href="/#in-the-loop">Get In The Loop</a>
+      </div>
+    </div>
+  )}
+</section>
+</Layout>

@@ -3,23 +3,18 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import CanadaMap from '../components/CanadaMap.astro';
 import LoopForm from '../components/LoopForm.astro';
-import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
+import { sortPublishedPosts, getPostTimestamp, getPostImage } from '../lib/posts';
 
 const allPosts = await getCollection('posts').catch(() => []);
 const publishedPosts = sortPublishedPosts(allPosts);
 
 const latestPost = publishedPosts[0];
 const latestMeta = latestPost ? getPostTimestamp(latestPost) : null;
-const resolveImg = (raw?: string) => {
-  if (!raw) return '/images/community-reel-still.webp';
-  const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
-  return prefixed.replaceAll(' ', '%20');
-};
 const latestHref = latestPost ? `/posts/${latestPost.id}/` : '/blog/';
 const latestTitle = latestPost?.data?.title || '2026 Season Announcements & Filmmaker Spotlights';
-const rawLatestCover = latestPost?.data?.cover || latestPost?.data?.image;
-const hasCustomNewsCover = Boolean(rawLatestCover);
-const latestImg = resolveImg(rawLatestCover);
+const resolvedLatestCover = latestPost ? getPostImage(latestPost) : null;
+const hasCustomNewsCover = Boolean(resolvedLatestCover);
+const latestImg = resolvedLatestCover || '/images/community-reel-still.webp';
 ---
 
 <Layout

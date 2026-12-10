@@ -11,30 +11,50 @@ import CartDrawer from '../components/CartDrawer.astro';
 
 export interface Props {
   title?: string;
+  metaTitle?: string;
   description?: string;
   showAside?: boolean;
   isPost?: boolean;
   category?: string;
+  categorySlug?: string;
   cover?: string;
   image?: string;
+  ogImage?: string;
+  featuredAlt?: string;
+  author?: string;
+  readingTime?: string;
   publishedLabel?: string;
   publishedIso?: string;
+  updatedLabel?: string;
+  updatedIso?: string;
+  tags?: Array<{ label: string; slug: string }>;
+  noindex?: boolean;
 }
 
 const {
   title,
+  metaTitle,
   description,
   showAside = false,
   isPost = false,
   category,
+  categorySlug,
   cover,
   image,
+  ogImage,
+  featuredAlt,
+  author,
+  readingTime,
   publishedLabel,
   publishedIso,
+  updatedLabel,
+  updatedIso,
+  tags = [],
+  noindex = false,
 } = Astro.props;
 
 const pageTitle =
-  title || "The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!";
+  metaTitle || title || "The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!";
 const pageDescription =
   description ||
   "Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere on a real cinema screen. A Canada-wide film challenge, born in Winnipeg.";
@@ -43,10 +63,11 @@ const rawImg = cover || image;
 const resolvedImgSrc = rawImg
   ? (rawImg.startsWith("/") || rawImg.startsWith("http") ? rawImg : "/" + rawImg).replaceAll(" ", "%20")
   : null;
+const rawOg = ogImage || resolvedImgSrc;
 const siteOrigin = (Astro.site?.origin || 'https://the48filmfest.ca').replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const ogImageUrl = resolvedImgSrc
-  ? (resolvedImgSrc.startsWith('http') ? resolvedImgSrc : `${siteOrigin}${resolvedImgSrc}`)
+const ogImageUrl = rawOg
+  ? (rawOg.startsWith('http') ? rawOg : `${siteOrigin}${rawOg.startsWith('/') ? rawOg : '/' + rawOg}`)
   : `${siteOrigin}/images/og-the48.jpg`;
 
 const structuredData = {
@@ -93,6 +114,30 @@ const structuredData = {
         },
       },
     },
+    ...(isPost && title
+      ? [
+          {
+            '@type': 'NewsArticle',
+            '@id': `${canonicalUrl}#article`,
+            headline: title,
+            description: pageDescription,
+            image: [ogImageUrl],
+            datePublished: publishedIso || undefined,
+            dateModified: updatedIso || publishedIso || undefined,
+            articleSection: category || 'News',
+            keywords: tags.length ? tags.map((t) => t.label).join(', ') : undefined,
+            author: {
+              '@type': 'Organization',
+              name: author || 'The 48 Film Festival',
+            },
+            publisher: { '@id': `${siteOrigin}/#organization` },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': canonicalUrl,
+            },
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -103,6 +148,7 @@ const structuredData = {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription}>
+  {noindex && <meta name="robots" content="noindex, nofollow">}
   <meta name="theme-color" content="#08080C">
   <link rel="canonical" href={canonicalUrl}>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -282,21 +328,49 @@ const structuredData = {
   <main id="main-content" class="site-main stack">
     {isPost ? (
       <article class="post-article stack">
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+          <a href="/blog/">← Back to Latest News</a>
+          {category && categorySlug && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={`/blog/category/${categorySlug}/`}>{category}</a>
+            </>
+          )}
+        </nav>
+
         {title && (
           <header class="post-article__header stack">
             <div class="post-article__meta">
-              {category && <p class="mono-kicker text-red">{category}</p>}
+              {category && categorySlug ? (
+                <a class="post-cat-badge" href={`/blog/category/${categorySlug}/`}>{category}</a>
+              ) : (
+                category && <span class="post-cat-badge">{category}</span>
+              )}
               {publishedLabel && (
                 <time class="post-article__time" datetime={publishedIso || ''}>{publishedLabel}</time>
               )}
+              {readingTime && <span class="post-reading-pill">{readingTime}</span>}
+              {author && <span class="post-author-credit">By {author}</span>}
             </div>
             <h1>{title}</h1>
+            {updatedLabel && (
+              <p class="post-updated-note">
+                Updated <time datetime={updatedIso || ''}>{updatedLabel}</time>
+              </p>
+            )}
+            {tags.length > 0 && (
+              <ul class="tag-chip-list" aria-label="Article tags">
+                {tags.map((tag) => (
+                  <li><a class="tag-chip" href={`/blog/tag/${tag.slug}/`}>#{tag.label}</a></li>
+                ))}
+              </ul>
+            )}
           </header>
         )}
 
         {resolvedImgSrc && (
           <figure class="media-frame media-frame--16x9">
-            <img src={resolvedImgSrc} alt={title || 'The 48 Film Festival'} width="1200" height="675" decoding="async">
+            <img src={resolvedImgSrc} alt={featuredAlt || title || 'The 48 Film Festival'} fetchpriority="high" width="1200" height="675" decoding="async">
           </figure>
         )}
 

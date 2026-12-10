@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import {
+  sortPublishedPosts,
+  getAllTags,
+  getPostTags,
+  getPostTimestamp,
+  getPostImage,
+  getCategoryInfo,
+  getReadingTime,
+} from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('posts').catch(() => []);
+  const published = sortPublishedPosts(allPosts);
+  const tags = getAllTags(published);
+
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tag,
+      posts: published.filter((post) => getPostTags(post).some((t) => t.slug === tag.slug)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Layout
+  title={`#${tag.label} | Latest News | The 48 Film Festival`}
+  description={`Articles, announcements, and filmmaker spotlights tagged #${tag.label} from The 48 Film Festival.`}
+  showAside={false}
+>
+<section class="archive-header stack" aria-labelledby="tag-heading">
+  <nav class="post-breadcrumb" aria-label="Breadcrumb">
+    <a href="/blog/">← Back to All News</a>
+  </nav>
+  <p class="mono-kicker text-gold">TOPIC ARCHIVE // {posts.length} {posts.length === 1 ? 'STORY' : 'STORIES'}</p>
+  <h1 id="tag-heading"><span class="text-red">#</span>{tag.label}</h1>
+</section>
+
+<section class="stack" aria-label={`Stories tagged #${tag.label}`}>
+  <div class="three-col-grid">
+    {posts.map((post) => {
+      const thumbSrc = getPostImage(post);
+      const postUrl = `/posts/${post.id}/`;
+      const meta = getPostTimestamp(post);
+      const cat = getCategoryInfo(post.data.category);
+      const tags = getPostTags(post).slice(0, 3);
+      return (
+        <article class="post-card">
+          {thumbSrc ? (
+            <a class="media-frame media-frame--16x9" href={postUrl}>
+              <img src={thumbSrc} alt={post.data.featured_alt || post.data.title} loading="lazy" width="800" height="450" decoding="async">
+            </a>
+          ) : (
+            <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
+          )}
+          <div class="post-card__body stack">
+            <div class="news-card-meta">
+              <a class="post-cat-inline" href={`/blog/category/${cat.slug}/`}>{cat.label}</a>
+              <span class="post-reading-inline">{getReadingTime(post)}</span>
+            </div>
+            <h2 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h2>
+            {post.data.excerpt && <p class="post-card__excerpt">{post.data.excerpt}</p>}
+            {tags.length > 0 && (
+              <ul class="tag-chip-list" aria-label="Post tags">
+                {tags.map((t) => (
+                  <li><a class="tag-chip tag-chip--sm" href={`/blog/tag/${t.slug}/`}>#{t.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div class="post-card__footer">
+            <a class="card-link" href={postUrl}>Read Article</a>
+            {meta.formatted && (
+              <time class="post-card__time" datetime={meta.iso}>{meta.formatted}</time>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+</Layout>

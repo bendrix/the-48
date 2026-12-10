@@ -1,20 +1,28 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { sortPublishedPosts, getPostTimestamp } from '../lib/posts';
+import {
+  CATEGORY_DEFINITIONS,
+  sortPublishedPosts,
+  getPostTimestamp,
+  getPostImage,
+  getPostTags,
+  getAllTags,
+  getCategoryInfo,
+  getReadingTime,
+  getPostExcerpt,
+} from '../lib/posts';
 
-const allPosts = await getCollection('posts');
+const allPosts = await getCollection('posts').catch(() => []);
 const publishedPosts = sortPublishedPosts(allPosts);
-
-const resolveImg = (raw?: string) => {
-  if (!raw) return null;
-  const prefixed = raw.startsWith('/') || raw.startsWith('http') ? raw : '/' + raw;
-  return prefixed.replaceAll(' ', '%20');
-};
+const topTags = getAllTags(publishedPosts).slice(0, 10);
 
 const leadPost = publishedPosts[0];
 const leadMeta = leadPost ? getPostTimestamp(leadPost) : null;
-const leadSrc = leadPost ? resolveImg(leadPost.data.cover || leadPost.data.image) : null;
+const leadSrc = leadPost ? getPostImage(leadPost) : null;
+const leadCat = leadPost ? getCategoryInfo(leadPost.data.category) : null;
+const leadRead = leadPost ? getReadingTime(leadPost) : null;
+const leadTags = leadPost ? getPostTags(leadPost).slice(0, 3) : [];
 const morePosts = publishedPosts.slice(1);
 ---
 
@@ -44,20 +52,26 @@ const morePosts = publishedPosts.slice(1);
       <a class="hero-news-card" href={`/posts/${leadPost.id}/`}>
         <div class="media-frame media-frame--16x9">
           {leadSrc ? (
-            <img src={leadSrc} alt={leadPost.data.title} loading="eager" width="800" height="450" decoding="async">
+            <img src={leadSrc} alt={leadPost.data.featured_alt || leadPost.data.title} loading="eager" width="800" height="450" decoding="async">
           ) : (
             <img src="/images/48-crowd-2025.jpg" alt={leadPost.data.title} loading="eager" width="1600" height="900" decoding="async">
           )}
         </div>
         <div class="hero-news-card__body stack">
           <div class="news-card-meta">
-            <p class="mono-kicker text-red">{leadPost.data.category || 'LATEST NEWS'}</p>
+            <p class="mono-kicker text-red">
+              {leadPost.data.pinned ? 'PINNED // ' : ''}{leadCat?.label || 'NEWS'}
+            </p>
             {leadMeta?.formatted && (
               <time class="news-card-time" datetime={leadMeta.iso}>{leadMeta.formatted}</time>
             )}
           </div>
           <h2>{leadPost.data.title}</h2>
-          <span class="card-link">Read Full Story</span>
+          {leadPost.data.excerpt && <p class="text-muted">{leadPost.data.excerpt}</p>}
+          <div class="news-card-meta">
+            <span class="card-link">Read Full Story</span>
+            {leadRead && <span class="post-reading-pill">{leadRead}</span>}
+          </div>
         </div>
       </a>
     ) : (
@@ -69,11 +83,29 @@ const morePosts = publishedPosts.slice(1);
           <p class="mono-kicker text-red">LATEST NEWS // FEATURED STORY</p>
           <h2>2026 Season Announcements &amp; Filmmaker Spotlights</h2>
           <p class="text-muted">Publish your newest post inside Pages CMS and it automatically takes over this clickable 16:9 lead slot right at the top of the page.</p>
-          <span class="card-link">Read Full Story →</span>
+          <span class="card-link">Read Full Story</span>
         </div>
       </a>
     )}
   </div>
+</section>
+
+<!-- CATEGORY & TAG DISCOVERY BAR -->
+<section class="editorial-filter-bar stack" aria-label="Filter news by category or tag">
+  <nav class="category-pill-row" aria-label="News categories">
+    <a class="category-pill is-active" href="/blog/" aria-current="page">All Stories</a>
+    {CATEGORY_DEFINITIONS.map((cat) => (
+      <a class="category-pill" href={`/blog/category/${cat.slug}/`}>{cat.label}</a>
+    ))}
+  </nav>
+
+  {topTags.length > 0 && (
+    <ul class="tag-chip-list" aria-label="Popular topics">
+      {topTags.map((tag) => (
+        <li><a class="tag-chip" href={`/blog/tag/${tag.slug}/`}>#{tag.label}</a></li>
+      ))}
+    </ul>
+  )}
 </section>
 
 <!-- MORE NEWS GRID + FORWARD / BACK PAGINATION -->
@@ -83,19 +115,36 @@ const morePosts = publishedPosts.slice(1);
   <div class="three-col-grid">
     {morePosts.length > 0 ? (
       morePosts.map((post) => {
-        const thumbSrc = resolveImg(post.data.cover || post.data.image);
+        const thumbSrc = getPostImage(post);
         const postUrl = `/posts/${post.id}/`;
         const meta = getPostTimestamp(post);
+        const cat = getCategoryInfo(post.data.category);
+        const tags = getPostTags(post).slice(0, 3);
+        const excerpt = post.data.excerpt || '';
         return (
           <article class="post-card">
             {thumbSrc ? (
               <a class="media-frame media-frame--16x9" href={postUrl}>
-                <img src={thumbSrc} alt={post.data.title} loading="lazy" width="800" height="450" decoding="async">
+                <img src={thumbSrc} alt={post.data.featured_alt || post.data.title} loading="lazy" width="800" height="450" decoding="async">
               </a>
             ) : (
               <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
             )}
-            <h3 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h3>
+            <div class="post-card__body stack">
+              <div class="news-card-meta">
+                <a class="post-cat-inline" href={`/blog/category/${cat.slug}/`}>{cat.label}</a>
+                <span class="post-reading-inline">{getReadingTime(post)}</span>
+              </div>
+              <h3 class="post-card__title"><a href={postUrl}>{post.data.title}</a></h3>
+              {excerpt && <p class="post-card__excerpt">{excerpt}</p>}
+              {tags.length > 0 && (
+                <ul class="tag-chip-list" aria-label="Post tags">
+                  {tags.map((tag) => (
+                    <li><a class="tag-chip tag-chip--sm" href={`/blog/tag/${tag.slug}/`}>#{tag.label}</a></li>
+                  ))}
+                </ul>
+              )}
+            </div>
             <div class="post-card__footer">
               <a class="card-link" href={postUrl}>Read Article</a>
               {meta.formatted && (
@@ -116,7 +165,7 @@ const morePosts = publishedPosts.slice(1);
             <h3>Made By 48 Filmmakers: Launch Reel</h3>
           </div>
           <div class="card-cta-anchor">
-            <a class="card-link" href="/showcase/">Watch on Showcase →</a>
+            <a class="card-link" href="/showcase/">Watch on Showcase</a>
           </div>
         </article>
 
@@ -129,7 +178,7 @@ const morePosts = publishedPosts.slice(1);
             <h3>$25,000+ Paid Directly to MB Artists</h3>
           </div>
           <div class="card-cta-anchor">
-            <a class="card-link" href="/sponsors/">Explore Support Tiers →</a>
+            <a class="card-link" href="/sponsors/">Explore Support Tiers</a>
           </div>
         </article>
 
@@ -142,7 +191,7 @@ const morePosts = publishedPosts.slice(1);
             <h3>Authentic Filmic Merch: New Drops</h3>
           </div>
           <div class="card-cta-anchor">
-            <a class="card-link" href="/shop/">Explore Shop →</a>
+            <a class="card-link" href="/shop/">Explore Shop</a>
           </div>
         </article>
       </>
@@ -151,9 +200,9 @@ const morePosts = publishedPosts.slice(1);
 
   <!-- FORWARD / BACK NEWS PAGINATION -->
   <nav class="news-pagination" aria-label="News pagination">
-    <span class="btn btn--ghost news-pagination__btn is-disabled" aria-disabled="true">← Newer News</span>
+    <span class="btn btn--ghost news-pagination__btn is-disabled" aria-disabled="true">Newer News</span>
     <span class="mono-kicker text-gold">PAGE 01 // NEWS ARCHIVE</span>
-    <a class="btn btn--ghost news-pagination__btn" href="/showcase/">Filmmaker Voices →</a>
+    <a class="btn btn--ghost news-pagination__btn" href="/showcase/">Filmmaker Voices</a>
   </nav>
 </section>
 </Layout>

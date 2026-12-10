@@ -1,32 +1,164 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { getPostTimestamp } from '../../lib/posts';
+import {
+  sortPublishedPosts,
+  getPostTimestamp,
+  getPostUpdatedTimestamp,
+  getPostImage,
+  getPostOgImage,
+  getPostTags,
+  getCategoryInfo,
+  getReadingTime,
+  getPostExcerpt,
+  getRelatedPosts,
+  extractYouTubeId,
+} from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts
-    .filter((post) => !post.data.draft)
-    .map((post) => ({
-      params: { slug: post.id },
-      props: { post },
-    }));
+  const allPosts = await getCollection('posts').catch(() => []);
+  const published = sortPublishedPosts(allPosts);
+  return published.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPublished: published },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, allPublished } = Astro.props;
 const { Content } = await render(post);
 const meta = getPostTimestamp(post);
+const updatedMeta = getPostUpdatedTimestamp(post);
+const cat = getCategoryInfo(post.data.category);
+const tags = getPostTags(post);
+const readingTime = getReadingTime(post);
+const coverImg = getPostImage(post) || undefined;
+const ogImg = getPostOgImage(post);
+const excerpt = getPostExcerpt(post);
+const takeaways = Array.isArray(post.data.key_takeaways) ? post.data.key_takeaways : [];
+const blocks = Array.isArray(post.data.blocks) ? post.data.blocks : [];
+const relatedPosts = getRelatedPosts(post, allPublished, 3);
 ---
 
 <Layout
   title={post.data.title}
-  category={post.data.category}
-  cover={post.data.cover}
-  image={post.data.image}
+  metaTitle={post.data.seo?.meta_title || `${post.data.title} | The 48 Film Festival`}
+  description={post.data.seo?.meta_description || excerpt}
+  category={cat.label}
+  categorySlug={cat.slug}
+  cover={coverImg}
+  ogImage={ogImg}
+  featuredAlt={post.data.featured_alt}
+  author={post.data.author}
+  readingTime={readingTime}
   publishedLabel={meta.formatted}
   publishedIso={meta.iso}
+  updatedLabel={updatedMeta?.formatted}
+  updatedIso={updatedMeta?.iso}
+  tags={tags}
+  noindex={Boolean(post.data.seo?.noindex)}
   isPost={true}
   showAside={false}
 >
+  {takeaways.length > 0 && (
+    <aside class="takeaways-box stack" aria-label="Key takeaways">
+      <p class="mono-kicker text-gold">KEY TAKEAWAYS // TL;DR</p>
+      <ul class="takeaways-list">
+        {takeaways.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+    </aside>
+  )}
+
   <Content />
+
+  {blocks.length > 0 && (
+    <div class="post-blocks stack">
+      {blocks.map((block) => {
+        const kind = block._block || block.type || '';
+        if (kind === 'pull_quote' && block.quote) {
+          return (
+            <figure class="post-pull-quote">
+              <blockquote>“{block.quote}”</blockquote>
+              {block.attribution && <figcaption class="mono-kicker text-gold">— {block.attribution}</figcaption>}
+            </figure>
+          );
+        }
+        if (kind === 'video_embed' && block.youtube_url) {
+          const ytId = extractYouTubeId(block.youtube_url);
+          if (!ytId) return null;
+          const vidTitle = block.caption || `${post.data.title} Video`;
+          return (
+            <figure class="post-video-block stack" data-yt-card data-yt-id={ytId} data-yt-title={vidTitle}>
+              <div class="media-frame media-frame--16x9 yt-facade" data-yt-stage>
+                <button type="button" class="yt-facade__btn" data-yt-trigger aria-label={`Play ${vidTitle}`}>
+                  <img
+                    src={`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`}
+                    alt={vidTitle}
+                    loading="lazy"
+                    width="800"
+                    height="450"
+                    decoding="async"
+                  />
+                  <span class="yt-play-badge" aria-hidden="true">
+                    <svg width="26" height="26"><use href="#icon-play" /></svg>
+                  </span>
+                </button>
+              </div>
+              {block.caption && <figcaption class="mono-kicker text-muted">{block.caption}</figcaption>}
+            </figure>
+          );
+        }
+        if (kind === 'callout_cta' && block.heading) {
+          return (
+            <aside class="post-callout-cta stack">
+              <h3>{block.heading}</h3>
+              {block.text && <p class="text-muted">{block.text}</p>}
+              <div>
+                <a class="btn btn--primary" href={block.button_url || '/how-it-works/'}>
+                  {block.button_label || 'Enter The 48'}
+                </a>
+              </div>
+            </aside>
+          );
+        }
+        return null;
+      })}
+    </div>
+  )}
+
+  {relatedPosts.length > 0 && (
+    <section class="related-posts stack" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related <span class="text-gold">Stories</span></h2>
+      <div class="related-posts__grid">
+        {relatedPosts.map((rel) => {
+          const relImg = getPostImage(rel);
+          const relUrl = `/posts/${rel.id}/`;
+          const relMeta = getPostTimestamp(rel);
+          const relCat = getCategoryInfo(rel.data.category);
+          return (
+            <article class="post-card">
+              {relImg ? (
+                <a class="media-frame media-frame--16x9" href={relUrl}>
+                  <img src={relImg} alt={rel.data.featured_alt || rel.data.title} loading="lazy" width="600" height="338" decoding="async">
+                </a>
+              ) : (
+                <div class="media-frame media-frame--16x9" aria-hidden="true"></div>
+              )}
+              <div class="post-card__body stack">
+                <span class="post-cat-inline">{relCat.label}</span>
+                <h3 class="post-card__title"><a href={relUrl}>{rel.data.title}</a></h3>
+              </div>
+              <div class="post-card__footer">
+                <a class="card-link" href={relUrl}>Read Article</a>
+                {relMeta.formatted && (
+                  <time class="post-card__time" datetime={relMeta.iso}>{relMeta.formatted}</time>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 </Layout>
