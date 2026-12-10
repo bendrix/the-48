@@ -1153,8 +1153,8 @@
   .nav-toggle.is-open .nav-toggle__bar:nth-child(2) { opacity: 0; }
   .nav-toggle.is-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* PROGRESSIVE COLLAPSE STAGE 1 (<= 86rem): Hide Socials, In the Loop & Download Logo -> Reveal Hamburger */
-  @media (max-width: 86rem) {
+  /* PROGRESSIVE COLLAPSE STAGE 1 (<= 76rem / 1216px): Hide Socials, In the Loop & Download Logo -> Reveal Hamburger */
+  @media (max-width: 76rem) {
     .header-utility-rail { display: none; }
     .nav-toggle { display: inline-flex; }
   }
@@ -1738,7 +1738,7 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* 2. Hamburger Drawer Hard Desktop Lock moved to 86rem / 86.0625rem in v23+ */
+  /* 2. Hamburger Drawer Hard Desktop Lock unified at 76rem / 76.0625rem (1216px) in v29 */
   @media (max-width: 34rem) {
     .mobile-drawer__actions { grid-template-columns: minmax(0, 1fr); }
     .mobile-drawer__socials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2507,7 +2507,7 @@
     margin-inline: 0;
   }
 
-  /* 2. HEADER FLUIDITY FIX: Never wrap utility rail onto 2 rows; smooth collapse at 86rem (1376px) */
+  /* 2. HEADER FLUIDITY FIX: Never wrap utility rail onto 2 rows; smooth collapse at 76rem (1216px) */
   .header-utility-rail {
     flex-wrap: nowrap;
     flex-shrink: 0;
@@ -2535,20 +2535,23 @@
       padding: 0 0.8rem;
     }
   }
-  @media (max-width: 86rem) {
+  @media (max-width: 76rem) {
     .header-utility-rail {
       display: none !important;
     }
     .nav-toggle {
       display: inline-flex !important;
     }
+    .mobile-drawer:not([hidden]) {
+      display: grid !important;
+    }
   }
-  @media (min-width: 86.0625rem) {
+  @media (min-width: 76.0625rem) {
     .mobile-drawer {
       display: none !important;
     }
   }
-  @media (min-width: 52.0625rem) and (max-width: 86rem) {
+  @media (min-width: 52.0625rem) and (max-width: 76rem) {
     .mobile-drawer__nav {
       display: none;
     }

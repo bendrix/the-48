@@ -49,14 +49,14 @@
           trapTab(drawer, e);
         }
       });
-      const desktopMq = window.matchMedia('(min-width: 86.0625rem)');
+      const desktopMq = window.matchMedia('(min-width: 76.0625rem)');
       const closeOnDesktop = (ev) => {
         if (ev.matches && !drawer.hidden) setOpen(false, false);
       };
       if (desktopMq.addEventListener) desktopMq.addEventListener('change', closeOnDesktop);
       else if (desktopMq.addListener) desktopMq.addListener(closeOnDesktop);
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 1376 && !drawer.hidden) setOpen(false, false);
+        if (window.innerWidth > 1216 && !drawer.hidden) setOpen(false, false);
       });
     }
 
