@@ -42,6 +42,23 @@ import CanadaMap from '../components/CanadaMap.astro';
   </div>
 </section>
 
+<!-- DOCKED STICKY CHAPTER RAIL (NATURAL SCROLL-SPY + ‹ › CHAPTER STEPPERS) -->
+<div class="subnav-dock" data-section-dock>
+  <div class="subnav-dock__inner">
+    <nav class="subnav-dock__track" aria-label="About page chapters" data-dock-track>
+      <a class="category-pill is-active" href="#team" data-section-tab="team" aria-current="true">Leadership &amp; Board</a>
+      <a class="category-pill" href="#volunteers" data-section-tab="volunteers">Volunteers &amp; Interns</a>
+      <a class="category-pill" href="#canada" data-section-tab="canada">Networks</a>
+      <a class="category-pill" href="#inclusion" data-section-tab="inclusion">Inclusion</a>
+    </nav>
+
+    <div class="subnav-dock__steppers" aria-label="Step between About chapters">
+      <button type="button" class="dock-step-btn" data-dock-prev aria-label="Previous chapter">‹</button>
+      <button type="button" class="dock-step-btn" data-dock-next aria-label="Next chapter">›</button>
+    </div>
+  </div>
+</div>
+
 <!-- ZERO-JERK 6-MEMBER LEADERSHIP & BOARD SHOWCASE -->
 <section id="team" class="stack" aria-labelledby="team-heading">
   <h2 id="team-heading"><span class="text-gold">ABOUT US:</span> LEADERSHIP &amp; BOARD</h2>

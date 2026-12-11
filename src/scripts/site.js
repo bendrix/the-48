@@ -140,6 +140,195 @@
 
       triggers.forEach((btn) => btn.addEventListener('click', mountPlayer));
     });
+
+    /* 5. Dynamic Sticky Header Height Sync (Keeps Docked Sub-Nav Flush to Exact Pixel) */
+    const headerEl = document.querySelector('[data-header]');
+    const syncHeaderOffset = () => {
+      if (!headerEl) return;
+      const h = Math.round(headerEl.getBoundingClientRect().height);
+      if (h > 30) {
+        document.documentElement.style.setProperty('--sticky-header-offset', h + 'px');
+      }
+    };
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+
+    /* 6. /blog/ Docked Sticky Rail — Instant In-Place Category Switching + ‹ › Steppers */
+    const blogDock = document.querySelector('[data-blog-dock]');
+    const blogStage = document.querySelector('[data-blog-stage]');
+    if (blogDock && blogStage) {
+      const tabs = Array.from(blogDock.querySelectorAll('[data-cat-tab]'));
+      const prevBtn = blogDock.querySelector('[data-dock-prev]');
+      const nextBtn = blogDock.querySelector('[data-dock-next]');
+      const cards = Array.from(blogStage.querySelectorAll('[data-post-card]'));
+      const gridEl = blogStage.querySelector('[data-blog-grid]');
+      const headingEl = blogStage.querySelector('[data-blog-stage-heading]');
+      const countEl = blogStage.querySelector('[data-blog-stage-count]');
+      const emptyEl = blogStage.querySelector('[data-blog-empty]');
+      const emptyTitleEl = blogStage.querySelector('[data-blog-empty-title]');
+      const resetBtn = blogStage.querySelector('[data-blog-reset]');
+      const hasMultiplePosts = cards.length > 1;
+      let activeIdx = 0;
+
+      const setCategory = (slug, opts = {}) => {
+        const idx = tabs.findIndex((t) => t.dataset.catTab === slug);
+        const safeIdx = idx >= 0 ? idx : 0;
+        activeIdx = safeIdx;
+        const activeTab = tabs[safeIdx];
+        const catSlug = activeTab.dataset.catTab || 'all';
+        const catLabel = activeTab.dataset.catLabel || 'More News';
+
+        tabs.forEach((t, i) => {
+          const isCur = i === safeIdx;
+          t.classList.toggle('is-active', isCur);
+          if (isCur) t.setAttribute('aria-current', 'page');
+          else t.removeAttribute('aria-current');
+        });
+        if (opts.scrollTab !== false && activeTab.scrollIntoView) {
+          activeTab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const isLead = card.dataset.isLead === 'true';
+          const matches = catSlug === 'all'
+            ? (!isLead || !hasMultiplePosts)
+            : card.dataset.postCat === catSlug;
+          card.hidden = !matches;
+          if (matches) visibleCount++;
+        });
+
+        if (headingEl) {
+          headingEl.innerHTML = catSlug === 'all'
+            ? 'More <span class="text-gold">News</span>'
+            : '<span class="text-gold">' + catLabel + '</span>';
+        }
+        if (countEl) {
+          countEl.textContent = visibleCount === 1
+            ? '1 STORY'
+            : visibleCount + ' STORIES';
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+          if (emptyTitleEl && visibleCount === 0) {
+            emptyTitleEl.textContent = 'No ' + catLabel + ' Stories Published Yet';
+          }
+        }
+        if (gridEl) {
+          gridEl.hidden = visibleCount === 0;
+          gridEl.classList.remove('is-switching');
+          void gridEl.offsetWidth;
+          gridEl.classList.add('is-switching');
+        }
+
+        if (opts.updateUrl !== false && window.history && window.history.replaceState) {
+          const nextUrl = catSlug === 'all' ? '/blog/' : '/blog/?cat=' + encodeURIComponent(catSlug);
+          window.history.replaceState(null, '', nextUrl);
+        }
+
+        if (opts.scrollToStage) {
+          const dockTop = blogDock.getBoundingClientRect().top;
+          if (dockTop < 0) {
+            blogStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          setCategory(tab.dataset.catTab || 'all', { scrollToStage: true });
+        });
+      });
+
+      blogStage.querySelectorAll('[data-cat-jump]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          setCategory(link.dataset.catJump || 'all', { scrollToStage: true });
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => setCategory('all', { scrollToStage: true }));
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          const nextIdx = (activeIdx - 1 + tabs.length) % tabs.length;
+          setCategory(tabs[nextIdx].dataset.catTab || 'all', { scrollToStage: true });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const nextIdx = (activeIdx + 1) % tabs.length;
+          setCategory(tabs[nextIdx].dataset.catTab || 'all', { scrollToStage: true });
+        });
+      }
+
+      const initialCat = new URLSearchParams(window.location.search).get('cat');
+      if (initialCat) {
+        setCategory(initialCat, { updateUrl: false, scrollTab: false });
+      }
+    }
+
+    /* 7. /about/ Docked Sticky Chapter Rail — Natural Scroll-Spy + ‹ › Steppers */
+    const sectionDock = document.querySelector('[data-section-dock]');
+    if (sectionDock) {
+      const tabs = Array.from(sectionDock.querySelectorAll('[data-section-tab]'));
+      const prevBtn = sectionDock.querySelector('[data-dock-prev]');
+      const nextBtn = sectionDock.querySelector('[data-dock-next]');
+      const sections = tabs
+        .map((t) => document.getElementById(t.dataset.sectionTab || ''))
+        .filter(Boolean);
+      let activeIdx = 0;
+
+      const highlightTab = (idx, scrollPill = false) => {
+        if (idx < 0 || idx >= tabs.length) return;
+        activeIdx = idx;
+        tabs.forEach((t, i) => {
+          const isCur = i === idx;
+          t.classList.toggle('is-active', isCur);
+          if (isCur) t.setAttribute('aria-current', 'true');
+          else t.removeAttribute('aria-current');
+        });
+        if (scrollPill && tabs[idx].scrollIntoView) {
+          tabs[idx].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      };
+
+      const jumpToChapter = (idx) => {
+        const safeIdx = (idx + tabs.length) % tabs.length;
+        const target = document.getElementById(tabs[safeIdx].dataset.sectionTab || '');
+        highlightTab(safeIdx, true);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          jumpToChapter(idx);
+        });
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => jumpToChapter(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => jumpToChapter(activeIdx + 1));
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = tabs.findIndex((t) => t.dataset.sectionTab === entry.target.id);
+                if (idx >= 0) highlightTab(idx, false);
+              }
+            });
+          },
+          { rootMargin: '-28% 0px -58% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => io.observe(sec));
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

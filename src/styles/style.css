@@ -3227,6 +3227,134 @@
     }
   }
 
+
+  /* ========================================================================
+     v36 DOCKED STICKY SUB-NAVIGATION RAIL (/blog/ IN-PLACE & /about/ SCROLL-SPY)
+     ======================================================================== */
+  .site-main > .subnav-dock {
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: subgrid;
+    position: sticky;
+    inset-block-start: var(--sticky-header-offset, 4.35rem);
+    z-index: 80;
+    background: rgba(10, 10, 16, 0.94);
+    backdrop-filter: blur(10px);
+    border-block: 1px solid var(--border-hairline);
+    padding-block: 0.55rem;
+    margin-block-start: calc(var(--gap-section) * -0.65);
+  }
+  .subnav-dock__inner {
+    grid-column: content-start / content-end;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+  .subnav-dock__track {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    min-inline-size: 0;
+    padding-block: 0.1rem;
+  }
+  .subnav-dock__track::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav-dock__track .category-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    gap: 0.45rem;
+    min-block-size: 40px;
+  }
+  .category-pill__count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.78;
+  }
+  .category-pill.is-active .category-pill__count {
+    opacity: 1;
+  }
+
+  .subnav-dock__steppers {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid var(--border-hairline);
+  }
+  .dock-step-btn {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    background: var(--surface-void);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+  .dock-step-btn:hover {
+    border-color: var(--accent-48-gold);
+    color: var(--accent-48-gold);
+  }
+  .dock-step-btn:active {
+    background: var(--accent-48-gold);
+    color: var(--ink-on-gold);
+  }
+
+  .tag-strip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-block-start: calc(var(--gap-section) * -0.5);
+  }
+
+  .stage-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  /* Ensure chapter anchors stop cleanly below BOTH header + docked sub-rail */
+  .site-main:has(.subnav-dock) [id] {
+    scroll-margin-top: calc(var(--sticky-header-offset, 4.35rem) + 4.75rem);
+  }
+
+  @keyframes stage-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  [data-blog-grid].is-switching {
+    animation: stage-fade-in 160ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-blog-grid].is-switching {
+      animation: none;
+    }
+  }
+
 }
 
 @layer utilities {
