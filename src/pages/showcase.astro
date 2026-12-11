@@ -16,14 +16,26 @@ import Layout from '../layouts/Layout.astro';
     </h1>
     <div class="hero-underline" aria-hidden="true"></div>
     <p class="hero-lead">These filmmakers stopped waiting for permission and finished their cut in 48 hours. Click any plate below to play our official trailer, launch video, and alumni spotlight right here—zero lag.</p>
-    <div class="action-cluster">
-      <a class="btn btn--primary" href="/#in-the-loop">Get In The Loop</a>
-      <a class="btn btn--ghost" href="#real-voices">Read Real Voices</a>
-    </div>
   </div>
 </section>
 
-<section class="three-col-grid" aria-label="Featured Festival Videos">
+<!-- DOCKED STICKY CHAPTER RAIL -->
+<div class="subnav-dock" data-section-dock>
+  <div class="subnav-dock__inner">
+    <nav class="subnav-dock__track" aria-label="Showcase sections" data-dock-track>
+      <a class="category-pill is-active" href="#featured-videos" data-section-tab="featured-videos" aria-current="true">Teaser &amp; Alumni</a>
+      <a class="category-pill" href="#real-voices" data-section-tab="real-voices">Real Voices</a>
+      <a class="category-pill" href="/#in-the-loop">Get In The Loop</a>
+    </nav>
+
+    <div class="subnav-dock__steppers" aria-label="Step between Showcase sections">
+      <button type="button" class="dock-step-btn" data-dock-prev aria-label="Previous section">‹</button>
+      <button type="button" class="dock-step-btn" data-dock-next aria-label="Next section">›</button>
+    </div>
+  </div>
+</div>
+
+<section id="featured-videos" class="three-col-grid" aria-label="Featured Festival Videos">
   <!-- 1. Official Teaser -->
   <article class="plate-card plate-card--gold-top plate-card--aligned" data-yt-card data-yt-id="iN34sqHLkv0" data-yt-title="The 48 Film Festival Teaser">
     <div class="stack">

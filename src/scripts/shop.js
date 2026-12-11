@@ -233,18 +233,44 @@
       renderGrid('all');
       liveSection.hidden = false;
 
-      // Wire Category Filter Tabs
-      document.querySelectorAll('.shop-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.shop-filter-btn').forEach((b) => {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          renderGrid(btn.dataset.filter || 'all');
+      // Wire Docked Sticky Merch Rail Tabs + ‹ › Steppers
+      const filterBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
+      const featuredSec = document.getElementById('featured');
+      let activeShopIdx = 0;
+
+      const activateShopTab = (idx, shouldScroll = true) => {
+        if (!filterBtns.length) return;
+        const safeIdx = (idx + filterBtns.length) % filterBtns.length;
+        activeShopIdx = safeIdx;
+        const btn = filterBtns[safeIdx];
+        const filterVal = btn.dataset.filter || 'all';
+
+        filterBtns.forEach((b, i) => {
+          const isCur = i === safeIdx;
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-selected', isCur ? 'true' : 'false');
         });
+
+        if (filterVal === 'featured') {
+          renderGrid('all');
+          if (shouldScroll && featuredSec) {
+            featuredSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          renderGrid(filterVal);
+          if (shouldScroll && liveSection && !liveSection.hidden) {
+            liveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      };
+
+      filterBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateShopTab(idx, true));
       });
+      const shopPrev = document.querySelector('[data-shop-prev]');
+      const shopNext = document.querySelector('[data-shop-next]');
+      if (shopPrev) shopPrev.addEventListener('click', () => activateShopTab(activeShopIdx - 1, true));
+      if (shopNext) shopNext.addEventListener('click', () => activateShopTab(activeShopIdx + 1, true));
     })
     .catch(() => {});
 })();

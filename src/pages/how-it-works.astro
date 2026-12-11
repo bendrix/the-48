@@ -18,10 +18,6 @@ import LoopForm from '../components/LoopForm.astro';
       </h1>
       <div class="hero-underline" aria-hidden="true"></div>
       <p class="hero-lead">One weekend. One emailed Key. Write, shoot, direct, cut, and score an original short from Friday 6 PM to Sunday 6 PM—then watch it premiere on a real cinema screen. <strong class="text-white">No more excuses.</strong></p>
-      <div class="action-cluster">
-        <a class="btn btn--primary" href="#briefing-loop">Get In The Loop</a>
-        <a class="btn btn--ghost" href="/showcase/">Watch Teaser &amp; Alumni</a>
-      </div>
     </div>
 
     <figure class="hero-feature-plate">
@@ -31,8 +27,24 @@ import LoopForm from '../components/LoopForm.astro';
   </div>
 </section>
 
+<!-- DOCKED STICKY CHAPTER RAIL (NATURAL SCROLL-SPY + ‹ › STEPPERS) -->
+<div class="subnav-dock" data-section-dock>
+  <div class="subnav-dock__inner">
+    <nav class="subnav-dock__track" aria-label="Enter The 48 chapters" data-dock-track>
+      <a class="category-pill is-active" href="#challenge" data-section-tab="challenge" aria-current="true">The 48 Challenge</a>
+      <a class="category-pill" href="#support-engine" data-section-tab="support-engine">Filmmaker Support</a>
+      <a class="category-pill" href="#briefing-loop" data-section-tab="briefing-loop">Quick Answers &amp; In The Loop</a>
+    </nav>
+
+    <div class="subnav-dock__steppers" aria-label="Step between Enter The 48 chapters">
+      <button type="button" class="dock-step-btn" data-dock-prev aria-label="Previous section">‹</button>
+      <button type="button" class="dock-step-btn" data-dock-next aria-label="Next section">›</button>
+    </div>
+  </div>
+</div>
+
 <!-- 3-OVER-2 PROGRESSION GRID: WEEKEND CHALLENGE (1-3) + SCREENING JOURNEY (4-5) -->
-<section class="stack" aria-labelledby="journey-heading">
+<section id="challenge" class="stack" aria-labelledby="journey-heading">
   <h2 id="journey-heading"><span class="text-gold">THE 48</span> FILM CHALLENGE</h2>
 
   <div class="three-col-grid">
@@ -74,7 +86,7 @@ import LoopForm from '../components/LoopForm.astro';
 </section>
 
 <!-- VILLAIN-KILLER SECTION: NO MORE "I DON'T HAVES" ALL-IN-ONE INDUSTRY ENGINE -->
-<section class="stack" aria-labelledby="engine-heading">
+<section id="support-engine" class="stack" aria-labelledby="engine-heading">
   <p class="mono-kicker text-red">KILLING "SOMEDAY" // THE ALL-IN-ONE SUPPORT ENGINE</p>
   <h2 id="engine-heading">No More <span class="text-red">"I Don't Haves."</span></h2>
   <p class="hero-lead">"I don't have permits." "I don't have gear." "I don't have actors or industry backing." Every excuse that keeps scripts trapped in a drawer dies right here—because the entire film community steps in behind you.</p>

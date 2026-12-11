@@ -3355,6 +3355,46 @@
     }
   }
 
+
+  /* ========================================================================
+     v37 RESPONSIVE STICKY RAIL POLISH (ZERO CLIPPED TEXT AT ANY VIEWPORT)
+     ======================================================================== */
+  @media (max-width: 72rem) {
+    .subnav-dock__track {
+      gap: 0.35rem;
+    }
+    .subnav-dock__track .category-pill {
+      padding: 0.35rem 0.68rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.045em;
+    }
+  }
+
+  /* Mobile & Small Tablet (< 56rem / 896px): Clean multi-row wrap — ZERO clipped/cut-off labels! */
+  @media (max-width: 56rem) {
+    .site-main > .subnav-dock {
+      padding-block: 0.45rem;
+    }
+    .subnav-dock__inner {
+      justify-content: flex-start;
+    }
+    .subnav-dock__track {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 0.35rem;
+      inline-size: 100%;
+    }
+    .subnav-dock__track .category-pill {
+      min-block-size: 36px;
+      padding: 0.28rem 0.62rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    .subnav-dock__steppers {
+      display: none;
+    }
+  }
+
 }
 
 @layer utilities {

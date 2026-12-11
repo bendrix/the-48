@@ -24,7 +24,23 @@ import Layout from '../layouts/Layout.astro';
 </section>
 
 <!-- UNIFIED FRAME 1: WE WANT TO PARTNER WITH YOU (IN-KIND + DONATE + VOLUNTEER) -->
-<section class="support-unit stack" aria-labelledby="partner-donate-heading">
+<!-- DOCKED STICKY CHAPTER RAIL -->
+<div class="subnav-dock" data-section-dock>
+  <div class="subnav-dock__inner">
+    <nav class="subnav-dock__track" aria-label="Support & Sponsorship sections" data-dock-track>
+      <a class="category-pill is-active" href="#partner-donate" data-section-tab="partner-donate" aria-current="true">Partner &amp; Donate</a>
+      <a class="category-pill" href="#sponsorship-tiers" data-section-tab="sponsorship-tiers">Sponsorship Tiers</a>
+      <a class="category-pill" href="#sponsor-testimonials" data-section-tab="sponsor-testimonials">Voices &amp; Impact</a>
+    </nav>
+
+    <div class="subnav-dock__steppers" aria-label="Step between Support sections">
+      <button type="button" class="dock-step-btn" data-dock-prev aria-label="Previous section">‹</button>
+      <button type="button" class="dock-step-btn" data-dock-next aria-label="Next section">›</button>
+    </div>
+  </div>
+</div>
+
+<section id="partner-donate" class="support-unit stack" aria-labelledby="partner-donate-heading">
   <div class="support-unit__head">
     <p class="mono-kicker text-red">01 // COMMUNITY &amp; IN-KIND PARTNERSHIPS</p>
     <h2 id="partner-donate-heading"><span class="text-red">WE WANT TO</span> PARTNER WITH YOU</h2>
@@ -75,7 +91,7 @@ import Layout from '../layouts/Layout.astro';
 </section>
 
 <!-- UNIFIED FRAME 2: COMMUNITY & CORPORATE SPONSORSHIPS (ALL 6 TIERS IN ONE COHESIVE BOX) -->
-<section class="support-unit support-unit--gold stack" aria-labelledby="sponsorships-heading">
+<section id="sponsorship-tiers" class="support-unit support-unit--gold stack" aria-labelledby="sponsorships-heading">
   <div class="support-unit__head support-unit__head--split">
     <div class="stack" style="--stack-gap: 0.45rem;">
       <p class="mono-kicker text-gold">02 // OFFICIAL FESTIVAL SPONSORSHIP TIERS</p>
@@ -189,6 +205,32 @@ import Layout from '../layouts/Layout.astro';
 </section>
 
 <!-- CLEAN BOTTOM MANITOBA AMA ACCESSIBILITY EQUIVALENT NOTICE -->
+<!-- FILMMAKER & COMMUNITY TESTIMONIALS -->
+<section id="sponsor-testimonials" class="support-unit stack" aria-labelledby="sponsor-voices-heading">
+  <header class="support-unit__head">
+    <p class="mono-kicker text-gold">WHY BACKING THE 48 MATTERS // COMMUNITY VOICES</p>
+    <h2 id="sponsor-voices-heading"><span class="text-gold">VOICES</span> &amp; IMPACT</h2>
+    <p class="support-unit__note">Every sponsorship dollar and in-kind partnership goes straight into artist honorariums, accessible screening nights, and real career momentum for Manitoba and Canada-wide crews.</p>
+  </header>
+
+  <div class="three-col-grid">
+    <article class="plate-card plate-card--gold-top voice-card stack">
+      <blockquote>"The clock levels the playing field. Sunday night at CCFM was electric—you feel the whole city rooting for independent film."</blockquote>
+      <p class="mono-kicker text-gold">Manitoba Filmmaker // Alumni</p>
+    </article>
+
+    <article class="plate-card plate-card--red-top voice-card stack">
+      <blockquote>"Seeing our 48-hour short play to a packed Gimli theatre gave our crew the confidence to pitch our next funded project."</blockquote>
+      <p class="mono-kicker text-gold">Festival Alumni Director</p>
+    </article>
+
+    <article class="plate-card plate-card--gold-top voice-card stack">
+      <blockquote>"Backing The 48 puts our brand directly alongside fearless local makers—150+ shorts and $25,000+ paid straight to Manitoba artists."</blockquote>
+      <p class="mono-kicker text-gold">Community Partner // Winnipeg</p>
+    </article>
+  </div>
+</section>
+
 <aside class="ama-footer-bar" aria-label="Accessibility notice">
   <p><strong>Accessibility (Manitoba AMA):</strong> All sponsorship tiers and benefits in our 2026 Support PDF are provided in full accessible HTML above. Need an alternate format? <a href="/contact/">Contact us</a>.</p>
 </aside>
