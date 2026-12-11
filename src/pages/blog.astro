@@ -143,13 +143,16 @@ const hasArchivePosts = publishedPosts.length > 1;
 )}
 
 <!-- MORE NEWS GRID + IN-PLACE CATEGORY STAGE -->
-<section id="news-stage" class="stack" aria-labelledby="archive-news-heading" data-blog-stage>
-  <div class="stage-heading-row">
-    <h2 id="archive-news-heading" data-blog-stage-heading>More <span class="text-gold">News</span></h2>
-    <p class="mono-kicker text-muted" data-blog-stage-count aria-live="polite">
-      {publishedPosts.length > 1 ? `${publishedPosts.length - 1} ARCHIVE STORIES` : `${publishedPosts.length} STORIES`}
-    </p>
-  </div>
+<section id="news-stage" class="section-frame stack" aria-labelledby="archive-news-heading" data-blog-stage>
+  <header class="section-frame__head">
+    <p class="mono-kicker text-gold">01 // FESTIVAL ARCHIVE</p>
+    <div class="stage-heading-row">
+      <h2 id="archive-news-heading" data-blog-stage-heading>More <span class="text-gold">News</span></h2>
+      <p class="mono-kicker text-muted" data-blog-stage-count aria-live="polite">
+        {publishedPosts.length > 1 ? `${publishedPosts.length - 1} ARCHIVE STORIES` : `${publishedPosts.length} STORIES`}
+      </p>
+    </div>
+  </header>
 
   <div class="three-col-grid" data-blog-grid>
     {publishedPosts.length > 0 ? (

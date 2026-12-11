@@ -3608,6 +3608,105 @@
     }
   }
 
+
+  /* ========================================================================
+     v41 HOME HERO DATUM LOCK (604PX), SHOWCASE CROP & UNIFIED SECTION FRAMES
+     ======================================================================== */
+
+  /* 1. HOME HERO LOCKED TO EXACT 37.75REM (604PX) STICKY BOTTOM DATUM ON DESKTOP */
+  @media (min-width: 62rem) {
+    .cinema-hero--home {
+      min-block-size: 37.75rem;
+      align-items: center;
+    }
+    .cinema-hero--home .cinema-hero__content {
+      padding-block: 2.5rem;
+    }
+    .cinema-hero--home .cinema-hero__home-layout {
+      align-items: center;
+    }
+    .cinema-hero--home + .proof-bar {
+      margin-block-start: calc(var(--gap-section) * -1 + 1.5rem);
+    }
+  }
+
+  /* 2. SHOWCASE HERO PHOTO FRAMING: Full headroom on top faces, ZERO awkward bottom sliver */
+  .cinema-hero--showcase .cinema-hero__bg img {
+    object-position: 62% 10%;
+    transform: scale(1.08);
+    transform-origin: center top;
+  }
+
+  /* 3. ENTER HERO 48-HOUR BRIEFING LIST & ABOUT 6-STAT GRID */
+  .hero-briefing-list {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .hero-briefing-list li {
+    display: grid;
+    grid-template-columns: 4.9rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    border-inline-start: 2px solid var(--accent-48-gold);
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+  }
+  .hero-briefing-list__tag {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--accent-48-gold);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .hero-dossier-stats--six {
+    gap: 0.5rem;
+  }
+  .hero-dossier-stats--six > div {
+    padding: 0.55rem 0.65rem;
+  }
+
+  /* 4. UNIFIED FIRST-SECTION FRAMING & CONSISTENT DIVIDING LINE BELOW STICKY RAIL */
+  .section-frame {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: rgba(14, 14, 21, 0.94);
+    border: 1px solid var(--border-hairline);
+    border-block-start: 3px solid var(--accent-48-gold);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .section-frame__head {
+    display: grid;
+    gap: 0.45rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  /* Ensure identical 1.5rem (24px) vertical rhythm directly below the sticky rail on ALL 6 inner pages */
+  @media (min-width: 62rem) {
+    .subnav-dock + .section-frame,
+    .subnav-dock + .support-unit,
+    .subnav-dock + .merch-stage {
+      margin-block-start: calc(var(--gap-section) * -1 + 1.5rem);
+    }
+    .subnav-dock + .tag-strip-bar {
+      margin-block-start: calc(var(--gap-section) * -1 + 1rem);
+    }
+    .subnav-dock + .tag-strip-bar + .section-frame {
+      margin-block-start: calc(var(--gap-section) * -1 + 1rem);
+    }
+  }
+  .merch-stage {
+    border-block-start: 3px solid var(--accent-48-gold);
+  }
+
 }
 
 @layer utilities {

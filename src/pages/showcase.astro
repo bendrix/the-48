@@ -35,7 +35,12 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </div>
 
-<section id="featured-videos" class="three-col-grid" aria-label="Featured Festival Videos">
+<section id="featured-videos" class="section-frame stack" aria-labelledby="featured-videos-heading">
+  <header class="section-frame__head">
+    <p class="mono-kicker text-gold">01 // OFFICIAL TEASER, LAUNCH REEL &amp; ALUMNI</p>
+    <h2 id="featured-videos-heading"><span class="text-gold">FEATURED</span> SCREENINGS</h2>
+  </header>
+  <div class="three-col-grid">
   <!-- 1. Official Teaser -->
   <article class="plate-card plate-card--gold-top plate-card--aligned" data-yt-card data-yt-id="iN34sqHLkv0" data-yt-title="The 48 Film Festival Teaser">
     <div class="stack">
@@ -98,6 +103,7 @@ import Layout from '../layouts/Layout.astro';
       <a class="card-link" href="https://www.youtube.com/watch?v=FBRtZqzQZbM" data-yt-trigger>Watch Filmmaker Alumni</a>
     </div>
   </article>
+  </div>
 </section>
 
 <!-- EXTENDED REAL VOICES SECTION -->

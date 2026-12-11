@@ -20,10 +20,32 @@ import LoopForm from '../components/LoopForm.astro';
       <p class="hero-lead">One weekend. One emailed Key. Write, shoot, direct, cut, and score an original short from Friday 6 PM to Sunday 6 PM—then watch it premiere on a real cinema screen. <strong class="text-white">No more excuses.</strong></p>
     </div>
 
-    <figure class="hero-feature-plate">
-      <picture><source srcset="/images/iphone-green.webp" type="image/webp"><img src="/images/iphone-green.jpg" alt="Filmmaker capturing footage during The 48 Film Challenge" loading="eager" width="1089" height="638" decoding="async"></picture>
-      <figcaption class="mono-kicker">ONE WEEKEND // WE GIVE YOU THE TOOLS &amp; THE SCREEN</figcaption>
-    </figure>
+    <aside class="hero-feature-plate hero-doc-plate hero-dossier-card stack" aria-label="48-Hour Weekend Briefing Summary">
+      <div class="hero-dossier-card__head">
+        <span class="mono-kicker text-gold">WEEKEND BRIEFING // WHAT’S INSIDE</span>
+        <span class="mono-kicker text-muted">48 HOURS LIVE</span>
+      </div>
+
+      <ol class="hero-briefing-list">
+        <li>
+          <span class="hero-briefing-list__tag">FRI 6 PM</span>
+          <span>Receive <strong class="text-white">The Key</strong> by email—your prompt drops and the clock starts.</span>
+        </li>
+        <li>
+          <span class="hero-briefing-list__tag">48 HRS</span>
+          <span>Write, shoot, cut &amp; score—backed by permits, gear, unions &amp; mentors.</span>
+        </li>
+        <li>
+          <span class="hero-briefing-list__tag">SUN 6 PM</span>
+          <span>Submit your final cut and earn your place on a real cinema screen.</span>
+        </li>
+      </ol>
+
+      <div class="hero-dossier-card__actions">
+        <a class="btn btn--primary" href="#briefing-loop">Get In The Loop</a>
+        <a class="btn btn--ghost" href="/showcase/">Watch Teaser</a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -44,8 +66,11 @@ import LoopForm from '../components/LoopForm.astro';
 </div>
 
 <!-- 3-OVER-2 PROGRESSION GRID: WEEKEND CHALLENGE (1-3) + SCREENING JOURNEY (4-5) -->
-<section id="challenge" class="stack" aria-labelledby="journey-heading">
-  <h2 id="journey-heading"><span class="text-gold">THE 48</span> FILM CHALLENGE</h2>
+<section id="challenge" class="section-frame stack" aria-labelledby="journey-heading">
+  <header class="section-frame__head">
+    <p class="mono-kicker text-gold">01 // FRIDAY 6 PM TO SUNDAY 6 PM</p>
+    <h2 id="journey-heading"><span class="text-gold">THE 48</span> FILM CHALLENGE</h2>
+  </header>
 
   <div class="three-col-grid">
     <article class="plate-card plate-card--gold-top stack">
