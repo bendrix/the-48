@@ -19,6 +19,25 @@
       }
     };
 
+    /* 0. Live Sticky Header Height Sync (ResizeObserver + Instant Drawer Toggle Lock) */
+    const headerEl = document.querySelector('[data-header]');
+    const syncHeaderOffset = () => {
+      if (!headerEl) return;
+      const h = Math.round(headerEl.getBoundingClientRect().height);
+      if (h > 30) {
+        document.documentElement.style.setProperty('--sticky-header-offset', h + 'px');
+      }
+    };
+    syncHeaderOffset();
+    if (headerEl && 'ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => syncHeaderOffset());
+      ro.observe(headerEl);
+    }
+    window.addEventListener('resize', syncHeaderOffset);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncHeaderOffset).catch(() => {});
+    }
+
     /* 1. Responsive Hamburger Menu (Works on Click/Press in Firefox, Chrome, Safari & Mobile) */
     const toggleBtn = document.querySelector('[data-nav-toggle]');
     const drawer = document.querySelector('[data-nav-drawer]');
@@ -27,6 +46,8 @@
         toggleBtn.setAttribute('aria-expanded', String(open));
         toggleBtn.classList.toggle('is-open', open);
         drawer.hidden = !open;
+        syncHeaderOffset();
+        window.requestAnimationFrame(syncHeaderOffset);
         if (open) {
           const firstLink = drawer.querySelector(FOCUSABLE);
           if (firstLink) firstLink.focus();
@@ -141,17 +162,7 @@
       triggers.forEach((btn) => btn.addEventListener('click', mountPlayer));
     });
 
-    /* 5. Dynamic Sticky Header Height Sync (Keeps Docked Sub-Nav Flush to Exact Pixel) */
-    const headerEl = document.querySelector('[data-header]');
-    const syncHeaderOffset = () => {
-      if (!headerEl) return;
-      const h = Math.round(headerEl.getBoundingClientRect().height);
-      if (h > 30) {
-        document.documentElement.style.setProperty('--sticky-header-offset', h + 'px');
-      }
-    };
-    syncHeaderOffset();
-    window.addEventListener('resize', syncHeaderOffset);
+
 
     /* 6. /blog/ Docked Sticky Rail — Instant In-Place Category Switching + ‹ › Steppers */
     const blogDock = document.querySelector('[data-blog-dock]');
