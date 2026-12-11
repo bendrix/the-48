@@ -3568,6 +3568,46 @@
     }
   }
 
+
+  /* ========================================================================
+     v39 PRECISION HERO DATUM LOCK (SHOP 32.5REM MASTER HEIGHT — 0PX TAB VARIANCE)
+     ======================================================================== */
+
+  /* Lock every inner hero on desktop (>= 62rem) to Shop's exact 32.5rem (520px) height
+     and lock the top kicker baseline to an identical 3rem (48px) from the nav bar. */
+  @media (min-width: 62rem) {
+    .cinema-hero:not(.cinema-hero--home) {
+      min-block-size: 32.5rem;
+      align-items: start;
+    }
+    .cinema-hero:not(.cinema-hero--home) .cinema-hero__content {
+      padding-block: 3rem 2.5rem;
+    }
+
+    /* Exact 1.5rem (24px) dark seam between Hero bottom border & Docked Sticky Rail */
+    .site-main > .subnav-dock {
+      margin-block-start: calc(var(--gap-section) * -1 + 1.5rem);
+    }
+
+    /* Balance right-hand Hero plates cleanly inside the 32.5rem master frame */
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-feature-plate > picture img,
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-feature-plate > img {
+      aspect-ratio: 16 / 9;
+      max-block-size: 18.5rem;
+    }
+    .cinema-hero .hero-news-card .media-frame {
+      aspect-ratio: 16 / 8.5;
+      max-block-size: 13.5rem;
+    }
+    .hero-dossier-card {
+      padding: 1.55rem 1.65rem;
+      gap: 1.15rem;
+    }
+    .hero-dossier-stats > div {
+      padding: 0.8rem 0.75rem;
+    }
+  }
+
 }
 
 @layer utilities {
