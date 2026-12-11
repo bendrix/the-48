@@ -3395,6 +3395,179 @@
     }
   }
 
+
+  /* ========================================================================
+     v38 UNIFORM INNER HERO ARCHITECTURE, ABOUT DOSSIER PLATE & ELASTIC STICKY RAILS
+     ======================================================================== */
+
+  /* 1. UNIFORM INNER HERO FRAME (All 6 inner pages match Enter & Showcase scale) */
+  .cinema-hero:not(.cinema-hero--home) {
+    min-block-size: clamp(22.5rem, 44vh, 28.5rem);
+    align-items: start;
+  }
+  .cinema-hero:not(.cinema-hero--home) .cinema-hero__content {
+    padding-block: clamp(2.25rem, 4vw, 3rem) clamp(2rem, 3.2vw, 2.5rem);
+  }
+  .cinema-hero:not(.cinema-hero--home) h1 {
+    font-size: clamp(2.85rem, 6.2vw, 5.5rem);
+  }
+
+  /* 2. FLUSH TOP ALIGNMENT ON SPLIT HEROES (About, Enter, News) */
+  @media (min-width: 62rem) {
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid {
+      align-items: start;
+    }
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .stack {
+      align-self: start;
+    }
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-feature-plate,
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-news-card {
+      block-size: auto;
+    }
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-feature-plate > picture img,
+    .cinema-hero:not(.cinema-hero--home) .hero-split-grid > .hero-feature-plate > img {
+      aspect-ratio: 16 / 9;
+      max-block-size: 14.5rem;
+      min-block-size: 0;
+      object-fit: cover;
+    }
+  }
+
+  /* 3. COMPACT NEWS HERO FEATURED CARD (Keeps Sticky Category Bar Visible Above Fold) */
+  .cinema-hero .hero-news-card .media-frame {
+    aspect-ratio: 16 / 7.2;
+    max-block-size: 11.75rem;
+  }
+  .cinema-hero .hero-news-card__body {
+    padding: 0.95rem 1.2rem;
+    gap: 0.5rem;
+  }
+  .cinema-hero .hero-news-card__body h2 {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.05;
+  }
+  .hero-news-card__excerpt {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 4. ABOUT HERO OFFICIAL DOSSIER & PRESS PLATE (Clean, Meaningful, Compact) */
+  .hero-dossier-card {
+    padding: 1.25rem 1.35rem;
+    gap: 0.95rem;
+  }
+  .hero-dossier-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+  .hero-dossier-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .hero-dossier-stats > div {
+    padding: 0.6rem 0.65rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    border-block-start: 2px solid var(--accent-48-gold);
+  }
+  .hero-dossier-stats dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink-primary);
+    text-transform: uppercase;
+  }
+  .hero-dossier-stats dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+  .hero-dossier-card__copy {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .hero-dossier-card__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .hero-dossier-card__actions .btn {
+    inline-size: 100%;
+    padding-inline: 0.75rem;
+    font-size: 0.78rem;
+  }
+  @media (max-width: 28rem) {
+    .hero-dossier-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-dossier-card__actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* 5. ELASTIC, EDGE-TO-EDGE STICKY RAIL BUTTONS (ZERO JAGGED OR 4+1 ORPHAN ROWS!) */
+  @media (max-width: 56rem) {
+    .subnav-dock__track {
+      display: flex;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 0.4rem;
+      inline-size: 100%;
+    }
+    .subnav-dock__track .category-pill {
+      flex: 1 1 auto;
+      justify-content: center;
+      text-align: center;
+      min-block-size: 40px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.045em;
+    }
+
+    /* 5-item rails (Shop): balanced 3 on top + 2 stretched edge-to-edge on bottom (NEVER 4+1) */
+    .subnav-dock[data-dock-count="5"] .category-pill {
+      flex: 1 1 28%;
+    }
+
+    /* 6-item rails (News): balanced 3+3 on tablet */
+    .subnav-dock[data-dock-count="6"] .category-pill {
+      flex: 1 1 30%;
+    }
+
+    /* 4-item rails (About): symmetrical 2+2 */
+    .subnav-dock[data-dock-count="4"] .category-pill {
+      flex: 1 1 44%;
+    }
+
+    /* 3-item rails (Enter, Showcase, Support): 3 stretched across, or 2+1 full-width on narrow phones */
+    .subnav-dock[data-dock-count="3"] .category-pill {
+      flex: 1 1 28%;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    /* Narrow phones: News becomes crisp 2+2+2, 3-item rails become 2 equal + 1 full-width */
+    .subnav-dock[data-dock-count="6"] .category-pill,
+    .subnav-dock[data-dock-count="3"] .category-pill {
+      flex: 1 1 44%;
+    }
+  }
+
 }
 
 @layer utilities {

@@ -20,24 +20,43 @@ import CanadaMap from '../components/CanadaMap.astro';
       <p class="hero-lead">One weekend. One story. Since 2014, we have built a collaborative proving ground where Manitoba and Canada-wide filmmakers test their limits and premiere on a real cinema screen.</p>
     </div>
 
-    <aside class="hero-feature-plate hero-doc-plate stack" aria-label="Festival Profile and Press Kit">
-      <div class="media-frame media-frame--16x9">
-        <picture><source srcset="/images/lens-switar-blue.webp" type="image/webp"><img src="/images/lens-switar-blue.jpg" alt="Vintage Switar cinema lens craft" loading="eager" width="599" height="1024" decoding="async"></picture>
+    <aside class="hero-feature-plate hero-doc-plate hero-dossier-card stack" aria-label="Festival Profile and Press Kit">
+      <div class="hero-dossier-card__head">
+        <span class="brand-lockup" aria-hidden="true">
+          <span class="brand-lockup__the">THE</span>
+          <span class="brand-lockup__circle">48</span>
+          <span class="brand-lockup__sub">FILM<br>FESTIVAL</span>
+        </span>
+        <span class="mono-kicker text-gold">PRESS &amp; DOSSIER</span>
       </div>
-      <div class="hero-doc-plate__body stack">
-        <p class="mono-kicker text-gold">INDEPENDENT SPIRIT // 10 MILLION SQUARES INC.</p>
-        <p class="text-muted">11+ years proving what emerging filmmakers can build under pressure—with $25,000+ paid directly to Manitoba artists since 2021 and 25+ Canada-wide partners standing behind the work.</p>
-        <div class="action-cluster">
-          <a class="btn btn--primary" href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Festival Dossier (PDF)</a>
-          <a class="btn btn--ghost" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
+
+      <dl class="hero-dossier-stats">
+        <div>
+          <dt>Est. 2014</dt>
+          <dd>Winnipeg Roots</dd>
         </div>
+        <div>
+          <dt>$25,000+</dt>
+          <dd>Paid to MB Artists</dd>
+        </div>
+        <div>
+          <dt>25+</dt>
+          <dd>Canada Partners</dd>
+        </div>
+      </dl>
+
+      <p class="hero-dossier-card__copy text-muted">Produced by 10 Million Squares Inc.—11+ years proving what emerging filmmakers can build under pressure.</p>
+
+      <div class="hero-dossier-card__actions">
+        <a class="btn btn--primary" href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Festival Dossier (PDF)</a>
+        <a class="btn btn--ghost" href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Download Logo</a>
       </div>
     </aside>
   </div>
 </section>
 
 <!-- DOCKED STICKY CHAPTER RAIL (NATURAL SCROLL-SPY + ‹ › CHAPTER STEPPERS) -->
-<div class="subnav-dock" data-section-dock>
+<div class="subnav-dock" data-section-dock data-dock-count="4">
   <div class="subnav-dock__inner">
     <nav class="subnav-dock__track" aria-label="About page chapters" data-dock-track>
       <a class="category-pill is-active" href="#team" data-section-tab="team" aria-current="true">Leadership &amp; Board</a>

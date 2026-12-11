@@ -71,7 +71,7 @@ const hasArchivePosts = publishedPosts.length > 1;
             )}
           </div>
           <h2>{leadPost.data.title}</h2>
-          {leadPost.data.excerpt && <p class="text-muted">{leadPost.data.excerpt}</p>}
+          {leadPost.data.excerpt && <p class="text-muted hero-news-card__excerpt">{leadPost.data.excerpt}</p>}
           <div class="news-card-meta">
             <span class="card-link">Read Full Story</span>
             {leadRead && <span class="post-reading-pill">{leadRead}</span>}
@@ -95,7 +95,7 @@ const hasArchivePosts = publishedPosts.length > 1;
 </section>
 
 <!-- DOCKED STICKY CATEGORY RAIL (STAYS ANCHORED BELOW HEADER — INSTANT IN-PLACE FILTERING) -->
-<div class="subnav-dock" data-blog-dock>
+<div class="subnav-dock" data-blog-dock data-dock-count="6">
   <div class="subnav-dock__inner">
     <nav class="subnav-dock__track" aria-label="Filter news by category" data-dock-track>
       <a
