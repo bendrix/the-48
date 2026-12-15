@@ -1,55 +1,69 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { sortPublishedPosts } from '../lib/posts';
+import { CATEGORY_DEFINITIONS, sortPublishedPosts } from '../lib/posts';
 
 const allPosts = await getCollection('posts').catch(() => []);
 const publishedPosts = sortPublishedPosts(allPosts);
 ---
 
-<Layout title={"Sitemap | The 48 Film Festival"} description={"Complete structural directory of The 48 Film Festival website."} showAside={false}>
-<section class="stack" aria-labelledby="sitemap-heading">
+<Layout title={"Sitemap | The 48 Film Festival"} description={"Complete structural directory of The 48 Film Festival website, news archives, downloads, and XML/RSS feeds."} showAside={false}>
+<section class="sitemap-header-band stack" aria-labelledby="sitemap-heading">
   <p class="mono-kicker text-gold">DIRECTORY // THE48FILMFEST.CA</p>
   <h1 id="sitemap-heading"><span class="text-red">Site</span>map.</h1>
   <div class="hero-underline" aria-hidden="true"></div>
-  <p class="hero-lead">Every page, section, policy, and downloadable kit across The 48 Film Festival.</p>
+  <p class="hero-lead">Every page, section jump, news archive, downloadable kit, and machine-readable feed across The 48 Film Festival.</p>
 </section>
 
 <section class="three-col-grid" aria-label="Sitemap Directory">
   <article class="plate-card plate-card--gold-top stack">
-    <p class="mono-kicker text-gold">01 // FESTIVAL</p>
-    <h2>Core Pages</h2>
+    <p class="mono-kicker text-gold">01 // FESTIVAL PAGES</p>
+    <h2>Core Navigation</h2>
     <ul class="sitemap-page-list">
       <li><a href="/">Home — One Weekend. One Story. You Have 48 Hours!</a></li>
       <li><a href="/about/">About The 48</a></li>
       <li><a href="/how-it-works/">Enter The 48 (How It Works)</a></li>
       <li><a href="/showcase/">Showcase, Alumni &amp; Real Voices</a></li>
+      <li><a href="/sponsors/">Support — Canada’s Talent to Watch</a></li>
+      <li><a href="/shop/">Filmic Merch Shop</a></li>
       <li><a href="/blog/">Latest News</a></li>
     </ul>
   </article>
 
   <article class="plate-card plate-card--red-top stack">
-    <p class="mono-kicker text-red">02 // SUPPORT, MERCH &amp; LEGAL</p>
-    <h2>Community, Gear &amp; Policies</h2>
+    <p class="mono-kicker text-red">02 // SECTIONS &amp; ANCHORS</p>
+    <h2>Direct Page Jumps</h2>
     <ul class="sitemap-page-list">
-      <li><a href="/sponsors/">Support — Canada’s Talent to Watch</a></li>
-      <li><a href="/shop/">Filmic Merch Shop</a></li>
-      <li><a href="/#in-the-loop">Get In The Loop</a></li>
-      <li><a href="/contact/">Contact The 48</a></li>
-      <li><a href="/privacy/">Privacy Policy</a></li>
+      <li><a href="/about/#team">About — Leadership &amp; Board</a></li>
+      <li><a href="/about/#volunteers">About — Volunteers &amp; Interns</a></li>
+      <li><a href="/about/#canada">About — Manitoba &amp; Canada-Wide Network</a></li>
+      <li><a href="/about/#inclusion">About — ABAR, DEI &amp; All-Languages Policy</a></li>
+      <li><a href="/how-it-works/#challenge">Enter — The 48 Film Challenge</a></li>
+      <li><a href="/how-it-works/#support-engine">Enter — Filmmaker Support Engine</a></li>
+      <li><a href="/showcase/#featured-videos">Showcase — Featured Screenings</a></li>
+      <li><a href="/showcase/#real-voices">Showcase — Real Voices</a></li>
+      <li><a href="/sponsors/#partner-donate">Support — Partner &amp; Donate</a></li>
+      <li><a href="/sponsors/#sponsorship-tiers">Support — Sponsorship Tiers ($50–$1,500)</a></li>
+      <li><a href="/shop/#featured">Shop — Featured Collection</a></li>
+      <li><a href="/shop/#printful-live-section">Shop — Live Merch Store</a></li>
     </ul>
   </article>
 
   <article class="plate-card plate-card--gold-top stack">
-    <p class="mono-kicker text-gold">03 // SECTIONS &amp; KITS</p>
-    <h2>Direct Jumps &amp; Downloads</h2>
+    <p class="mono-kicker text-gold">03 // ARCHIVES, KITS &amp; FEEDS</p>
+    <h2>Categories, Legal &amp; XML</h2>
     <ul class="sitemap-page-list">
-      <li><a href="/about/#team">Leadership &amp; Board</a></li>
-      <li><a href="/about/#volunteers">Volunteers &amp; Interns</a></li>
-      <li><a href="/about/#canada">Manitoba &amp; Canada-Wide Network</a></li>
-      <li><a href="/about/#inclusion">ABAR, DEI &amp; All-Languages Policy</a></li>
-      <li><a href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">Sponsorship Dossier (PDF)</a></li>
+      {CATEGORY_DEFINITIONS.map((cat) => (
+        <li><a href={`/blog/category/${cat.slug}/`}>News Category — {cat.label}</a></li>
+      ))}
+      <li><a href="/#in-the-loop">Get In The Loop Signup</a></li>
+      <li><a href="/contact/">Contact &amp; Manitoba AMA Requests</a></li>
+      <li><a href="/privacy/">Privacy Policy (CASL &amp; PIPEDA)</a></li>
+      <li><a href="/assets/docs/the48-sponsorship-2026.pdf" download="the48-sponsorship-2026.pdf">2026 Sponsorship Dossier (PDF)</a></li>
       <li><a href="/assets/docs/the48-logo-kit.zip" download="the48-logo-kit.zip">Official Logo Kit (.zip)</a></li>
+      <li><a href="/sitemap.xml">XML Sitemap (/sitemap.xml)</a></li>
+      <li><a href="/feed.xml">RSS News Feed (/feed.xml)</a></li>
+      <li><a href="/llms.txt">AI / LLM Discovery Summary (/llms.txt)</a></li>
     </ul>
   </article>
 </section>

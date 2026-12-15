@@ -3767,6 +3767,175 @@
     overflow: hidden;
   }
 
+
+  /* ========================================================================
+     v47 ELASTIC CSS GRID, OFFICIAL SQUARE BRANDING, PROOF-BAR SYMMETRY & SHOP GROUPS
+     ======================================================================== */
+
+  /* 1. OFFICIAL SQUARE MONOCHROME BUTTON SYSTEM (Pure White + Jet Black + 24px Mark) */
+  .btn--square {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #d1d5db;
+    font-weight: 800;
+    gap: 0.65rem;
+  }
+  .btn--square .sq-btn-icon {
+    inline-size: 24px;
+    block-size: 24px;
+    flex-shrink: 0;
+  }
+  .btn--square:hover,
+  .btn--square:focus-visible {
+    background: var(--accent-48-gold);
+    color: var(--ink-on-gold);
+    border-color: var(--accent-48-gold);
+  }
+  .btn--ghost:hover,
+  .btn--ghost:focus-visible {
+    border-color: var(--accent-48-gold);
+    color: var(--accent-48-gold);
+  }
+
+  /* 2. SUPPORT PAGE BASELINE ALIGNMENT & EMBEDDED AMA NOTICE */
+  .support-partner-grid .card-cta-anchor {
+    margin-block-start: auto;
+  }
+  @media (min-width: 56rem) {
+    /* Match inner 1.1rem padding of right-column .community-subbox so all 3 buttons share the exact baseline */
+    .support-partner-grid > .support-subcard--red .card-cta-anchor {
+      padding-block-end: 1.1rem;
+    }
+  }
+  .support-unit__footer-stack {
+    display: grid;
+    gap: 0.85rem;
+    padding-block-start: 1.15rem;
+    border-block-start: 1px solid var(--border-hairline);
+  }
+  .support-unit__footer-stack .support-unit__footer {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+  .support-pay-pill--square {
+    background: #ffffff;
+    color: #000000;
+    border-color: #d1d5db;
+    padding-inline: 0.85rem;
+  }
+  .support-unit__ama {
+    margin: 0;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+  .support-unit__ama a {
+    color: var(--accent-48-gold);
+    font-weight: 700;
+  }
+  .section-footer-cta {
+    display: flex;
+    justify-content: flex-start;
+    padding-block-start: 0.25rem;
+  }
+  .payment-tile--text {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+  }
+
+  /* 3. HOMEPAGE HERO: TRUE ELASTIC CONTAINER-QUERY TYPOGRAPHY & ZERO 320PX OVERFLOW */
+  .cinema-hero--home .cinema-hero__home-layout {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-content: space-between;
+    align-items: start;
+    gap: clamp(1.25rem, 3cqi, 2.25rem);
+  }
+  .cinema-hero--home h1 {
+    font-size: clamp(2.1rem, 6.7cqi, 5.75rem);
+    line-height: 0.94;
+  }
+  .cinema-hero--home .hero-line {
+    white-space: nowrap;
+  }
+  .cinema-hero--home .hero-lead {
+    max-inline-size: min(44ch, 100%);
+  }
+  @media (min-width: 62rem) {
+    .cinema-hero--home {
+      min-block-size: 37.75rem;
+      align-items: stretch;
+    }
+    .cinema-hero--home .cinema-hero__content {
+      padding-block: clamp(2rem, 3.2vw, 2.65rem) 1.75rem;
+    }
+    .cinema-hero--home h1 {
+      font-size: clamp(3.35rem, 6.1cqi, 5.75rem);
+    }
+  }
+
+  .hero-news-rail {
+    container-type: inline-size;
+  }
+  @container (max-width: 24rem) {
+    .hero-news-rail .hero-latest-news {
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 0.65rem;
+      padding: 0.65rem 0.7rem;
+    }
+    .hero-news-rail .hero-latest-news__thumb {
+      inline-size: 68px;
+    }
+    .hero-news-rail .hero-latest-news__kicker,
+    .hero-news-rail .hero-latest-news__time {
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      white-space: normal;
+    }
+  }
+
+  /* 4. DEAD-CENTER EQUIDISTANT HOMEPAGE PROOF BAR (SYMMETRIC GAP TOP & BOTTOM) */
+  .cinema-hero--home + .proof-bar {
+    margin-block: calc(var(--gap-section) * -1 + clamp(1.65rem, 3vw, 2.5rem));
+  }
+
+  /* 5. SHOP CATEGORY SUBSECTIONS & STICKY SCROLL-MARGIN */
+  #featured,
+  #printful-live-section,
+  .shop-category-group {
+    scroll-margin-top: calc(var(--sticky-header-offset, 4.5rem) + 5.25rem);
+  }
+  .shop-category-groups {
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+  .shop-category-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block-end: 0.65rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+  .shop-category-group__head h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0;
+  }
+
+  /* 6. SITEMAP TOP BREATHING ROOM */
+  .sitemap-header-band {
+    padding-block-start: clamp(2rem, 4vw, 3.25rem);
+  }
+
 }
 
 @layer utilities {

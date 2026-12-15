@@ -42,6 +42,14 @@
   const donationInput = document.getElementById('donation-amount-input');
   const donationDesc = document.getElementById('donation-tier-desc');
   const payBtn = document.getElementById('chk-pay-btn');
+  const payBtnLabel = document.getElementById('chk-pay-btn-label') || payBtn;
+  function setPayBtnText(txt) { payBtnLabel.textContent = txt; }
+  function getPayBtnText() { return payBtnLabel.textContent; }
+  function formatDonationBtnText(val) {
+    return Number.isFinite(val) && val >= 1
+      ? `Support $${val.toFixed(2)} CAD via Square →`
+      : 'Choose Amount to Support via Square';
+  }
   const statusEl = document.getElementById('chk-status');
   const receiptView = document.getElementById('chk-receipt-view');
   const receiptMsg = document.getElementById('chk-receipt-msg');
@@ -106,7 +114,7 @@
 
     const total = getCartTotal();
     totalDisplay.textContent = `$${total.toFixed(2)} CAD`;
-    payBtn.textContent = `Pay $${total.toFixed(2)} CAD via Square →`;
+    setPayBtnText(`Pay $${total.toFixed(2)} CAD via Square →`);
   }
 
   async function ensureSquareLoaded() {
@@ -242,12 +250,18 @@
       activeTierLabel = opts.tierLabel || 'Open Community Support';
       titleEl.textContent = activeTierLabel;
       donationDesc.textContent = opts.description || 'Every dollar funds artist honorariums, local screening access, and fearless independent cinema.';
-      donationInput.value = String(opts.amount || 50);
+      const initialAmt = Number(opts.amount);
+      if (Number.isFinite(initialAmt) && initialAmt >= 1) {
+        donationInput.value = String(initialAmt);
+        setPayBtnText(formatDonationBtnText(initialAmt));
+      } else {
+        donationInput.value = '';
+        setPayBtnText(formatDonationBtnText(0));
+      }
       merchView.hidden = true;
       donationView.hidden = false;
       checkoutForm.hidden = false;
       shippingFields.hidden = true;
-      payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
     } else {
       kickerEl.textContent = 'FILMIC MERCH // WORLDWIDE SHIPPING INCLUDED';
       titleEl.textContent = 'Your Cart';
@@ -506,8 +520,10 @@
     const donateTrigger = e.target.closest('.js-open-donation');
     if (donateTrigger) {
       e.preventDefault();
+      const rawAmt = String(donateTrigger.dataset.amount ?? '').trim();
+      const parsedAmt = rawAmt !== '' ? Number(rawAmt) : 0;
       openDrawer('donation', {
-        amount: Number(donateTrigger.dataset.amount || 50),
+        amount: Number.isFinite(parsedAmt) && parsedAmt >= 1 ? parsedAmt : 0,
         tierLabel: donateTrigger.dataset.tier || 'Open Community Support',
         description: donateTrigger.dataset.desc || '',
       });
@@ -517,8 +533,9 @@
     const presetBtn = e.target.closest('.js-donate-preset');
     if (presetBtn) {
       resetIdempotencyKey();
-      donationInput.value = presetBtn.dataset.amount || '50';
-      payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
+      const amt = Number(presetBtn.dataset.amount || 0);
+      donationInput.value = amt >= 1 ? String(amt) : '';
+      setPayBtnText(formatDonationBtnText(amt));
       return;
     }
 
@@ -552,8 +569,8 @@
 
   donationInput.addEventListener('input', () => {
     resetIdempotencyKey();
-    const val = Math.max(1, Number(donationInput.value || 0));
-    payBtn.textContent = `Support $${val.toFixed(2)} CAD via Square →`;
+    const val = Number(donationInput.value || 0);
+    setPayBtnText(formatDonationBtnText(val));
   });
 
   // Handle Square Checkout Submit
@@ -569,6 +586,17 @@
       return;
     }
 
+    if (activeMode === 'donation') {
+      const donVal = Number(donationInput.value || 0);
+      if (!Number.isFinite(donVal) || donVal < 1) {
+        statusEl.hidden = false;
+        statusEl.classList.add('loop-status--err');
+        statusEl.textContent = 'Please enter a support amount of at least $1 CAD.';
+        donationInput.focus();
+        return;
+      }
+    }
+
     if (activeMode === 'merch') {
       const addr1 = document.getElementById('chk-addr1').value.trim();
       const city = document.getElementById('chk-city').value.trim();
@@ -581,9 +609,9 @@
       }
     }
 
-    const prevText = payBtn.textContent;
+    const prevText = getPayBtnText();
     payBtn.disabled = true;
-    payBtn.textContent = 'Processing with Square...';
+    setPayBtnText('Processing with Square...');
 
     const fullName = document.getElementById('chk-name').value.trim();
     const buyerEmail = document.getElementById('chk-email').value.trim();
@@ -678,7 +706,7 @@
           });
           saveCart();
           renderCart();
-          refreshedButtonText = payBtn.textContent;
+          refreshedButtonText = getPayBtnText();
         }
 
         // Prune dead/discontinued SKUs on 422 ITEMS_UNAVAILABLE
@@ -687,7 +715,7 @@
           cart = cart.filter((it) => !deadSet.has(Number(it.syncVariantId)));
           saveCart();
           renderCart();
-          refreshedButtonText = payBtn.textContent;
+          refreshedButtonText = getPayBtnText();
           if (!cart.length && emptyNoticeEl) {
             emptyNoticeEl.textContent = data.error || 'An unavailable item was removed from your cart.';
             emptyNoticeEl.hidden = false;
@@ -723,7 +751,7 @@
       statusEl.textContent = err.message || 'Payment failed. Please try again.';
     } finally {
       payBtn.disabled = false;
-      payBtn.textContent = refreshedButtonText;
+      setPayBtnText(refreshedButtonText);
     }
   });
 

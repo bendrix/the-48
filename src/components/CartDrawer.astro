@@ -56,7 +56,7 @@
       </div>
       <label class="checkout-field" for="donation-amount-input">
         <span class="mono-kicker">Amount (CAD)</span>
-        <input id="donation-amount-input" type="number" min="1" step="1" value="50" aria-label="Support amount in CAD" />
+        <input id="donation-amount-input" type="number" min="1" step="1" value="" placeholder="0" aria-label="Support amount in CAD" />
       </label>
     </div>
 
@@ -114,15 +114,28 @@
         </div>
       </div>
 
-      <p class="mono-kicker text-gold">SECURE SQUARE PAYMENT (NEVER LEAVES THIS SITE)</p>
+      <p class="mono-kicker text-gold">ENCRYPTED BY SQUARE // PAY RIGHT HERE</p>
       <div id="square-card-container" class="square-card-box">
         <p class="text-muted" style="font-size:0.82rem;">Loading encrypted Square card box...</p>
       </div>
 
+      <div class="drawer-pay-badges" aria-label="Accepted payment methods">
+        <span class="drawer-pay-pill drawer-pay-pill--square"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg> Square</span>
+        <span class="drawer-pay-pill"><svg width="32" height="13" aria-hidden="true" focusable="false"><use href="#icon-visa"/></svg><span class="sr-only">Visa</span></span>
+        <span class="drawer-pay-pill"><svg width="24" height="15" aria-hidden="true" focusable="false"><use href="#icon-mastercard"/></svg><span class="sr-only">Mastercard</span></span>
+        <span class="drawer-pay-pill">AMEX</span>
+        <span class="drawer-pay-pill">DEBIT</span>
+      </div>
+
+      <p class="drawer-pay-note text-muted">
+        Processed directly by Square—The 48 never sees or stores your card number. Security code (CVV): check the 3 digits on the back of your card (4 digits on the front for Amex).
+      </p>
+
       <p id="chk-status" class="loop-status" role="status" aria-live="polite" hidden></p>
 
-      <button id="chk-pay-btn" type="submit" class="btn btn--primary" style="inline-size:100%;">
-        Pay Securely with Square
+      <button id="chk-pay-btn" type="submit" class="btn btn--square" style="inline-size:100%;">
+        <svg class="sq-btn-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+        <span id="chk-pay-btn-label">Pay Securely with Square</span>
       </button>
     </form>
 
@@ -191,7 +204,7 @@
   </figure>
 </div>
 
-<script src="/assets/js/cart.v46.min.js" defer></script>
+<script src="/assets/js/cart.v47.min.js" defer></script>
 
 <style is:global>
   .cart-item__qty button {
@@ -208,8 +221,43 @@
     border-radius: 2px;
     font-size: 1rem;
   }
+  #donation-amount-input::placeholder {
+    color: #8a8a9e;
+  }
   #donation-amount-input:focus {
     outline: none;
     border-color: var(--accent-48-gold);
+  }
+  .drawer-pay-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .drawer-pay-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-block-size: 28px;
+    padding: 0.2rem 0.55rem;
+    background: #0c0c12;
+    border: 1px solid #2e2e3b;
+    color: #e2e2ee;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .drawer-pay-pill--square {
+    background: #ffffff;
+    color: #000000;
+    border-color: #d1d5db;
+  }
+  .drawer-pay-note {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin: 0;
   }
 </style>

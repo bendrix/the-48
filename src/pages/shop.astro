@@ -23,14 +23,15 @@ import '../styles/shop.css';
 
 <!-- SECTION 1 (TOP): FILMIC MERCH EDITORIAL SPOTLIGHT (LOCKED 1:1 TO LIVE PRINTFUL SKUS) -->
 <!-- DOCKED STICKY MERCH RAIL (FEATURED + LIVE STORE CATEGORY FILTERS) -->
-<div class="subnav-dock" data-shop-dock data-dock-count="5">
+<div class="subnav-dock" data-shop-dock data-dock-count="6">
   <div class="subnav-dock__inner">
-    <nav class="subnav-dock__track" aria-label="Filter merch collection" data-dock-track role="tablist">
+    <nav class="subnav-dock__track" aria-label="Browse merch categories" data-dock-track role="tablist">
       <button type="button" class="category-pill shop-filter-btn is-active" data-filter="featured" role="tab" aria-selected="true">Featured</button>
       <button type="button" class="category-pill shop-filter-btn" data-filter="all" role="tab" aria-selected="false">All Merch</button>
       <button type="button" class="category-pill shop-filter-btn" data-filter="tees" role="tab" aria-selected="false">Tees</button>
       <button type="button" class="category-pill shop-filter-btn" data-filter="hoodies-jackets" role="tab" aria-selected="false">Hoodies &amp; Jackets</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="headwear-mugs" role="tab" aria-selected="false">Headwear &amp; Mugs</button>
+      <button type="button" class="category-pill shop-filter-btn" data-filter="headwear" role="tab" aria-selected="false">Headwear</button>
+      <button type="button" class="category-pill shop-filter-btn" data-filter="mugs" role="tab" aria-selected="false">Mugs</button>
     </nav>
 
     <div class="subnav-dock__steppers" aria-label="Step between merch categories">
@@ -177,7 +178,7 @@ import '../styles/shop.css';
   <div class="live-store-header">
     <h2 id="live-catalog-heading"><span class="text-gold">LIVE STORE:</span> ORDER DIRECT <span class="text-red">IN-SITE</span></h2>
   </div>
-  <div id="printful-live-grid" class="three-col-grid"></div>
+  <div id="printful-live-grid" class="shop-category-groups stack"></div>
 </section>
 
 <!-- ELEVATED 3-BOX ARCHITECTURAL FULFILLMENT, SHIPPING & PAYMENT SHOWCASE -->
@@ -209,29 +210,27 @@ import '../styles/shop.css';
       <h3 class="commerce-card__title">Secure <span class="text-gold">Square</span><br>Checkout</h3>
       <ul class="payment-logo-grid" aria-label="Accepted payment methods">
         <li class="payment-tile payment-tile--square" title="Square">
-          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
           <span>Square</span>
         </li>
-        <li class="payment-tile payment-tile--apple" title="Apple Pay">
-          <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-apple"/></svg>
-          <span class="sr-only">Apple</span>
-        </li>
-        <li class="payment-tile payment-tile--google" title="Google Pay">
-          <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-google-g"/></svg>
-          <span class="sr-only">Google</span>
+        <li class="payment-tile payment-tile--visa" title="Visa">
+          <svg width="50" height="22" aria-hidden="true" focusable="false"><use href="#icon-visa"/></svg>
+          <span class="sr-only">Visa</span>
         </li>
         <li class="payment-tile" title="Mastercard">
           <svg width="42" height="26" aria-hidden="true" focusable="false"><use href="#icon-mastercard"/></svg>
           <span class="sr-only">Mastercard</span>
         </li>
-        <li class="payment-tile payment-tile--visa" title="Visa">
-          <svg width="50" height="22" aria-hidden="true" focusable="false"><use href="#icon-visa"/></svg>
-          <span class="sr-only">Visa</span>
+        <li class="payment-tile payment-tile--text" title="American Express">
+          <span>AMEX</span>
+        </li>
+        <li class="payment-tile payment-tile--text" title="Visa and Mastercard Debit">
+          <span>DEBIT</span>
         </li>
       </ul>
     </article>
   </div>
 </section>
 
-<script src="/assets/js/shop.v42.min.js" defer></script>
+<script src="/assets/js/shop.v47.min.js" defer></script>
 </Layout>

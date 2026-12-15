@@ -156,8 +156,11 @@ function parseColorAndSize(v: any, rawProductName: string): { color: string; siz
 
 function inferCategory(name: string): string {
   const n = name.toLowerCase();
-  if (/(mug|cup|tumbler|bottle|beanie|hat|cap|snapback|trucker|toque|bucket)/.test(n)) {
-    return 'headwear-mugs';
+  if (/(mug|cup|tumbler|bottle)/.test(n)) {
+    return 'mugs';
+  }
+  if (/(beanie|hat|cap|snapback|trucker|toque|bucket)/.test(n)) {
+    return 'headwear';
   }
   if (/(hoodie|jacket|anorak|sweatshirt|crewneck|fleece|windbreaker|pullover)/.test(n)) {
     return 'hoodies-jackets';

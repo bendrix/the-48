@@ -191,79 +191,130 @@
         }
       });
 
-      // Render Live Store Cards
-      const renderGrid = (filter = 'all') => {
-        liveGrid.innerHTML = '';
-        const sortRank = (p) => {
-          const n = String(p.name || '').toLowerCase();
-          if (/(mug|cup|tumbler)/.test(n)) return 60;
-          if (/(hat|cap|beanie|snapback|trucker|toque)/.test(n)) return 50;
-          if (/(jacket|anorak|windbreaker)/.test(n)) return 40;
-          if (/(hoodie|sweatshirt|crewneck|pullover|fleece)/.test(n)) return 30;
-          // T-Shirts: solo designs first, paired/couple/combo tees second
-          if (/(couple|duo|pair|double|&|j-cut.*l-cut|l-cut.*j-cut)/.test(n)) return 20;
-          return 10;
-        };
-        const sortedProducts = [...products].sort((a, b) => sortRank(a) - sortRank(b));
-        const visible = filter === 'all'
-          ? sortedProducts
-          : sortedProducts.filter((p) => p.category === filter);
-
-        visible.forEach((product) => {
-          const card = document.createElement('article');
-          card.className = 'merch-card merch-card--live';
-          card.innerHTML = `
-            <div class="merch-card__media-wrap">
-              <div class="merch-card__img">
-                <img src="${product.thumbnail || '/images/the-48-logo.svg'}" alt="${product.name}" width="600" height="600" loading="lazy" decoding="async">
-              </div>
-              <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">${ZOOM_SVG}</button>
-              <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
-              <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
-            </div>
-            <div class="merch-card__meta">
-              <div class="swatch-row js-card-swatches" hidden></div>
-              <h3 class="js-card-title">${product.name}</h3>
-              <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
-              <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
-            </div>
-          `;
-          attachInteractiveCard(card, product);
-          liveGrid.appendChild(card);
-        });
+      // Normalize legacy or fresh category strings (supports split Headwear & Mugs cleanly)
+      const resolveShopCategory = (p) => {
+        const cat = String(p.category || '').toLowerCase();
+        if (cat === 'tees' || cat === 'hoodies-jackets' || cat === 'headwear' || cat === 'mugs') return cat;
+        const n = String(p.name || '').toLowerCase();
+        if (/(mug|cup|tumbler|bottle)/.test(n)) return 'mugs';
+        if (/(beanie|hat|cap|snapback|trucker|toque|bucket)/.test(n)) return 'headwear';
+        if (/(hoodie|jacket|anorak|sweatshirt|crewneck|fleece|windbreaker|pullover)/.test(n)) return 'hoodies-jackets';
+        return 'tees';
       };
 
-      renderGrid('all');
+      const sortRank = (p) => {
+        const n = String(p.name || '').toLowerCase();
+        if (/(mug|cup|tumbler|bottle)/.test(n)) return 60;
+        if (/(hat|cap|beanie|snapback|trucker|toque|bucket)/.test(n)) return 50;
+        if (/(jacket|anorak|windbreaker)/.test(n)) return 40;
+        if (/(hoodie|sweatshirt|crewneck|pullover|fleece)/.test(n)) return 30;
+        if (/(couple|duo|pair|double|&|j-cut.*l-cut|l-cut.*j-cut)/.test(n)) return 20;
+        return 10;
+      };
+
+      const buildProductCard = (product) => {
+        const card = document.createElement('article');
+        card.className = 'merch-card merch-card--live';
+        card.innerHTML = `
+          <div class="merch-card__media-wrap">
+            <div class="merch-card__img">
+              <img src="${product.thumbnail || '/images/the-48-logo.svg'}" alt="${product.name}" width="600" height="600" loading="lazy" decoding="async">
+            </div>
+            <button type="button" class="img-zoom-btn js-card-zoom" aria-label="Zoom full image" title="Zoom full image">${ZOOM_SVG}</button>
+            <button type="button" class="img-nav-arrow img-nav-arrow--prev js-card-prev" aria-label="Previous color" hidden>‹</button>
+            <button type="button" class="img-nav-arrow img-nav-arrow--next js-card-next" aria-label="Next color" hidden>›</button>
+          </div>
+          <div class="merch-card__meta">
+            <div class="swatch-row js-card-swatches" hidden></div>
+            <h3 class="js-card-title">${product.name}</h3>
+            <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
+            <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
+          </div>
+        `;
+        attachInteractiveCard(card, product);
+        return card;
+      };
+
+      const SHOP_GROUPS = [
+        { key: 'tees', id: 'shop-tees', kicker: 'LIVE CATALOG // 01', title: 'Tees' },
+        { key: 'hoodies-jackets', id: 'shop-hoodies-jackets', kicker: 'LIVE CATALOG // 02', title: 'Hoodies & Jackets' },
+        { key: 'headwear', id: 'shop-headwear', kicker: 'LIVE CATALOG // 03', title: 'Headwear' },
+        { key: 'mugs', id: 'shop-mugs', kicker: 'LIVE CATALOG // 04', title: 'Mugs' },
+      ];
+
+      const sortedProducts = [...products].sort((a, b) => sortRank(a) - sortRank(b));
+      liveGrid.innerHTML = '';
+      const activeGroupKeys = new Set();
+
+      SHOP_GROUPS.forEach((grp) => {
+        const items = sortedProducts.filter((p) => resolveShopCategory(p) === grp.key);
+        if (!items.length) return;
+        activeGroupKeys.add(grp.key);
+
+        const groupEl = document.createElement('div');
+        groupEl.id = grp.id;
+        groupEl.className = 'shop-category-group stack';
+        groupEl.dataset.shopSection = grp.key;
+
+        const headEl = document.createElement('div');
+        headEl.className = 'shop-category-group__head';
+        headEl.innerHTML = `<span class="mono-kicker text-gold">${grp.kicker}</span><h3>${grp.title}</h3>`;
+
+        const gridEl = document.createElement('div');
+        gridEl.className = 'three-col-grid';
+        items.forEach((product) => gridEl.appendChild(buildProductCard(product)));
+
+        groupEl.appendChild(headEl);
+        groupEl.appendChild(gridEl);
+        liveGrid.appendChild(groupEl);
+      });
+
       liveSection.hidden = false;
 
-      // Wire Docked Sticky Merch Rail Tabs + ‹ › Steppers
-      const filterBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
+      // Wire Docked Sticky Merch Rail Tabs + Live Scroll-Spy + ‹ › Steppers
+      const allBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
+      allBtns.forEach((btn) => {
+        const key = btn.dataset.filter || '';
+        if (key !== 'featured' && key !== 'all' && !activeGroupKeys.has(key)) {
+          btn.hidden = true;
+        }
+      });
+      const filterBtns = allBtns.filter((b) => !b.hidden);
       const featuredSec = document.getElementById('featured');
       let activeShopIdx = 0;
+      let spyLockUntil = 0;
+
+      const setActivePill = (filterKey) => {
+        const idx = filterBtns.findIndex((b) => b.dataset.filter === filterKey);
+        if (idx < 0) return;
+        activeShopIdx = idx;
+        filterBtns.forEach((b, i) => {
+          const isCur = i === idx;
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-selected', isCur ? 'true' : 'false');
+        });
+      };
 
       const activateShopTab = (idx, shouldScroll = true) => {
         if (!filterBtns.length) return;
         const safeIdx = (idx + filterBtns.length) % filterBtns.length;
-        activeShopIdx = safeIdx;
         const btn = filterBtns[safeIdx];
         const filterVal = btn.dataset.filter || 'all';
+        setActivePill(filterVal);
 
-        filterBtns.forEach((b, i) => {
-          const isCur = i === safeIdx;
-          b.classList.toggle('is-active', isCur);
-          b.setAttribute('aria-selected', isCur ? 'true' : 'false');
-        });
+        if (!shouldScroll) return;
+        spyLockUntil = Date.now() + 750;
 
+        let targetEl = null;
         if (filterVal === 'featured') {
-          renderGrid('all');
-          if (shouldScroll && featuredSec) {
-            featuredSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          targetEl = featuredSec;
+        } else if (filterVal === 'all') {
+          targetEl = liveSection;
         } else {
-          renderGrid(filterVal);
-          if (shouldScroll && liveSection && !liveSection.hidden) {
-            liveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          targetEl = document.getElementById(`shop-${filterVal}`) || liveSection;
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       };
 
@@ -274,6 +325,39 @@
       const shopNext = document.querySelector('[data-shop-next]');
       if (shopPrev) shopPrev.addEventListener('click', () => activateShopTab(activeShopIdx - 1, true));
       if (shopNext) shopNext.addEventListener('click', () => activateShopTab(activeShopIdx + 1, true));
+
+      // IntersectionObserver Scroll-Spy: Yellow pill rolls cleanly from Featured -> Tees -> Hoodies & Jackets -> Headwear -> Mugs
+      const spyTargets = [];
+      if (featuredSec) spyTargets.push({ key: 'featured', el: featuredSec });
+      SHOP_GROUPS.forEach((grp) => {
+        const el = document.getElementById(grp.id);
+        if (el) spyTargets.push({ key: grp.key, el });
+      });
+
+      if (spyTargets.length && 'IntersectionObserver' in window) {
+        const visibleRatio = new Map();
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const key = entry.target.dataset.shopSection || (entry.target.id === 'featured' ? 'featured' : '');
+              if (key) visibleRatio.set(key, entry.isIntersecting ? entry.intersectionRatio : 0);
+            });
+            if (Date.now() < spyLockUntil) return;
+            let bestKey = '';
+            let bestScore = 0;
+            for (const { key } of spyTargets) {
+              const score = visibleRatio.get(key) || 0;
+              if (score > bestScore) {
+                bestScore = score;
+                bestKey = key;
+              }
+            }
+            if (bestKey) setActivePill(bestKey);
+          },
+          { rootMargin: '-22% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
+        );
+        spyTargets.forEach(({ el }) => io.observe(el));
+      }
     })
     .catch(() => {});
 })();
