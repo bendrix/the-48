@@ -8,13 +8,25 @@ import { sortPublishedPosts, getPostTimestamp, getPostImage } from '../lib/posts
 const allPosts = await getCollection('posts').catch(() => []);
 const publishedPosts = sortPublishedPosts(allPosts);
 
-const latestPost = publishedPosts[0];
-const latestMeta = latestPost ? getPostTimestamp(latestPost) : null;
-const latestHref = latestPost ? `/posts/${latestPost.id}/` : '/blog/';
-const latestTitle = latestPost?.data?.title || '2026 Season Announcements & Filmmaker Spotlights';
-const resolvedLatestCover = latestPost ? getPostImage(latestPost) : null;
-const hasCustomNewsCover = Boolean(resolvedLatestCover);
-const latestImg = resolvedLatestCover || '/images/community-reel-still.webp';
+const heroPosts = publishedPosts.slice(0, 2).map((post, idx) => {
+  const meta = getPostTimestamp(post);
+  const resolvedCover = getPostImage(post);
+  return {
+    id: post.id,
+    href: `/posts/${post.id}/`,
+    title: post.data.title,
+    img: resolvedCover || '/images/community-reel-still.webp',
+    hasCustomCover: Boolean(resolvedCover),
+    timeFormatted: meta?.formatted || '',
+    timeIso: meta?.iso || '',
+    isLatest: idx === 0,
+  };
+});
+
+const latestPost = heroPosts[0] || null;
+const latestTitle = latestPost?.title || '2026 Season Announcements & Filmmaker Spotlights';
+const hasCustomNewsCover = Boolean(latestPost?.hasCustomCover);
+const latestImg = latestPost?.img || '/images/community-reel-still.webp';
 ---
 
 <Layout
@@ -43,21 +55,47 @@ const latestImg = resolvedLatestCover || '/images/community-reel-still.webp';
       <p class="hero-lead">Write, shoot, direct, cut, and score an original short in one weekend. Watch it premiere in a packed theatre. A Canada-wide film challenge, born in Winnipeg.</p>
     </div>
 
-    <a class="hero-latest-news" href={latestHref} aria-label={`Latest News: ${latestTitle}`}>
-      <div class="hero-latest-news__thumb">
-        <img src={latestImg} alt="" loading="eager" width="160" height="104" decoding="async">
-      </div>
-      <div class="hero-latest-news__body">
-        <div class="hero-latest-news__meta">
-          <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>
-          {latestMeta?.formatted && (
-            <time class="hero-latest-news__time" datetime={latestMeta.iso}>{latestMeta.formatted}</time>
-          )}
-        </div>
-        <strong class="hero-latest-news__title">{latestTitle}</strong>
-        <span class="hero-latest-news__cta">Read Story</span>
-      </div>
-    </a>
+    <div class="hero-news-rail" data-hero-posts={heroPosts.length || 1} aria-label="Latest Festival News">
+      {heroPosts.length > 0 ? (
+        heroPosts.map((item) => (
+          <a
+            class={`hero-latest-news${item.isLatest ? '' : ' hero-latest-news--secondary'}`}
+            href={item.href}
+            aria-label={`${item.isLatest ? 'Latest News' : 'Previous Story'}: ${item.title}`}
+          >
+            <div class="hero-latest-news__thumb">
+              <img src={item.img} alt="" loading="eager" width="160" height="104" decoding="async">
+            </div>
+            <div class="hero-latest-news__body">
+              <div class="hero-latest-news__meta">
+                <span class="hero-latest-news__kicker">
+                  {item.isLatest && <span class="news-dot" aria-hidden="true"></span>}
+                  {item.isLatest ? 'Latest News' : 'Previous Story'}
+                </span>
+                {item.timeFormatted && (
+                  <time class="hero-latest-news__time" datetime={item.timeIso}>{item.timeFormatted}</time>
+                )}
+              </div>
+              <strong class="hero-latest-news__title">{item.title}</strong>
+              <span class="hero-latest-news__cta">Read Story</span>
+            </div>
+          </a>
+        ))
+      ) : (
+        <a class="hero-latest-news" href="/blog/" aria-label={`Latest News: ${latestTitle}`}>
+          <div class="hero-latest-news__thumb">
+            <img src={latestImg} alt="" loading="eager" width="160" height="104" decoding="async">
+          </div>
+          <div class="hero-latest-news__body">
+            <div class="hero-latest-news__meta">
+              <span class="hero-latest-news__kicker"><span class="news-dot" aria-hidden="true"></span>Latest News</span>
+            </div>
+            <strong class="hero-latest-news__title">{latestTitle}</strong>
+            <span class="hero-latest-news__cta">Read Story</span>
+          </div>
+        </a>
+      )}
+    </div>
   </div>
 </section>
 
