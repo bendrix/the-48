@@ -137,13 +137,46 @@
         }
 
         container.innerHTML = '';
-        const payments = window.Square.payments(cfg.applicationId, cfg.locationId);
+        const payments = window.Square.payments(
+          String(cfg.applicationId || '').trim(),
+          String(cfg.locationId || '').trim()
+        );
         try {
           squareCard = await payments.card({
             style: {
-              '.input-container': { borderColor: '#2a2a36', borderRadius: '2px' },
-              '.input-container.is-focus': { borderColor: '#f5b800' },
-              input: { backgroundColor: '#08080c', color: '#ffffff' },
+              '.input-container': {
+                borderColor: '#3a3a4a',
+                borderRadius: '2px',
+              },
+              '.input-container.is-focus': {
+                borderColor: '#f5b800',
+              },
+              '.input-container.is-error': {
+                borderColor: '#ff5252',
+              },
+              '.message-text': {
+                color: '#d4d4e0',
+              },
+              '.message-icon': {
+                color: '#d4d4e0',
+              },
+              '.message-text.is-error': {
+                color: '#ff6b6b',
+              },
+              '.message-icon.is-error': {
+                color: '#ff6b6b',
+              },
+              input: {
+                backgroundColor: '#12121a',
+                color: '#ffffff',
+                fontSize: '16px',
+              },
+              'input::placeholder': {
+                color: '#b4b4c4',
+              },
+              'input.is-error': {
+                color: '#ff8a8a',
+              },
             },
           });
         } catch (styleErr) {
