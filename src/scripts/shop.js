@@ -42,7 +42,8 @@
       if (!colors.length) {
         if (imgEl && product.thumbnail) imgEl.src = product.thumbnail;
         if (priceEl && product.minPrice > 0) {
-          priceEl.textContent = `$${Number(product.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+          const prefix = Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : '';
+          priceEl.textContent = `${prefix}$${Number(product.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
         }
         return;
       }
@@ -54,7 +55,9 @@
       }
       if (priceEl) {
         const displayPrice = c.minPrice > 0 ? c.minPrice : product.minPrice;
-        priceEl.textContent = `$${Number(displayPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+        const maxRef = c.maxPrice > 0 ? c.maxPrice : product.maxPrice;
+        const prefix = Number(maxRef) > Number(displayPrice) ? 'From ' : '';
+        priceEl.textContent = `${prefix}$${Number(displayPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
       }
       if (swatchRow) {
         swatchRow.querySelectorAll('.swatch-dot').forEach((d, i) => {
@@ -221,7 +224,7 @@
             <div class="merch-card__meta">
               <div class="swatch-row js-card-swatches" hidden></div>
               <h3 class="js-card-title">${product.name}</h3>
-              <p class="text-gold js-card-price">$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
+              <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
               <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
             </div>
           `;

@@ -26,6 +26,7 @@
       <div id="cart-items-list" class="cart-items-list"></div>
 
       <div id="cart-empty-state" class="cart-empty stack" hidden>
+        <p id="cart-empty-notice" class="loop-status loop-status--err" role="status" aria-live="polite" tabindex="-1" hidden></p>
         <p class="text-muted">Your Filmic Merch cart is currently empty.</p>
         <a class="btn btn--primary" href="/shop/">Browse Filmic Merch →</a>
       </div>
@@ -82,6 +83,10 @@
           <label class="sr-only" for="chk-addr1">Street address</label>
           <input id="chk-addr1" name="address1" type="text" placeholder="Street address" aria-label="Street address" autocomplete="street-address" />
         </div>
+        <div class="checkout-field">
+          <label class="sr-only" for="chk-addr2">Apartment, suite, or unit (optional)</label>
+          <input id="chk-addr2" name="address2" type="text" placeholder="Apt, suite, unit (optional)" aria-label="Apartment, suite, or unit (optional)" autocomplete="address-line2" />
+        </div>
         <div class="checkout-row">
           <div class="checkout-field">
             <label class="sr-only" for="chk-city">City</label>
@@ -89,7 +94,7 @@
           </div>
           <div class="checkout-field">
             <label class="sr-only" for="chk-state">Province or State</label>
-            <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB)" aria-label="Province or State" autocomplete="address-level1" />
+            <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB — optional for UK)" aria-label="Province or State" autocomplete="address-level1" />
           </div>
         </div>
         <div class="checkout-row">
@@ -186,4 +191,11 @@
   </figure>
 </div>
 
-<script src="/assets/js/cart.v26.min.js" defer></script>
+<script src="/assets/js/cart.v42.min.js" defer></script>
+
+<style is:global>
+  .cart-item__qty button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+</style>

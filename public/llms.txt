@@ -7,15 +7,18 @@
 - **Producer:** 10 Million Squares Inc. (Winnipeg, MB, Canada)
 - **Format:** Filmmakers write, shoot, direct, cut, and score an original short film in 48 hours (Friday 6 PM to Sunday 6 PM) and premiere it on a real cinema screen.
 - **Impact:** 150+ original Manitoba shorts since 2021, $25,000+ paid directly to local artists, 550+ Manitoba screening attendees in 2025, and 25+ Canada-wide film co-op and festival partners (including Gimli International Film Festival, CCFM, Winnipeg Film Group, and TIFF Bell Lightbox).
+- **Commerce & Support:** Official Filmic Merch (CAD all-in pricing with worldwide shipping included via Printful) and Community Sponsorships ($50–$1,500 CAD) processed securely in-site via Square Web Payments SDK.
+- **Accessibility:** Designed to WCAG 2.2 AA and The Accessibility for Manitobans Act (AMA) standards, with alternate formats available on request.
 
 ## Key Pages
 - [Home](https://the48filmfest.ca/): Festival overview, 48-hour challenge steps, interactive 13-region Canada network map, and Get in the Loop signup.
-- [About](https://the48filmfest.ca/about/): History, leadership & board, volunteers, and Manitoba + Canada-wide partner network.
-- [Enter The 48](https://the48filmfest.ca/how-it-works/): Rules, timeline, deliverables, and how the 48-hour weekend works.
-- [Showcase](https://the48filmfest.ca/showcase/): Official trailer, community reel, and alumni film spotlights.
-- [Support & Sponsors](https://the48filmfest.ca/sponsors/): In-kind partnerships, open community donations, volunteer roles, and sponsorship tiers ($50–$1,500 CAD).
-- [Filmic Merch Shop](https://the48filmfest.ca/shop/): Official filmmaker apparel and mugs fulfilled on demand with worldwide shipping included.
-- [News](https://the48filmfest.ca/blog/): Festival announcements and filmmaker spotlights.
+- [About](https://the48filmfest.ca/about/): History, leadership & board, volunteers, Manitoba + Canada-wide partner network, and official Press & Dossier downloads.
+- [Enter The 48](https://the48filmfest.ca/how-it-works/): Rules, Friday 6 PM–Sunday 6 PM timeline, filmmaker support engine, and quick answers.
+- [Showcase](https://the48filmfest.ca/showcase/): Official trailer, community launch reel, alumni film spotlights, and Real Voices testimonials.
+- [Support & Sponsors](https://the48filmfest.ca/sponsors/): In-kind partnerships, open community donations, volunteer roles, sponsorship tiers ($50–$1,500 CAD), and community voices.
+- [Filmic Merch Shop](https://the48filmfest.ca/shop/): Official filmmaker apparel and mugs fulfilled on demand with worldwide shipping included (CAD).
+- [News](https://the48filmfest.ca/blog/): Festival announcements, filmmaker spotlights, press releases, community news, and events (with category & hashtag topic archives).
 - [RSS Feed](https://the48filmfest.ca/feed.xml): Syndicated news feed.
+- [Sitemap](https://the48filmfest.ca/sitemap/): Complete site directory.
 - [Contact](https://the48filmfest.ca/contact/): Direct contact and Manitoba AMA alternate format requests.
 - [Privacy Policy](https://the48filmfest.ca/privacy/): Canadian CASL & PIPEDA privacy disclosures.

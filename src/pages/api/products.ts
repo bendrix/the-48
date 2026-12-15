@@ -185,13 +185,13 @@ export const GET: APIRoute = async ({ locals }) => {
   const headers = { Authorization: `Bearer ${printfulToken}` };
 
   try {
-    let basePath = 'https://api.printful.com/sync/products';
-    let listRes = await fetch(`${basePath}?limit=36`, { headers });
+    let basePath = 'https://api.printful.com/store/products';
+    let listRes = await fetch(`${basePath}?limit=100`, { headers });
     let listData = await listRes.json().catch(() => ({}));
 
     if (listRes.status === 400) {
-      basePath = 'https://api.printful.com/store/products';
-      listRes = await fetch(`${basePath}?limit=36`, { headers });
+      basePath = 'https://api.printful.com/sync/products';
+      listRes = await fetch(`${basePath}?limit=100`, { headers });
       listData = await listRes.json().catch(() => ({}));
     }
 
@@ -213,9 +213,13 @@ export const GET: APIRoute = async ({ locals }) => {
 
     const rawProducts = Array.isArray(listData?.result) ? listData.result : [];
     const visibleRaw = rawProducts.filter((p: any) => !isExcludedProduct(String(p?.name || '')));
+    if (visibleRaw.length > 35) {
+      console.warn(JSON.stringify({ event: 'CATALOG_NEAR_SUBREQUEST_CEILING', count: visibleRaw.length }));
+    }
+    const cappedRaw = visibleRaw.slice(0, 44);
 
     const detailed = await Promise.all(
-      visibleRaw.map(async (p: any) => {
+      cappedRaw.map(async (p: any) => {
         try {
           const detailRes = await fetch(`${basePath}/${p.id}`, { headers });
           if (!detailRes.ok) return null;
@@ -230,7 +234,11 @@ export const GET: APIRoute = async ({ locals }) => {
             : [];
 
           const variants = syncVariants
-            .filter((v: any) => v.synced !== false)
+            .filter((v: any) => {
+              if (v.synced === false || v.is_ignored === true) return false;
+              const avail = String(v.availability_status || '').toLowerCase();
+              return !['discontinued', 'out_of_stock', 'supplier_out_of_stock'].includes(avail);
+            })
             .map((v: any) => {
               const previewFile = Array.isArray(v.files)
                 ? v.files.find((f: any) => f.type === 'preview') || v.files[0]
@@ -252,7 +260,10 @@ export const GET: APIRoute = async ({ locals }) => {
               };
             });
 
-          const colorMap = new Map<string, { color: string; hex: string; image: string; minPrice: number }>();
+          const colorMap = new Map<
+            string,
+            { color: string; hex: string; image: string; minPrice: number; maxPrice: number }
+          >();
           for (const v of variants) {
             const key = v.color.toLowerCase();
             if (!colorMap.has(key)) {
@@ -261,6 +272,7 @@ export const GET: APIRoute = async ({ locals }) => {
                 hex: v.colorHex,
                 image: v.image,
                 minPrice: v.price,
+                maxPrice: v.price,
               });
             } else {
               const existing = colorMap.get(key)!;
@@ -268,12 +280,16 @@ export const GET: APIRoute = async ({ locals }) => {
               if (v.price > 0 && (existing.minPrice === 0 || v.price < existing.minPrice)) {
                 existing.minPrice = v.price;
               }
+              if (v.price > existing.maxPrice) {
+                existing.maxPrice = v.price;
+              }
             }
           }
 
           const colors = Array.from(colorMap.values());
           const validPrices = variants.map((v: any) => v.price).filter((n: number) => n > 0);
           const minPrice = validPrices.length ? Math.min(...validPrices) : 0;
+          const maxPrice = validPrices.length ? Math.max(...validPrices) : 0;
 
           return {
             id: syncProduct.id,
@@ -281,6 +297,7 @@ export const GET: APIRoute = async ({ locals }) => {
             category: inferCategory(cleanTitle),
             thumbnail: variants[0]?.image || syncProduct.thumbnail_url || '',
             minPrice: Number.isFinite(minPrice) ? minPrice : 0,
+            maxPrice: Number.isFinite(maxPrice) ? maxPrice : 0,
             currency: variants[0]?.currency || 'CAD',
             colors,
             variants,

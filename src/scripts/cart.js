@@ -5,8 +5,13 @@
   const CART_KEY = 'the48_cart_v1';
   let cart = [];
   try {
-    cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-    if (!Array.isArray(cart)) cart = [];
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    cart = Array.isArray(raw)
+      ? raw.filter((it) => Number.isInteger(Number(it?.syncVariantId)) && Number(it.syncVariantId) > 0)
+      : [];
+    if (Array.isArray(raw) && raw.length !== cart.length) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
   } catch { cart = []; }
 
   let activeMode = 'merch'; // 'merch' | 'donation'
@@ -14,6 +19,11 @@
   let squareCard = null;
   let squareReady = false;
   let squareInitPromise = null;
+  let checkoutIdempotencyKey = null;
+
+  function resetIdempotencyKey() {
+    checkoutIdempotencyKey = null;
+  }
 
   const backdrop = document.getElementById('the48-cart-backdrop');
   const drawer = document.getElementById('the48-cart-drawer');
@@ -24,6 +34,7 @@
   const donationView = document.getElementById('cart-donation-view');
   const itemsList = document.getElementById('cart-items-list');
   const emptyState = document.getElementById('cart-empty-state');
+  const emptyNoticeEl = document.getElementById('cart-empty-notice');
   const summaryBox = document.getElementById('cart-summary-box');
   const totalDisplay = document.getElementById('cart-total-display');
   const checkoutForm = document.getElementById('the48-checkout-form');
@@ -39,6 +50,7 @@
   const doneBtn = document.getElementById('chk-done-btn');
 
   function saveCart() {
+    resetIdempotencyKey();
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     updateCartBadges();
   }
@@ -172,9 +184,14 @@
 
   function openDrawer(mode = 'merch', opts = {}) {
     lastOverlayTrigger = document.activeElement;
+    resetIdempotencyKey();
     activeMode = mode;
     receiptView.hidden = true;
     statusEl.hidden = true;
+    if (emptyNoticeEl) {
+      emptyNoticeEl.hidden = true;
+      emptyNoticeEl.textContent = '';
+    }
     backdrop.hidden = false;
     drawer.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -198,6 +215,9 @@
       renderCart();
     }
 
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      closeBtn.focus();
+    }
     ensureSquareLoaded();
   }
 
@@ -205,6 +225,10 @@
     backdrop.hidden = true;
     drawer.hidden = true;
     document.body.style.overflow = '';
+    if (lastOverlayTrigger && typeof lastOverlayTrigger.focus === 'function') {
+      lastOverlayTrigger.focus();
+    }
+    lastOverlayTrigger = null;
   }
 
   const zoomLightbox = document.getElementById('the48-zoom-lightbox');
@@ -248,13 +272,14 @@
     openCart: () => openDrawer('merch'),
     openDonation: (opts) => openDrawer('donation', opts),
     addToCart: (item) => {
-      const existing = cart.find(
-        (it) => it.id === item.id && it.variantLabel === item.variantLabel
-      );
+      const svId = Number(item.syncVariantId);
+      if (!Number.isInteger(svId) || svId <= 0) return;
+      const qtyToAdd = Math.max(1, Math.min(20, Number(item.quantity || 1)));
+      const existing = cart.find((it) => Number(it.syncVariantId) === svId);
       if (existing) {
-        existing.quantity += Number(item.quantity || 1);
+        existing.quantity = Math.min(20, Number(existing.quantity || 1) + qtyToAdd);
       } else {
-        cart.push({ ...item, quantity: Number(item.quantity || 1) });
+        cart.push({ ...item, syncVariantId: svId, quantity: qtyToAdd });
       }
       saveCart();
       openDrawer('merch');
@@ -354,6 +379,9 @@
         vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD (Shipping Included)`;
         if (v.image) vmImg.src = v.image;
         vmImg.alt = v.label ? `${product.name} — ${v.label}` : product.name;
+        const isLive = Number.isInteger(Number(v.syncVariantId)) && Number(v.syncVariantId) > 0;
+        vmAdd.disabled = !isLive;
+        vmAdd.textContent = isLive ? 'Add to Cart' : 'Loading live inventory...';
       };
 
       // Render swatch buttons
@@ -447,6 +475,7 @@
 
     const presetBtn = e.target.closest('.js-donate-preset');
     if (presetBtn) {
+      resetIdempotencyKey();
       donationInput.value = presetBtn.dataset.amount || '50';
       payBtn.textContent = `Support $${Number(donationInput.value).toFixed(2)} CAD via Square →`;
       return;
@@ -468,8 +497,12 @@
       const idx = Number(qtyBtn.dataset.qtyIdx);
       const delta = Number(qtyBtn.dataset.delta);
       if (cart[idx]) {
-        cart[idx].quantity += delta;
-        if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+        const nextQty = Number(cart[idx].quantity || 1) + delta;
+        if (nextQty <= 0) {
+          cart.splice(idx, 1);
+        } else {
+          cart[idx].quantity = Math.min(20, nextQty);
+        }
         saveCart();
         renderCart();
       }
@@ -477,6 +510,7 @@
   });
 
   donationInput.addEventListener('input', () => {
+    resetIdempotencyKey();
     const val = Math.max(1, Number(donationInput.value || 0));
     payBtn.textContent = `Support $${val.toFixed(2)} CAD via Square →`;
   });
@@ -510,30 +544,71 @@
     payBtn.disabled = true;
     payBtn.textContent = 'Processing with Square...';
 
+    const fullName = document.getElementById('chk-name').value.trim();
+    const buyerEmail = document.getElementById('chk-email').value.trim();
+    const addr1 = document.getElementById('chk-addr1').value.trim();
+    const addr2 = document.getElementById('chk-addr2')?.value.trim() || '';
+    const city = document.getElementById('chk-city').value.trim();
+    const stateCode = document.getElementById('chk-state').value.trim();
+    const zip = document.getElementById('chk-zip').value.trim();
+    const countryCode = document.getElementById('chk-country').value;
+    const expectedTotalCad = activeMode === 'donation' ? Number(donationInput.value || 0) : getCartTotal();
+    const nameParts = fullName.split(/\s+/).filter(Boolean);
+
+    const verificationDetails = {
+      amount: expectedTotalCad.toFixed(2),
+      currencyCode: 'CAD',
+      intent: 'CHARGE',
+      customerInitiated: true,
+      sellerKeyedIn: false,
+      billingContact: {
+        givenName: nameParts[0] || '',
+        familyName: nameParts.slice(1).join(' ') || '',
+        email: buyerEmail,
+        ...(activeMode === 'merch'
+          ? {
+              addressLines: [addr1, addr2].filter(Boolean),
+              city,
+              state: countryCode === 'GB' ? undefined : stateCode,
+              postalCode: zip,
+              countryCode,
+            }
+          : {}),
+      },
+    };
+
+    let refreshedButtonText = prevText;
+
     try {
-      const tokenResult = await squareCard.tokenize();
+      const tokenResult = await squareCard.tokenize(verificationDetails);
       if (tokenResult.status !== 'OK') {
-        throw new Error(tokenResult.errors?.[0]?.message || 'Please check your card details.');
+        const msg =
+          tokenResult.status === 'Abort' || tokenResult.status === 'Cancel'
+            ? 'Card verification was canceled. Please try again.'
+            : tokenResult.errors?.[0]?.message || 'Please check your card details.';
+        throw new Error(msg);
+      }
+
+      if (!checkoutIdempotencyKey) {
+        checkoutIdempotencyKey = crypto.randomUUID();
       }
 
       const payload = {
         mode: activeMode,
+        idempotencyKey: checkoutIdempotencyKey,
         sourceId: tokenResult.token,
-        name: document.getElementById('chk-name').value.trim(),
-        email: document.getElementById('chk-email').value.trim(),
+        name: fullName,
+        email: buyerEmail,
         tierLabel: activeTierLabel,
-        amount: activeMode === 'donation' ? Number(donationInput.value || 0) : undefined,
-        items: activeMode === 'merch' ? cart : [],
+        amount: activeMode === 'donation' ? expectedTotalCad : undefined,
+        clientExpectedTotalCents: activeMode === 'merch' ? Math.round(expectedTotalCad * 100) : undefined,
+        items:
+          activeMode === 'merch'
+            ? cart.map((it) => ({ syncVariantId: Number(it.syncVariantId), quantity: Number(it.quantity) }))
+            : [],
         shipping:
           activeMode === 'merch'
-            ? {
-                name: document.getElementById('chk-name').value.trim(),
-                address1: document.getElementById('chk-addr1').value.trim(),
-                city: document.getElementById('chk-city').value.trim(),
-                stateCode: document.getElementById('chk-state').value.trim(),
-                zip: document.getElementById('chk-zip').value.trim(),
-                countryCode: document.getElementById('chk-country').value,
-              }
+            ? { name: fullName, address1: addr1, address2: addr2 || undefined, city, stateCode, zip, countryCode }
             : undefined,
       };
 
@@ -542,12 +617,48 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.ok) {
+        if (data.resetIdempotency === true) {
+          resetIdempotencyKey();
+        }
+
+        // Auto-patch stale localStorage prices on 409 PRICE_CHANGED
+        if (res.status === 409 && data.code === 'PRICE_CHANGED' && Array.isArray(data.updatedItems)) {
+          const priceByVariant = new Map(
+            data.updatedItems.map((u) => [Number(u.syncVariantId), Number(u.unitCents) / 100])
+          );
+          cart.forEach((it) => {
+            const nextPrice = priceByVariant.get(Number(it.syncVariantId));
+            if (Number.isFinite(nextPrice) && nextPrice > 0) {
+              it.price = nextPrice;
+            }
+          });
+          saveCart();
+          renderCart();
+          refreshedButtonText = payBtn.textContent;
+        }
+
+        // Prune dead/discontinued SKUs on 422 ITEMS_UNAVAILABLE
+        if (res.status === 422 && Array.isArray(data.unavailableVariantIds) && data.unavailableVariantIds.length) {
+          const deadSet = new Set(data.unavailableVariantIds.map((id) => Number(id)));
+          cart = cart.filter((it) => !deadSet.has(Number(it.syncVariantId)));
+          saveCart();
+          renderCart();
+          refreshedButtonText = payBtn.textContent;
+          if (!cart.length && emptyNoticeEl) {
+            emptyNoticeEl.textContent = data.error || 'An unavailable item was removed from your cart.';
+            emptyNoticeEl.hidden = false;
+            emptyNoticeEl.focus();
+            return;
+          }
+        }
+
         throw new Error(data.error || 'Payment could not be completed.');
       }
 
+      resetIdempotencyKey();
       if (activeMode === 'merch') {
         cart = [];
         saveCart();
@@ -571,7 +682,7 @@
       statusEl.textContent = err.message || 'Payment failed. Please try again.';
     } finally {
       payBtn.disabled = false;
-      payBtn.textContent = prevText;
+      payBtn.textContent = refreshedButtonText;
     }
   });
 
