@@ -119,6 +119,7 @@
         const res = await fetch('/api/square-config');
         const cfg = await res.json();
         if (!cfg.configured) {
+          squareInitPromise = null;
           container.innerHTML =
             '<p class="mono-kicker text-gold" style="margin:0;">SQUARE READY FOR KEYS</p>' +
             '<p class="text-muted" style="font-size:0.82rem;margin-top:0.35rem;">Add SQUARE_APPLICATION_ID, SQUARE_LOCATION_ID, and SQUARE_ACCESS_TOKEN in Cloudflare Settings to activate live card entry right here.</p>';
@@ -136,20 +137,31 @@
         }
 
         container.innerHTML = '';
-        const payments = window.Square.payments(cfg.applicationId, cfg.locationId);
-        squareCard = await payments.card({
-          style: {
-            '.input-container': { borderColor: '#2a2a36', borderRadius: '2px' },
-            '.input-container.is-focus': { borderColor: '#f5b800' },
-            input: { backgroundColor: '#08080c', color: '#ffffff' },
-            'input::placeholder': { color: '#8a8a9e' },
-          },
-        });
+        const payments = window.Square.payments(
+          String(cfg.applicationId || '').trim(),
+          String(cfg.locationId || '').trim()
+        );
+        try {
+          squareCard = await payments.card({
+            style: {
+              '.input-container': { borderColor: '#2a2a36', borderRadius: '2px' },
+              '.input-container.is-focus': { borderColor: '#f5b800' },
+              input: { backgroundColor: '#08080c', color: '#ffffff' },
+              '.message-text': { color: '#ff6b6b' },
+            },
+          });
+        } catch (styleErr) {
+          console.warn('[The48 Square] Custom card style fallback:', styleErr);
+          squareCard = await payments.card();
+        }
         await squareCard.attach('#square-card-container');
         squareReady = true;
         return true;
       } catch (err) {
-        container.innerHTML = '<p class="text-muted" style="font-size:0.82rem;">Unable to load Square card form. Please refresh or check your Square keys.</p>';
+        console.error('[The48 Square Init Error]', err);
+        squareInitPromise = null;
+        const detail = err && err.message ? ` (${String(err.message).slice(0, 140)})` : '';
+        container.innerHTML = `<p class="text-muted" style="font-size:0.82rem;">Unable to load Square card form${detail}. Please refresh or disable tracker blockers for this site.</p>`;
         return false;
       }
     })();
