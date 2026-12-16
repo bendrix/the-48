@@ -436,9 +436,11 @@
     }
 
     if (opts.scrollToDock && shopDock) {
+      const headerEl = document.querySelector('[data-header]');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
       const dockTop = shopDock.getBoundingClientRect().top;
-      if (dockTop < 0 || opts.forceScroll) {
-        const y = window.scrollY + dockTop - 80;
+      if (dockTop < headerH + 4 || opts.forceScroll) {
+        const y = window.scrollY + dockTop - headerH;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }

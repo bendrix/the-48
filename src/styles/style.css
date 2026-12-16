@@ -4110,28 +4110,25 @@
      + SELF-ADAPTING DYNAMIC SUB-RAIL + NONPROFIT FUNDRAISER BADGE
      ======================================================================== */
 
-  .shop-cinema-dock {
-    display: grid;
-    gap: 0.55rem;
+  .site-main > .subnav-dock.shop-cinema-dock {
+    row-gap: 0.5rem;
+    padding-block: 0.55rem 0.5rem;
   }
   .shop-cinema-dock__rooms {
+    grid-column: content-start / content-end;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    max-inline-size: var(--measure-wide);
-    inline-size: 100%;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-    padding-block-start: 0.55rem;
+    gap: 0.55rem;
+    min-inline-size: 0;
   }
   .shop-room-tab {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 0.12rem;
-    min-block-size: 48px;
-    padding: 0.5rem 0.9rem;
+    gap: 0.1rem;
+    min-block-size: 46px;
+    padding: 0.45rem 0.9rem;
     background: var(--surface-void);
     color: var(--ink-secondary);
     border: 1px solid var(--border-hairline);
@@ -4217,15 +4214,19 @@
     pointer-events: none;
   }
 
-  #box-screenings,
-  #box-registration,
-  #box-fundraisers {
-    scroll-margin-top: calc(var(--sticky-header-offset, 4.5rem) + 8.5rem);
+  @media (min-width: 62rem) {
+    .shop-cinema-dock + .shop-cinema-viewport {
+      margin-block-start: calc(var(--gap-section) * -1 + 1.5rem);
+    }
   }
-  #featured,
-  #printful-live-section,
-  .shop-category-group {
-    scroll-margin-top: calc(var(--sticky-header-offset, 4.5rem) + 8.5rem);
+  .site-main:has(.shop-cinema-dock) #featured,
+  .site-main:has(.shop-cinema-dock) #printful-live-section,
+  .site-main:has(.shop-cinema-dock) .shop-category-group,
+  .site-main:has(.shop-cinema-dock) #tickets-events,
+  .site-main:has(.shop-cinema-dock) #box-screenings,
+  .site-main:has(.shop-cinema-dock) #box-registration,
+  .site-main:has(.shop-cinema-dock) #box-fundraisers {
+    scroll-margin-top: calc(var(--sticky-header-offset, 4.5rem) + 9.25rem);
   }
 
   .merch-card__fundraiser {
