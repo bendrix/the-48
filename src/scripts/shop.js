@@ -271,91 +271,115 @@
 
       liveSection.hidden = false;
 
-      // Wire Docked Sticky Merch Rail Tabs + Live Scroll-Spy + ‹ › Steppers
-      const allBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
-      allBtns.forEach((btn) => {
+      refreshShopRail(activeGroupKeys);
+    })
+    .catch(() => {});
+
+  // Immediate Shop Sticky Rail + Live Scroll-Spy (works instantaneously for Featured + Tickets & Events, then adds Printful categories)
+  const allDockBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
+  const featuredSec = document.getElementById('featured');
+  const ticketsSec = document.getElementById('tickets-events');
+  const liveSectionEl = document.getElementById('printful-live-section');
+  let activeBtns = allDockBtns.slice();
+  let activeShopIdx = 0;
+  let spyLockUntil = 0;
+  let shopSpyObserver = null;
+
+  const setActivePill = (filterKey) => {
+    const idx = activeBtns.findIndex((b) => b.dataset.filter === filterKey);
+    if (idx < 0) return;
+    activeShopIdx = idx;
+    activeBtns.forEach((b, i) => {
+      const isCur = i === idx;
+      b.classList.toggle('is-active', isCur);
+      b.setAttribute('aria-selected', isCur ? 'true' : 'false');
+    });
+  };
+
+  const activateShopTab = (idx, shouldScroll = true) => {
+    if (!activeBtns.length) return;
+    const safeIdx = (idx + activeBtns.length) % activeBtns.length;
+    const btn = activeBtns[safeIdx];
+    const filterVal = btn.dataset.filter || 'featured';
+    setActivePill(filterVal);
+
+    if (!shouldScroll) return;
+    spyLockUntil = Date.now() + 750;
+
+    let targetEl = null;
+    if (filterVal === 'featured') {
+      targetEl = featuredSec;
+    } else if (filterVal === 'tickets-events') {
+      targetEl = ticketsSec;
+    } else {
+      targetEl = document.getElementById(`shop-${filterVal}`) || liveSectionEl;
+    }
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  allDockBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = activeBtns.indexOf(btn);
+      if (idx >= 0) activateShopTab(idx, true);
+    });
+  });
+
+  const shopPrev = document.querySelector('[data-shop-prev]');
+  const shopNext = document.querySelector('[data-shop-next]');
+  if (shopPrev) shopPrev.addEventListener('click', () => activateShopTab(activeShopIdx - 1, true));
+  if (shopNext) shopNext.addEventListener('click', () => activateShopTab(activeShopIdx + 1, true));
+
+  function refreshShopRail(activeGroupKeys) {
+    if (activeGroupKeys) {
+      allDockBtns.forEach((btn) => {
         const key = btn.dataset.filter || '';
-        if (key !== 'featured' && !activeGroupKeys.has(key)) {
+        if (key !== 'featured' && key !== 'tickets-events' && !activeGroupKeys.has(key)) {
           btn.hidden = true;
         }
       });
-      const filterBtns = allBtns.filter((b) => !b.hidden);
-      const featuredSec = document.getElementById('featured');
-      let activeShopIdx = 0;
-      let spyLockUntil = 0;
+    }
+    activeBtns = allDockBtns.filter((b) => !b.hidden);
 
-      const setActivePill = (filterKey) => {
-        const idx = filterBtns.findIndex((b) => b.dataset.filter === filterKey);
-        if (idx < 0) return;
-        activeShopIdx = idx;
-        filterBtns.forEach((b, i) => {
-          const isCur = i === idx;
-          b.classList.toggle('is-active', isCur);
-          b.setAttribute('aria-selected', isCur ? 'true' : 'false');
-        });
-      };
+    if (shopSpyObserver) {
+      shopSpyObserver.disconnect();
+      shopSpyObserver = null;
+    }
 
-      const activateShopTab = (idx, shouldScroll = true) => {
-        if (!filterBtns.length) return;
-        const safeIdx = (idx + filterBtns.length) % filterBtns.length;
-        const btn = filterBtns[safeIdx];
-        const filterVal = btn.dataset.filter || 'all';
-        setActivePill(filterVal);
+    const spyTargets = [];
+    if (featuredSec) spyTargets.push({ key: 'featured', el: featuredSec });
+    if (ticketsSec) spyTargets.push({ key: 'tickets-events', el: ticketsSec });
+    ['tees', 'hoodies-jackets', 'headwear', 'mugs'].forEach((k) => {
+      const el = document.getElementById(`shop-${k}`);
+      if (el) spyTargets.push({ key: k, el });
+    });
 
-        if (!shouldScroll) return;
-        spyLockUntil = Date.now() + 750;
-
-        let targetEl = null;
-        if (filterVal === 'featured') {
-          targetEl = featuredSec;
-        } else {
-          targetEl = document.getElementById(`shop-${filterVal}`) || liveSection;
-        }
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      };
-
-      filterBtns.forEach((btn, idx) => {
-        btn.addEventListener('click', () => activateShopTab(idx, true));
-      });
-      const shopPrev = document.querySelector('[data-shop-prev]');
-      const shopNext = document.querySelector('[data-shop-next]');
-      if (shopPrev) shopPrev.addEventListener('click', () => activateShopTab(activeShopIdx - 1, true));
-      if (shopNext) shopNext.addEventListener('click', () => activateShopTab(activeShopIdx + 1, true));
-
-      // IntersectionObserver Scroll-Spy: Yellow pill rolls cleanly from Featured -> Tees -> Hoodies & Jackets -> Headwear -> Mugs
-      const spyTargets = [];
-      if (featuredSec) spyTargets.push({ key: 'featured', el: featuredSec });
-      SHOP_GROUPS.forEach((grp) => {
-        const el = document.getElementById(grp.id);
-        if (el) spyTargets.push({ key: grp.key, el });
-      });
-
-      if (spyTargets.length && 'IntersectionObserver' in window) {
-        const visibleRatio = new Map();
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const key = entry.target.dataset.shopSection || (entry.target.id === 'featured' ? 'featured' : '');
-              if (key) visibleRatio.set(key, entry.isIntersecting ? entry.intersectionRatio : 0);
-            });
-            if (Date.now() < spyLockUntil) return;
-            let bestKey = '';
-            let bestScore = 0;
-            for (const { key } of spyTargets) {
-              const score = visibleRatio.get(key) || 0;
-              if (score > bestScore) {
-                bestScore = score;
-                bestKey = key;
-              }
+    if (spyTargets.length && 'IntersectionObserver' in window) {
+      const visibleRatio = new Map();
+      shopSpyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const key = entry.target.dataset.shopSection || (entry.target.id === 'featured' ? 'featured' : '');
+            if (key) visibleRatio.set(key, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          if (Date.now() < spyLockUntil) return;
+          let bestKey = '';
+          let bestScore = 0;
+          for (const { key } of spyTargets) {
+            const score = visibleRatio.get(key) || 0;
+            if (score > bestScore) {
+              bestScore = score;
+              bestKey = key;
             }
-            if (bestKey) setActivePill(bestKey);
-          },
-          { rootMargin: '-22% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
-        );
-        spyTargets.forEach(({ el }) => io.observe(el));
-      }
-    })
-    .catch(() => {});
+          }
+          if (bestKey) setActivePill(bestKey);
+        },
+        { rootMargin: '-22% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
+      );
+      spyTargets.forEach(({ el }) => shopSpyObserver.observe(el));
+    }
+  }
+
+  refreshShopRail(null);
 })();

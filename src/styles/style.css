@@ -3976,6 +3976,134 @@
     }
   }
 
+
+  /* ========================================================================
+     v49 INTRINSIC 1:1 HERO UNDERLINE + CINEMA BOX OFFICE TICKET-STUB CARDS
+     ======================================================================== */
+
+  /* 1. HOMEPAGE YELLOW UNDERLINE LOCKED 1:1 TO EXACT WIDTH OF "YOU HAVE 48 HOURS!" */
+  .hero-title-lock {
+    display: grid;
+    gap: clamp(0.75rem, 1.8cqi, 1.25rem);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+  .hero-title-lock .hero-underline {
+    inline-size: 100%;
+  }
+
+  /* 2. FESTIVAL BOX OFFICE SECTION & THEATRICAL HORIZONTAL TICKET-STUB CARDS */
+  #tickets-events {
+    scroll-margin-top: calc(var(--sticky-header-offset, 4.5rem) + 5.25rem);
+  }
+  .box-office-stage {
+    border-block-start-color: var(--signal-red);
+  }
+  .box-office-stage__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem 1.5rem;
+    align-items: end;
+  }
+  @media (min-width: 58rem) {
+    .box-office-stage__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+  }
+
+  .ticket-stub-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .ticket-stub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    border-inline-start: 4px solid var(--accent-48-gold);
+    transition: border-color 160ms ease;
+  }
+  .ticket-stub--red {
+    border-inline-start-color: var(--signal-red);
+  }
+  .ticket-stub--live {
+    border-inline-start-color: #ffffff;
+  }
+  .ticket-stub:hover {
+    border-color: var(--accent-48-gold);
+  }
+  .ticket-stub__main {
+    padding: clamp(1.15rem, 2.2vw, 1.5rem);
+    gap: 0.55rem;
+  }
+  .ticket-stub__main h3 {
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  .ticket-stub__main p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-inline-size: 62ch;
+  }
+  .ticket-stub__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+  }
+  .ticket-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-hairline);
+  }
+  .ticket-badge--soon {
+    background: rgba(225, 29, 42, 0.16);
+    color: #ff6b6b;
+    border-color: rgba(225, 29, 42, 0.55);
+  }
+  .ticket-badge--seasonal {
+    background: rgba(245, 184, 0, 0.14);
+    color: var(--accent-48-gold);
+    border-color: rgba(245, 184, 0, 0.5);
+  }
+  .ticket-badge--live {
+    background: #ffffff;
+    color: #000000;
+    border-color: #d1d5db;
+  }
+
+  .ticket-stub__action {
+    display: grid;
+    align-content: center;
+    gap: 0.65rem;
+    padding: clamp(1.1rem, 2vw, 1.45rem);
+    border-block-start: 1px dashed rgba(255, 255, 255, 0.2);
+    background: rgba(18, 18, 26, 0.72);
+  }
+  .ticket-stub__action .btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 54rem) {
+    .ticket-stub {
+      grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 19rem);
+    }
+    .ticket-stub__action {
+      border-block-start: 0;
+      border-inline-start: 1px dashed rgba(255, 255, 255, 0.22);
+    }
+  }
+
 }
 
 @layer utilities {

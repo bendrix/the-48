@@ -261,11 +261,23 @@
         squareInitPromise = null;
         console.error('Square card init error:', err);
         const detail = err && err.message ? ' (' + String(err.message).slice(0, 120) + ')' : '';
-        container.innerHTML =
-          '<div class="stack" style="--stack-gap:0.65rem;">' +
-          '<p class="text-muted" style="font-size:0.82rem;margin:0;">Unable to load the secure card form. Please check your connection, VPN, or tracker blocker and try again' + detail + '.</p>' +
-          '<button type="button" class="btn btn--ghost js-retry-square" style="min-block-size:40px;font-size:0.78rem;">Retry Card Form</button>' +
-          '</div>';
+        if (activeMode === 'donation') {
+          container.innerHTML =
+            '<div class="stack" style="--stack-gap:0.65rem;">' +
+            '<p class="text-muted" style="font-size:0.82rem;margin:0;">Your browser’s privacy shield paused the embedded card box' + detail + '. Retry here, or complete your payment directly on Square’s secure page (supports Card, Apple Pay &amp; Google Pay):</p>' +
+            '<button type="button" class="btn btn--square js-square-hosted-fallback" style="inline-size:100%;min-block-size:44px;font-size:0.8rem;">' +
+            '<svg class="sq-btn-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>' +
+            '<span>Pay on Square Checkout ↗</span>' +
+            '</button>' +
+            '<button type="button" class="btn btn--ghost js-retry-square" style="min-block-size:40px;font-size:0.76rem;">Retry Embedded Card Form</button>' +
+            '</div>';
+        } else {
+          container.innerHTML =
+            '<div class="stack" style="--stack-gap:0.65rem;">' +
+            '<p class="text-muted" style="font-size:0.82rem;margin:0;">Your browser’s privacy shield paused the embedded card box' + detail + '. Click the shield icon in your address bar to allow Square for this site, then tap Retry:</p>' +
+            '<button type="button" class="btn btn--ghost js-retry-square" style="min-block-size:40px;font-size:0.78rem;">Retry Card Form</button>' +
+            '</div>';
+        }
         return false;
       }
     })();
@@ -589,6 +601,49 @@
   });
 
   document.addEventListener('click', (e) => {
+    const hostedFallbackBtn = e.target.closest('.js-square-hosted-fallback');
+    if (hostedFallbackBtn) {
+      e.preventDefault();
+      const donVal = Number(donationInput.value || 0);
+      if (!Number.isFinite(donVal) || donVal < 1) {
+        statusEl.hidden = false;
+        statusEl.className = 'loop-status loop-status--err';
+        statusEl.textContent = 'Please enter a support amount of at least $1 CAD first.';
+        donationInput.focus();
+        return;
+      }
+      statusEl.hidden = true;
+      const origHtml = hostedFallbackBtn.innerHTML;
+      hostedFallbackBtn.disabled = true;
+      hostedFallbackBtn.textContent = 'Opening Square Checkout...';
+      fetch('/api/square-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: donVal,
+          tierLabel: activeTierLabel,
+          name: document.getElementById('chk-name')?.value.trim() || '',
+          email: document.getElementById('chk-email')?.value.trim() || '',
+          returnPath: window.location.pathname || '/sponsors/',
+        }),
+      })
+        .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => {
+          if (!ok || !d.ok || !d.url) {
+            throw new Error(d.error || 'Could not open Square Checkout. Please try again.');
+          }
+          window.location.assign(d.url);
+        })
+        .catch((err) => {
+          hostedFallbackBtn.disabled = false;
+          hostedFallbackBtn.innerHTML = origHtml;
+          statusEl.hidden = false;
+          statusEl.className = 'loop-status loop-status--err';
+          statusEl.textContent = err.message || 'Could not open Square Checkout.';
+        });
+      return;
+    }
+
     const retrySquareBtn = e.target.closest('.js-retry-square');
     if (retrySquareBtn) {
       e.preventDefault();
