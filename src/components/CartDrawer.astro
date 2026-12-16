@@ -33,7 +33,7 @@
 
       <div id="cart-summary-box" class="cart-summary" hidden>
         <div class="cart-summary__row">
-          <span>Shipping (Worldwide)</span>
+          <span>Shipping &amp; Taxes (CA &amp; US)</span>
           <span class="text-gold">INCLUDED</span>
         </div>
         <div class="cart-summary__row cart-summary__total">
@@ -78,7 +78,7 @@
 
       <!-- Shipping fields (shown only for Merch) -->
       <div id="chk-shipping-fields" class="stack">
-        <p class="mono-kicker text-gold">SHIPPING ADDRESS (WORLDWIDE INCLUDED)</p>
+        <p class="mono-kicker text-gold">SHIPPING ADDRESS (CANADA &amp; US INCLUDED)</p>
         <div class="checkout-field">
           <label class="sr-only" for="chk-addr1">Street address</label>
           <input id="chk-addr1" name="address1" type="text" placeholder="Street address" aria-label="Street address" autocomplete="street-address" />
@@ -94,7 +94,7 @@
           </div>
           <div class="checkout-field">
             <label class="sr-only" for="chk-state">Province or State</label>
-            <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB — optional for UK)" aria-label="Province or State" autocomplete="address-level1" />
+            <input id="chk-state" name="stateCode" type="text" placeholder="Province / State (e.g., MB, ON, NY)" aria-label="Province or State" autocomplete="address-level1" />
           </div>
         </div>
         <div class="checkout-row">
@@ -107,8 +107,6 @@
             <select id="chk-country" name="countryCode" aria-label="Country" autocomplete="country">
               <option value="CA" selected>Canada (CA)</option>
               <option value="US">United States (US)</option>
-              <option value="GB">United Kingdom (GB)</option>
-              <option value="AU">Australia (AU)</option>
             </select>
           </div>
         </div>
@@ -129,6 +127,10 @@
 
       <p class="drawer-pay-note text-muted">
         Processed directly by Square—The 48 never sees or stores your card number. Security code (CVV): check the 3 digits on the back of your card (4 digits on the front for Amex).
+      </p>
+
+      <p class="drawer-mission-note">
+        <strong>100% Nonprofit Fundraiser:</strong> Every dollar counts. Your order directly funds Manitoba independent cinema, accessible community screenings, and local artist honorariums through The 48 Film Festival (10 Million Squares Inc.).
       </p>
 
       <p id="chk-status" class="loop-status" role="status" aria-live="polite" hidden></p>
@@ -157,7 +159,7 @@
   <div class="variant-modal__card stack">
     <div class="cart-drawer__header">
       <div>
-        <p class="mono-kicker text-gold">FILMIC MERCH // SHIPPING INCLUDED</p>
+        <p class="mono-kicker text-gold">FILMIC MERCH // ALL-IN CAD (CA &amp; US)</p>
         <h3 id="vm-title">Select Variant</h3>
       </div>
       <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close">✕</button>
@@ -189,6 +191,9 @@
         <button type="button" id="vm-add-btn" class="btn btn--primary" style="inline-size:100%;">
           Add to Cart
         </button>
+        <p class="vm-size-note text-muted">
+          Need 3XL–4XL or a custom size? <a href="/contact/">Contact us</a> and we’ll set up a custom Printful order for you.
+        </p>
       </div>
     </div>
   </div>
@@ -204,7 +209,7 @@
   </figure>
 </div>
 
-<script src="/assets/js/cart.v49.min.js" defer></script>
+<script src="/assets/js/cart.v50.min.js" defer></script>
 
 <style is:global>
   .cart-item__qty button {
@@ -259,5 +264,27 @@
     font-size: 0.78rem;
     line-height: 1.45;
     margin: 0;
+  }
+  .drawer-mission-note {
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    background: rgba(245, 184, 0, 0.08);
+    border: 1px solid rgba(245, 184, 0, 0.3);
+    border-inline-start: 3px solid var(--accent-48-gold);
+    color: var(--ink-secondary);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .drawer-mission-note strong {
+    color: var(--accent-48-gold);
+  }
+  .vm-size-note {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .vm-size-note a {
+    color: var(--accent-48-gold);
+    font-weight: 700;
   }
 </style>

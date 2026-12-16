@@ -354,7 +354,7 @@
       checkoutForm.hidden = false;
       shippingFields.hidden = true;
     } else {
-      kickerEl.textContent = 'FILMIC MERCH // WORLDWIDE SHIPPING INCLUDED';
+      kickerEl.textContent = 'FILMIC MERCH // ALL-IN CAD (CA & US)';
       titleEl.textContent = 'Your Cart';
       merchView.hidden = false;
       donationView.hidden = true;
@@ -447,7 +447,7 @@
       vmTitle.textContent = product.name;
       vmImg.src = product.image || product.thumbnail || '/images/the-48-logo.svg';
       vmImg.alt = product.name;
-      vmDesc.textContent = product.description || 'Custom-crafted on demand via Printful. Worldwide shipping included.';
+      vmDesc.textContent = product.description || 'Custom-crafted on demand via Printful. All-in CAD price includes shipping & taxes across Canada & the US.';
 
       const variants = product.variants && product.variants.length
         ? product.variants
@@ -522,7 +522,7 @@
       const syncSelected = () => {
         const v = activeVariants[Number(vmSelect.value)] || activeVariants[0];
         if (!v) return;
-        vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD (Shipping Included)`;
+        vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD · Shipping & Taxes Included (CA & US)`;
         if (v.image) vmImg.src = v.image;
         vmImg.alt = v.label ? `${product.name} — ${v.label}` : product.name;
         const isLive = Number.isInteger(Number(v.syncVariantId)) && Number(v.syncVariantId) > 0;
@@ -779,7 +779,7 @@
           ? {
               addressLines: [addr1, addr2].filter(Boolean),
               city,
-              state: countryCode === 'GB' ? undefined : stateCode,
+              state: stateCode,
               postalCode: zip,
               countryCode,
             }

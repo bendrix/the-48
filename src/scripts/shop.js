@@ -43,7 +43,7 @@
         if (imgEl && product.thumbnail) imgEl.src = product.thumbnail;
         if (priceEl && product.minPrice > 0) {
           const prefix = Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : '';
-          priceEl.textContent = `${prefix}$${Number(product.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+          priceEl.textContent = `${prefix}$${Number(product.minPrice).toFixed(2)} ${product.currency || 'CAD'} · Shipping & Taxes Included (CA & US)`;
         }
         return;
       }
@@ -57,7 +57,7 @@
         const displayPrice = c.minPrice > 0 ? c.minPrice : product.minPrice;
         const maxRef = c.maxPrice > 0 ? c.maxPrice : product.maxPrice;
         const prefix = Number(maxRef) > Number(displayPrice) ? 'From ' : '';
-        priceEl.textContent = `${prefix}$${Number(displayPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included`;
+        priceEl.textContent = `${prefix}$${Number(displayPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping & Taxes Included (CA & US)`;
       }
       if (swatchRow) {
         swatchRow.querySelectorAll('.swatch-dot').forEach((d, i) => {
@@ -182,7 +182,7 @@
             card,
             {
               ...matched,
-              description: card.dataset.desc || 'Custom-crafted on demand via Printful. Worldwide shipping included.',
+              description: card.dataset.desc || 'Custom-crafted on demand via Printful. All-in CAD price includes shipping & taxes across Canada & the US. 100% nonprofit fundraiser for Manitoba independent film.',
             },
             card.dataset.preferColor || ''
           );
@@ -191,22 +191,52 @@
         }
       });
 
-      // Normalize legacy or fresh category strings (supports split Headwear & Mugs cleanly)
+      // Self-Adapting 4-Group Classifier + Truthful Smart Labels
       const resolveShopCategory = (p) => {
         const cat = String(p.category || '').toLowerCase();
-        if (cat === 'tees' || cat === 'hoodies-jackets' || cat === 'headwear' || cat === 'mugs') return cat;
+        if (cat === 'tees' || cat === 'hoodies-windbreakers' || cat === 'headwear' || cat === 'mugs-stickers') {
+          return cat;
+        }
         const n = String(p.name || '').toLowerCase();
-        if (/(mug|cup|tumbler|bottle)/.test(n)) return 'mugs';
+        if (/(mug|cup|tumbler|bottle|sticker|decal|sheet)/.test(n)) return 'mugs-stickers';
         if (/(beanie|hat|cap|snapback|trucker|toque|bucket)/.test(n)) return 'headwear';
-        if (/(hoodie|jacket|anorak|sweatshirt|crewneck|fleece|windbreaker|pullover)/.test(n)) return 'hoodies-jackets';
+        if (/(hoodie|windbreaker|jacket|anorak|sweatshirt|crewneck|fleece|pullover)/.test(n)) return 'hoodies-windbreakers';
         return 'tees';
+      };
+
+      const computeSmartLabel = (key, items) => {
+        const names = items.map((p) => String(p.name || '').toLowerCase());
+        if (key === 'hoodies-windbreakers') {
+          const hasHoodie = names.some((n) => /(hoodie|sweatshirt|crewneck|fleece|pullover)/.test(n));
+          const hasWind = names.some((n) => /(windbreaker|jacket|anorak)/.test(n));
+          if (hasHoodie && hasWind) return 'Hoodies & Windbreakers';
+          if (hasWind) return 'Windbreakers';
+          return 'Hoodies';
+        }
+        if (key === 'headwear') {
+          const hasToque = names.some((n) => /(toque|beanie)/.test(n));
+          const hasHat = names.some((n) => /(hat|cap|trucker|snapback|bucket)/.test(n));
+          if (hasHat && hasToque) return 'Hats & Toques';
+          if (hasToque) return 'Toques';
+          return 'Hats';
+        }
+        if (key === 'mugs-stickers') {
+          const hasMug = names.some((n) => /(mug|cup|tumbler|bottle)/.test(n));
+          const hasSticker = names.some((n) => /(sticker|decal|sheet)/.test(n));
+          if (hasMug && hasSticker) return 'Mugs & Stickers';
+          if (hasSticker) return 'Stickers';
+          return 'Mugs';
+        }
+        return 'Tees';
       };
 
       const sortRank = (p) => {
         const n = String(p.name || '').toLowerCase();
+        if (/(sticker|decal|sheet)/.test(n)) return 65;
         if (/(mug|cup|tumbler|bottle)/.test(n)) return 60;
-        if (/(hat|cap|beanie|snapback|trucker|toque|bucket)/.test(n)) return 50;
-        if (/(jacket|anorak|windbreaker)/.test(n)) return 40;
+        if (/(toque|beanie)/.test(n)) return 55;
+        if (/(hat|cap|snapback|trucker|bucket)/.test(n)) return 50;
+        if (/(windbreaker|jacket|anorak)/.test(n)) return 40;
         if (/(hoodie|sweatshirt|crewneck|pullover|fleece)/.test(n)) return 30;
         if (/(couple|duo|pair|double|&|j-cut.*l-cut|l-cut.*j-cut)/.test(n)) return 20;
         return 10;
@@ -227,7 +257,8 @@
           <div class="merch-card__meta">
             <div class="swatch-row js-card-swatches" hidden></div>
             <h3 class="js-card-title">${product.name}</h3>
-            <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping Included</p>
+            <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping &amp; Taxes Included (CA &amp; US)</p>
+            <p class="merch-card__fundraiser">All-In Price · Nonprofit Fundraiser</p>
             <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
           </div>
         `;
@@ -236,20 +267,23 @@
       };
 
       const SHOP_GROUPS = [
-        { key: 'tees', id: 'shop-tees', kicker: 'LIVE CATALOG // 01', title: 'Tees' },
-        { key: 'hoodies-jackets', id: 'shop-hoodies-jackets', kicker: 'LIVE CATALOG // 02', title: 'Hoodies & Jackets' },
-        { key: 'headwear', id: 'shop-headwear', kicker: 'LIVE CATALOG // 03', title: 'Headwear' },
-        { key: 'mugs', id: 'shop-mugs', kicker: 'LIVE CATALOG // 04', title: 'Mugs' },
+        { key: 'tees', id: 'shop-tees' },
+        { key: 'hoodies-windbreakers', id: 'shop-hoodies-windbreakers' },
+        { key: 'headwear', id: 'shop-headwear' },
+        { key: 'mugs-stickers', id: 'shop-mugs-stickers' },
       ];
 
       const sortedProducts = [...products].sort((a, b) => sortRank(a) - sortRank(b));
       liveGrid.innerHTML = '';
-      const activeGroupKeys = new Set();
+      const activeGroupLabels = new Map();
+      let groupCounter = 0;
 
       SHOP_GROUPS.forEach((grp) => {
         const items = sortedProducts.filter((p) => resolveShopCategory(p) === grp.key);
         if (!items.length) return;
-        activeGroupKeys.add(grp.key);
+        groupCounter += 1;
+        const smartTitle = computeSmartLabel(grp.key, items);
+        activeGroupLabels.set(grp.key, smartTitle);
 
         const groupEl = document.createElement('div');
         groupEl.id = grp.id;
@@ -258,7 +292,8 @@
 
         const headEl = document.createElement('div');
         headEl.className = 'shop-category-group__head';
-        headEl.innerHTML = `<span class="mono-kicker text-gold">${grp.kicker}</span><h3>${grp.title}</h3>`;
+        const num = String(groupCounter).padStart(2, '0');
+        headEl.innerHTML = `<span class="mono-kicker text-gold">LIVE CATALOG // ${num}</span><h3>${smartTitle}</h3>`;
 
         const gridEl = document.createElement('div');
         gridEl.className = 'three-col-grid';
@@ -269,98 +304,79 @@
         liveGrid.appendChild(groupEl);
       });
 
-      liveSection.hidden = false;
-
-      refreshShopRail(activeGroupKeys);
+      liveSection.hidden = groupCounter === 0;
+      applyDynamicMerchCategories(activeGroupLabels);
     })
     .catch(() => {});
 
-  // Immediate Shop Sticky Rail + Live Scroll-Spy (works instantaneously for Featured + Tickets & Events, then adds Printful categories)
-  const allDockBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
+  // =========================================================================
+  // TWO-ROOM CINEMA STAGE SWITCH CONTROLLER + LIVE SCROLL-SPY
+  // =========================================================================
+  const shopDock = document.querySelector('[data-shop-dock]');
+  const viewport = document.querySelector('.shop-cinema-viewport');
+  const roomBtns = Array.from(document.querySelectorAll('[data-room-btn]'));
+  const roomPanels = Array.from(document.querySelectorAll('[data-shop-room]'));
+  const subnavs = Array.from(document.querySelectorAll('[data-room-subnav]'));
+  const allFilterBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
   const featuredSec = document.getElementById('featured');
-  const ticketsSec = document.getElementById('tickets-events');
   const liveSectionEl = document.getElementById('printful-live-section');
-  let activeBtns = allDockBtns.slice();
-  let activeShopIdx = 0;
+
+  let currentRoom = 'merch';
+  let activeRoomBtns = [];
+  let activePillIdx = 0;
   let spyLockUntil = 0;
   let shopSpyObserver = null;
 
+  const getVisiblePillsForRoom = (room) =>
+    allFilterBtns.filter((b) => b.dataset.room === room && !b.hidden);
+
+  const syncDockCount = () => {
+    if (shopDock) {
+      shopDock.setAttribute('data-dock-count', String(Math.max(1, activeRoomBtns.length)));
+    }
+  };
+
   const setActivePill = (filterKey) => {
-    const idx = activeBtns.findIndex((b) => b.dataset.filter === filterKey);
+    const idx = activeRoomBtns.findIndex((b) => b.dataset.filter === filterKey);
     if (idx < 0) return;
-    activeShopIdx = idx;
-    activeBtns.forEach((b, i) => {
+    activePillIdx = idx;
+    activeRoomBtns.forEach((b, i) => {
       const isCur = i === idx;
       b.classList.toggle('is-active', isCur);
-      b.setAttribute('aria-selected', isCur ? 'true' : 'false');
+      if (isCur) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
     });
   };
 
-  const activateShopTab = (idx, shouldScroll = true) => {
-    if (!activeBtns.length) return;
-    const safeIdx = (idx + activeBtns.length) % activeBtns.length;
-    const btn = activeBtns[safeIdx];
-    const filterVal = btn.dataset.filter || 'featured';
-    setActivePill(filterVal);
-
-    if (!shouldScroll) return;
-    spyLockUntil = Date.now() + 750;
-
-    let targetEl = null;
-    if (filterVal === 'featured') {
-      targetEl = featuredSec;
-    } else if (filterVal === 'tickets-events') {
-      targetEl = ticketsSec;
-    } else {
-      targetEl = document.getElementById(`shop-${filterVal}`) || liveSectionEl;
-    }
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  allDockBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = activeBtns.indexOf(btn);
-      if (idx >= 0) activateShopTab(idx, true);
-    });
-  });
-
-  const shopPrev = document.querySelector('[data-shop-prev]');
-  const shopNext = document.querySelector('[data-shop-next]');
-  if (shopPrev) shopPrev.addEventListener('click', () => activateShopTab(activeShopIdx - 1, true));
-  if (shopNext) shopNext.addEventListener('click', () => activateShopTab(activeShopIdx + 1, true));
-
-  function refreshShopRail(activeGroupKeys) {
-    if (activeGroupKeys) {
-      allDockBtns.forEach((btn) => {
-        const key = btn.dataset.filter || '';
-        if (key !== 'featured' && key !== 'tickets-events' && !activeGroupKeys.has(key)) {
-          btn.hidden = true;
-        }
-      });
-    }
-    activeBtns = allDockBtns.filter((b) => !b.hidden);
-
+  const bindRoomScrollSpy = (room) => {
     if (shopSpyObserver) {
       shopSpyObserver.disconnect();
       shopSpyObserver = null;
     }
 
     const spyTargets = [];
-    if (featuredSec) spyTargets.push({ key: 'featured', el: featuredSec });
-    if (ticketsSec) spyTargets.push({ key: 'tickets-events', el: ticketsSec });
-    ['tees', 'hoodies-jackets', 'headwear', 'mugs'].forEach((k) => {
-      const el = document.getElementById(`shop-${k}`);
-      if (el) spyTargets.push({ key: k, el });
-    });
+    if (room === 'merch') {
+      if (featuredSec) spyTargets.push({ key: 'featured', el: featuredSec });
+      ['tees', 'hoodies-windbreakers', 'headwear', 'mugs-stickers'].forEach((k) => {
+        const el = document.getElementById(`shop-${k}`);
+        if (el) spyTargets.push({ key: k, el });
+      });
+    } else {
+      ['box-screenings', 'box-registration', 'box-fundraisers'].forEach((k) => {
+        const el = document.getElementById(k);
+        if (el) spyTargets.push({ key: k, el });
+      });
+    }
 
     if (spyTargets.length && 'IntersectionObserver' in window) {
       const visibleRatio = new Map();
       shopSpyObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            const key = entry.target.dataset.shopSection || (entry.target.id === 'featured' ? 'featured' : '');
+            const key =
+              entry.target.dataset.shopSection ||
+              entry.target.dataset.ticketSection ||
+              (entry.target.id === 'featured' ? 'featured' : '');
             if (key) visibleRatio.set(key, entry.isIntersecting ? entry.intersectionRatio : 0);
           });
           if (Date.now() < spyLockUntil) return;
@@ -379,7 +395,142 @@
       );
       spyTargets.forEach(({ el }) => shopSpyObserver.observe(el));
     }
+  };
+
+  const setActiveRoom = (room, opts = {}) => {
+    const nextRoom = room === 'tickets' ? 'tickets' : 'merch';
+    currentRoom = nextRoom;
+
+    if (viewport) viewport.setAttribute('data-active-room', nextRoom);
+
+    roomBtns.forEach((btn) => {
+      const isCur = btn.dataset.roomBtn === nextRoom;
+      btn.classList.toggle('is-active', isCur);
+      btn.setAttribute('aria-selected', isCur ? 'true' : 'false');
+    });
+
+    roomPanels.forEach((panel) => {
+      const isCur = panel.dataset.shopRoom === nextRoom;
+      panel.classList.toggle('is-inactive-room', !isCur);
+      if (isCur) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
+    });
+
+    subnavs.forEach((nav) => {
+      nav.hidden = nav.dataset.roomSubnav !== nextRoom;
+    });
+
+    activeRoomBtns = getVisiblePillsForRoom(nextRoom);
+    syncDockCount();
+
+    if (activeRoomBtns.length) {
+      setActivePill(activeRoomBtns[0].dataset.filter || '');
+    }
+
+    bindRoomScrollSpy(nextRoom);
+
+    if (opts.updateHash !== false && window.history && window.history.replaceState) {
+      const targetHash = nextRoom === 'tickets' ? '#tickets-events' : '';
+      const cleanUrl = window.location.pathname + window.location.search + targetHash;
+      window.history.replaceState(null, '', cleanUrl);
+    }
+
+    if (opts.scrollToDock && shopDock) {
+      const dockTop = shopDock.getBoundingClientRect().top;
+      if (dockTop < 0 || opts.forceScroll) {
+        const y = window.scrollY + dockTop - 80;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  };
+
+  const activatePillInRoom = (idx, shouldScroll = true) => {
+    if (!activeRoomBtns.length) return;
+    const safeIdx = (idx + activeRoomBtns.length) % activeRoomBtns.length;
+    const btn = activeRoomBtns[safeIdx];
+    const filterVal = btn.dataset.filter || '';
+    setActivePill(filterVal);
+
+    if (!shouldScroll) return;
+    spyLockUntil = Date.now() + 750;
+
+    let targetEl = null;
+    if (currentRoom === 'merch') {
+      targetEl = filterVal === 'featured' ? featuredSec : document.getElementById(`shop-${filterVal}`) || liveSectionEl;
+    } else {
+      targetEl = document.getElementById(filterVal);
+    }
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  function applyDynamicMerchCategories(activeGroupLabels) {
+    allFilterBtns.forEach((btn) => {
+      if (btn.dataset.room !== 'merch') return;
+      const key = btn.dataset.filter || '';
+      if (key === 'featured') {
+        btn.hidden = false;
+        return;
+      }
+      if (activeGroupLabels.has(key)) {
+        btn.textContent = activeGroupLabels.get(key);
+        btn.hidden = false;
+      } else {
+        btn.hidden = true;
+      }
+    });
+
+    if (currentRoom === 'merch') {
+      activeRoomBtns = getVisiblePillsForRoom('merch');
+      syncDockCount();
+      bindRoomScrollSpy('merch');
+    }
   }
 
-  refreshShopRail(null);
+  roomBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setActiveRoom(btn.dataset.roomBtn || 'merch', { scrollToDock: true, updateHash: true });
+    });
+  });
+
+  allFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetRoom = btn.dataset.room || 'merch';
+      if (targetRoom !== currentRoom) {
+        setActiveRoom(targetRoom, { scrollToDock: false, updateHash: true });
+      }
+      const idx = activeRoomBtns.indexOf(btn);
+      if (idx >= 0) activatePillInRoom(idx, true);
+    });
+  });
+
+  const shopPrev = document.querySelector('[data-shop-prev]');
+  const shopNext = document.querySelector('[data-shop-next]');
+  if (shopPrev) shopPrev.addEventListener('click', () => activatePillInRoom(activePillIdx - 1, true));
+  if (shopNext) shopNext.addEventListener('click', () => activatePillInRoom(activePillIdx + 1, true));
+
+  // Support QR / direct deep-linking to #tickets-events, #box-screenings, #box-registration, #box-fundraisers
+  const syncFromHash = (shouldScroll = false) => {
+    const h = String(window.location.hash || '').replace(/^#/, '');
+    if (h === 'tickets-events' || h === 'box-screenings' || h === 'box-registration' || h === 'box-fundraisers') {
+      setActiveRoom('tickets', { scrollToDock: false, updateHash: false });
+      if (h !== 'tickets-events') {
+        const el = document.getElementById(h);
+        if (el) {
+          setActivePill(h);
+          if (shouldScroll) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+        }
+      } else if (shouldScroll && shopDock) {
+        setTimeout(() => shopDock.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+      return true;
+    }
+    return false;
+  };
+
+  if (!syncFromHash(true)) {
+    setActiveRoom('merch', { scrollToDock: false, updateHash: false });
+  }
+  window.addEventListener('hashchange', () => syncFromHash(true));
 })();

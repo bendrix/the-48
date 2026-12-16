@@ -4,7 +4,7 @@ export const prerender = false;
 
 const DEFAULT_SQUARE_VERSION = '2026-11-18';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const ALLOWED_COUNTRIES = new Set(['CA', 'US', 'GB', 'AU']);
+const ALLOWED_COUNTRIES = new Set(['CA', 'US']);
 const MAX_UNIQUE_SKUS = 15;
 const MAX_QTY_PER_SKU = 20;
 const MAX_DONATION_CAD = 10000;
@@ -44,16 +44,6 @@ const STATE_MAPS: Record<string, Record<string, string>> = {
     TN: 'TN', TENNESSEE: 'TN', TX: 'TX', TEXAS: 'TX', UT: 'UT', UTAH: 'UT',
     VT: 'VT', VERMONT: 'VT', VA: 'VA', VIRGINIA: 'VA', WA: 'WA', WASHINGTON: 'WA',
     WV: 'WV', 'WEST VIRGINIA': 'WV', WI: 'WI', WISCONSIN: 'WI', WY: 'WY', WYOMING: 'WY',
-  },
-  AU: {
-    ACT: 'ACT', 'AUSTRALIAN CAPITAL TERRITORY': 'ACT',
-    NSW: 'NSW', 'NEW SOUTH WALES': 'NSW',
-    NT: 'NT', 'NORTHERN TERRITORY': 'NT',
-    QLD: 'QLD', QUEENSLAND: 'QLD',
-    SA: 'SA', 'SOUTH AUSTRALIA': 'SA',
-    TAS: 'TAS', TASMANIA: 'TAS',
-    VIC: 'VIC', VICTORIA: 'VIC',
-    WA: 'WA', 'WESTERN AUSTRALIA': 'WA',
   },
 };
 
@@ -217,7 +207,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     if (!ALLOWED_COUNTRIES.has(countryCode)) {
       return jsonRes(
-        { ok: false, resetIdempotency: true, error: 'Shipping is currently available to CA, US, GB, and AU.' },
+        { ok: false, resetIdempotency: true, error: 'Online shipping is currently available across Canada (CA) and the United States (US). For overseas orders, email ben@the48filmfest.ca.' },
         400
       );
     }
@@ -242,21 +232,18 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    let stateCode: string | undefined = undefined;
-    if (countryCode !== 'GB') {
-      const normalizedState = STATE_MAPS[countryCode]?.[rawState];
-      if (!normalizedState) {
-        return jsonRes(
-          {
-            ok: false,
-            resetIdempotency: true,
-            error: `Please enter a valid province/state for ${countryCode} (e.g., MB, ON, CA, NSW).`,
-          },
-          400
-        );
-      }
-      stateCode = normalizedState;
+    const normalizedState = STATE_MAPS[countryCode]?.[rawState];
+    if (!normalizedState) {
+      return jsonRes(
+        {
+          ok: false,
+          resetIdempotency: true,
+          error: `Please enter a valid province/state for ${countryCode} (e.g., MB, ON, NY, CA).`,
+        },
+        400
+      );
     }
+    const stateCode: string = normalizedState;
 
     // 2. Deduplicate & validate cart items into one canonical list
     const rawItems = Array.isArray(body.items) ? body.items : [];

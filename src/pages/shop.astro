@@ -3,44 +3,83 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/shop.css';
 ---
 
-<Layout title={"Authentic Filmic Merch | For Filmmakers. By Filmmakers. | The 48"} description={"Stop waiting for someday. Own your craft in authentic filmic merch made for filmmakers, by filmmakers. Worldwide shipping included via Printful & Square."} showAside={false}>
+<Layout title={"Authentic Filmic Merch & Box Office | The 48 Film Festival"} description={"All-in CAD pricing with shipping & taxes included across Canada & the US. Every purchase is a 100% nonprofit fundraiser supporting Manitoba independent film, local screenings, and artist honorariums."} showAside={false}>
 <section class="cinema-hero cinema-hero--shop" aria-labelledby="shop-heading">
   <div class="cinema-hero__bg">
     <img src="/images/merch-banner-triptych.jpg" alt="Permit Cap, Independent Filmmaker Matte Mug, and Official 48 Tee" fetchpriority="high" width="1600" height="900" decoding="async">
   </div>
 
   <div class="cinema-hero__content stack">
-    <p class="mono-kicker text-gold">OWN YOUR CRAFT // NO MORE "SOMEDAY"</p>
+    <p class="mono-kicker text-gold">100% NONPROFIT FUNDRAISER // ALL-IN CAD (CA &amp; US)</p>
     <h1 id="shop-heading">
       <span class="hero-line">Authentic <span class="text-red">Filmic</span> Merch.</span>
       <span class="hero-line">For Filmmakers.</span>
       <span class="hero-line">By Filmmakers.</span>
     </h1>
     <div class="hero-underline" aria-hidden="true"></div>
-    <p class="hero-lead">Wear the craft you actually do—made for the editors who live in L-cuts and J-cuts, the writers who think in screenplays, and the guerrilla crews who roll with or without a permit. Worldwide shipping included.</p>
+    <p class="hero-lead">All-in pricing: shipping &amp; taxes included across Canada &amp; the US. Our margins are small, so every shirt, toque, and ticket directly backs Manitoba independent film, local screenings, and artist honorariums. Wear the craft, and tell a filmmaker where you got it.</p>
   </div>
 </section>
 
-<!-- SECTION 1 (TOP): FILMIC MERCH EDITORIAL SPOTLIGHT (LOCKED 1:1 TO LIVE PRINTFUL SKUS) -->
-<!-- DOCKED STICKY MERCH RAIL (FEATURED + LIVE STORE CATEGORY FILTERS) -->
-<div class="subnav-dock" data-shop-dock data-dock-count="6">
-  <div class="subnav-dock__inner">
-    <nav class="subnav-dock__track" aria-label="Browse shop and box office" data-dock-track role="tablist">
-      <button type="button" class="category-pill shop-filter-btn is-active" data-filter="featured" role="tab" aria-selected="true">Featured</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="tickets-events" role="tab" aria-selected="false">Tickets &amp; Events</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="tees" role="tab" aria-selected="false">Tees</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="hoodies-jackets" role="tab" aria-selected="false">Hoodies &amp; Jackets</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="headwear" role="tab" aria-selected="false">Headwear</button>
-      <button type="button" class="category-pill shop-filter-btn" data-filter="mugs" role="tab" aria-selected="false">Mugs</button>
+<!-- TWO-ROOM CINEMA STAGE SWITCH DOCK (LEFT: FILMIC MERCH | RIGHT: TICKETS & EVENTS) -->
+<div class="subnav-dock shop-cinema-dock" data-shop-dock data-dock-count="2">
+  <div class="shop-cinema-dock__rooms" role="tablist" aria-label="Switch between Filmic Merch and Tickets & Events">
+    <button
+      type="button"
+      class="shop-room-tab is-active"
+      id="tab-room-merch"
+      data-room-btn="merch"
+      role="tab"
+      aria-selected="true"
+      aria-controls="shop-room-merch"
+    >
+      <span class="shop-room-tab__kicker">01 // STOREFRONT</span>
+      <span class="shop-room-tab__label">Filmic Merch</span>
+    </button>
+    <button
+      type="button"
+      class="shop-room-tab shop-room-tab--tickets"
+      id="tab-room-tickets"
+      data-room-btn="tickets"
+      role="tab"
+      aria-selected="false"
+      aria-controls="shop-room-tickets"
+    >
+      <span class="shop-room-tab__kicker">02 // BOX OFFICE</span>
+      <span class="shop-room-tab__label">Tickets &amp; Events</span>
+    </button>
+  </div>
+
+  <div class="subnav-dock__inner shop-cinema-dock__subrail">
+    <!-- Contextual Sub-Rail A: Filmic Merch (Self-Adapting Dynamic Pills — zero flicker!) -->
+    <nav class="subnav-dock__track" aria-label="Browse merch categories" data-dock-track data-room-subnav="merch">
+      <button type="button" class="category-pill shop-filter-btn is-active" data-room="merch" data-filter="featured" aria-current="true">Featured</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="merch" data-filter="tees" hidden>Tees</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="merch" data-filter="hoodies-windbreakers" hidden>Hoodies &amp; Windbreakers</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="merch" data-filter="headwear" hidden>Hats &amp; Toques</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="merch" data-filter="mugs-stickers" hidden>Mugs &amp; Stickers</button>
     </nav>
 
-    <div class="subnav-dock__steppers" aria-label="Step between merch categories">
-      <button type="button" class="dock-step-btn" data-shop-prev aria-label="Previous merch category">‹</button>
-      <button type="button" class="dock-step-btn" data-shop-next aria-label="Next merch category">›</button>
+    <!-- Contextual Sub-Rail B: Tickets & Events -->
+    <nav class="subnav-dock__track" aria-label="Browse box office sections" data-dock-track data-room-subnav="tickets" hidden>
+      <button type="button" class="category-pill shop-filter-btn is-active" data-room="tickets" data-filter="box-screenings" aria-current="true">Screenings</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-registration">Team Registration</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-fundraisers">Bake Sales &amp; Auctions</button>
+    </nav>
+
+    <div class="subnav-dock__steppers" aria-label="Step between sections">
+      <button type="button" class="dock-step-btn" data-shop-prev aria-label="Previous section">‹</button>
+      <button type="button" class="dock-step-btn" data-shop-next aria-label="Next section">›</button>
     </div>
   </div>
 </div>
 
+<!-- TWO-ROOM CINEMA STAGE VIEWPORT (SMOOTH HORIZONTAL ROOM GLIDE + NATIVE VERTICAL SCROLL) -->
+<div class="shop-cinema-viewport" data-active-room="merch">
+  <div class="shop-cinema-track">
+
+    <!-- ==================== ROOM 1: FILMIC MERCH ==================== -->
+    <div id="shop-room-merch" class="shop-room stack" data-shop-room="merch" role="tabpanel" aria-labelledby="tab-room-merch">
 <section id="featured" class="merch-stage stack" aria-labelledby="featured-heading">
   <header class="section-frame__head">
     <p class="mono-kicker text-gold">01 // CURATED EDITORIAL COLLECTION</p>
@@ -173,8 +212,18 @@ import '../styles/shop.css';
   </div>
 </section>
 
-<!-- SECTION 2: FESTIVAL BOX OFFICE (TICKETS, SEASONAL REGISTRATION & LIVE POP-UP FUNDRAISERS) -->
-<section id="tickets-events" class="section-frame box-office-stage stack" aria-labelledby="box-office-heading" data-shop-section="tickets-events">
+<!-- LIVE PRINTFUL CATALOG (SELF-ADAPTING DYNAMIC CATEGORIES & SMART LABELS) -->
+<section id="printful-live-section" class="merch-stage stack" aria-labelledby="live-catalog-heading" hidden>
+  <div class="live-store-header">
+    <h2 id="live-catalog-heading"><span class="text-gold">LIVE STORE:</span> ORDER DIRECT <span class="text-red">IN-SITE</span></h2>
+  </div>
+  <div id="printful-live-grid" class="shop-category-groups stack"></div>
+</section>
+    </div>
+
+    <!-- ==================== ROOM 2: TICKETS & EVENTS ==================== -->
+    <div id="shop-room-tickets" class="shop-room is-inactive-room stack" data-shop-room="tickets" role="tabpanel" aria-labelledby="tab-room-tickets" inert>
+<section id="tickets-events" class="section-frame box-office-stage stack" aria-labelledby="box-office-heading">
   <header class="section-frame__head box-office-stage__head">
     <div class="stack" style="--stack-gap:0.35rem;">
       <p class="mono-kicker text-red">02 // FESTIVAL BOX OFFICE &amp; POP-UPS</p>
@@ -185,7 +234,7 @@ import '../styles/shop.css';
 
   <div class="ticket-stub-list">
     <!-- Stub 1: Screening Night Tickets (Coming Soon Preview) -->
-    <article class="ticket-stub ticket-stub--red">
+    <article id="box-screenings" class="ticket-stub ticket-stub--red" data-ticket-section="box-screenings">
       <div class="ticket-stub__main stack">
         <div class="ticket-stub__meta">
           <span class="ticket-badge ticket-badge--soon">COMING SOON</span>
@@ -201,7 +250,7 @@ import '../styles/shop.css';
     </article>
 
     <!-- Stub 2: Seasonal 48-Hour Team Registration -->
-    <article class="ticket-stub ticket-stub--gold">
+    <article id="box-registration" class="ticket-stub ticket-stub--gold" data-ticket-section="box-registration">
       <div class="ticket-stub__main stack">
         <div class="ticket-stub__meta">
           <span class="ticket-badge ticket-badge--seasonal">SEASONAL WINDOW</span>
@@ -217,7 +266,7 @@ import '../styles/shop.css';
     </article>
 
     <!-- Stub 3: Live Community Fundraisers, Bake Sales, Silent Auctions & Pay-It-Forward -->
-    <article class="ticket-stub ticket-stub--live">
+    <article id="box-fundraisers" class="ticket-stub ticket-stub--live" data-ticket-section="box-fundraisers">
       <div class="ticket-stub__main stack">
         <div class="ticket-stub__meta">
           <span class="ticket-badge ticket-badge--live">LIVE NOW</span>
@@ -242,14 +291,10 @@ import '../styles/shop.css';
     </article>
   </div>
 </section>
+    </div>
 
-<!-- SECTION 2 (BELOW FEATURED): LIVE PRINTFUL CATALOG WITH COLOR SWATCHES, ARROWS, ZOOM & CATEGORY FILTERS -->
-<section id="printful-live-section" class="merch-stage stack" aria-labelledby="live-catalog-heading" hidden>
-  <div class="live-store-header">
-    <h2 id="live-catalog-heading"><span class="text-gold">LIVE STORE:</span> ORDER DIRECT <span class="text-red">IN-SITE</span></h2>
   </div>
-  <div id="printful-live-grid" class="shop-category-groups stack"></div>
-</section>
+</div>
 
 <!-- ELEVATED 3-BOX ARCHITECTURAL FULFILLMENT, SHIPPING & PAYMENT SHOWCASE -->
 <section class="commerce-trust" aria-label="Fulfillment, Shipping, and Payment Partners">
@@ -260,7 +305,7 @@ import '../styles/shop.css';
         <span class="mono-kicker text-gold">01 // FULFILLMENT</span>
       </div>
       <h3 class="commerce-card__title">Printful<br><span class="text-gold">On-Demand</span></h3>
-      <p class="commerce-card__copy">Zero waste. Every hoodie, tee, cap, and mug is custom-crafted per order and fulfilled globally through Printful's print network.</p>
+      <p class="commerce-card__copy">Zero waste. Every tee, hoodie, windbreaker, toque, mug, and sticker pack is custom-crafted on demand through Printful, prioritizing Canadian fulfillment.</p>
     </article>
 
     <article class="commerce-card">
@@ -268,8 +313,8 @@ import '../styles/shop.css';
         <svg width="38" height="38" class="text-gold" aria-hidden="true" focusable="false"><use href="#icon-globe-ship"/></svg>
         <span class="mono-kicker text-gold">02 // DELIVERY</span>
       </div>
-      <h3 class="commerce-card__title"><span class="text-gold">Worldwide</span><br>Shipping Included</h3>
-      <p class="commerce-card__copy">No surprise fees at checkout. Shipping is already factored into every price, with tracked delivery across Canada and international sets.</p>
+      <h3 class="commerce-card__title"><span class="text-gold">All-In North America</span><br>Shipping &amp; Taxes</h3>
+      <p class="commerce-card__copy">No surprise fees at checkout. Every price includes tracked shipping and taxes across Canada and the US (2–5 business days production + standard tracked delivery). Ordering from outside Canada or the US? <a href="/contact/" class="text-gold">Contact us</a> for a custom order.</p>
     </article>
 
     <article class="commerce-card commerce-card--payments">
@@ -302,5 +347,5 @@ import '../styles/shop.css';
   </div>
 </section>
 
-<script src="/assets/js/shop.v49.min.js" defer></script>
+<script src="/assets/js/shop.v50.min.js" defer></script>
 </Layout>
