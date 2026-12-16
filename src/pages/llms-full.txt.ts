@@ -30,12 +30,9 @@ export const GET: APIRoute = async () => {
             excerpt ? `- **Summary:** ${excerpt}` : '',
           ]
             .filter(Boolean)
-            .join('
-');
+            .join('\n');
         })
-        .join('
-
-')
+        .join('\n\n')
     : `No news articles published yet. Visit ${CANONICAL_ORIGIN}/blog/ for upcoming season announcements.`;
 
   const body = [
@@ -118,8 +115,7 @@ export const GET: APIRoute = async () => {
     '## 7. Latest Published News & Announcements (Auto-Updated)',
     newsSection,
     '',
-  ].join('
-');
+  ].join('\n');
 
   return new Response(body, {
     status: 200,

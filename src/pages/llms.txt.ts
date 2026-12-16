@@ -61,8 +61,7 @@ export const GET: APIRoute = async () => {
     '## Latest Published News (Auto-Updated)',
     ...newsLines,
     '',
-  ].join('
-');
+  ].join('\n');
 
   return new Response(body, {
     status: 200,
