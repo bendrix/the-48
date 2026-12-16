@@ -17,6 +17,9 @@
   let activeMode = 'merch'; // 'merch' | 'donation'
   let activeTierLabel = 'Community Support Donation';
   let squareCard = null;
+  let squarePayments = null;
+  let squareConfigCache = null;
+  let squareSdkPromise = null;
   let squareReady = false;
   let squareInitPromise = null;
   let checkoutIdempotencyKey = null;
@@ -117,16 +120,117 @@
     setPayBtnText(`Pay $${total.toFixed(2)} CAD via Square →`);
   }
 
-  async function ensureSquareLoaded() {
-    if (squareReady) return true;
-    if (squareInitPromise) return squareInitPromise;
+  const SQUARE_DARK_STYLE = {
+    '.input-container': {
+      borderColor: '#3a3a4a',
+      borderRadius: '2px',
+    },
+    '.input-container.is-focus': {
+      borderColor: '#f5b800',
+    },
+    '.input-container.is-error': {
+      borderColor: '#ff5252',
+    },
+    '.message-text': {
+      color: '#d4d4e0',
+    },
+    '.message-icon': {
+      color: '#d4d4e0',
+    },
+    '.message-text.is-error': {
+      color: '#ff6b6b',
+    },
+    '.message-icon.is-error': {
+      color: '#ff6b6b',
+    },
+    input: {
+      backgroundColor: '#12121a',
+      color: '#ffffff',
+      fontSize: '16px',
+    },
+    'input::placeholder': {
+      color: '#b4b4c4',
+    },
+    'input.is-error': {
+      color: '#ff8a8a',
+    },
+  };
+
+  async function loadSquareConfigAndSdk() {
+    if (!squareConfigCache) {
+      const res = await fetch('/api/square-config');
+      const cfg = await res.json();
+      if (!cfg.configured) return cfg;
+      squareConfigCache = cfg;
+    }
+    const cfg = squareConfigCache;
+    if (!window.Square) {
+      if (!squareSdkPromise) {
+        squareSdkPromise = new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[data-the48-square-sdk]');
+          if (existing && window.Square) { resolve(); return; }
+          const s = document.createElement('script');
+          s.src = cfg.sdkUrl;
+          s.async = true;
+          s.dataset.the48SquareSdk = '1';
+          s.onload = () => resolve();
+          s.onerror = () => {
+            squareSdkPromise = null;
+            reject(new Error('Could not load Square payment script (check VPN or tracker blocker).'));
+          };
+          document.head.appendChild(s);
+        });
+      }
+      await squareSdkPromise;
+    }
+    return cfg;
+  }
+
+  async function mountSquareCardOnce(cfg, container) {
+    if (squareCard && typeof squareCard.destroy === 'function') {
+      try { await squareCard.destroy(); } catch {}
+      squareCard = null;
+    }
+    container.innerHTML = '';
+    if (!squarePayments) {
+      squarePayments = window.Square.payments(
+        String(cfg.applicationId || '').trim(),
+        String(cfg.locationId || '').trim()
+      );
+    }
+    try {
+      squareCard = await squarePayments.card({ style: SQUARE_DARK_STYLE });
+    } catch (cardErr) {
+      const errText = String(cardErr?.name || '') + ' ' + String(cardErr?.message || '');
+      if (/style/i.test(errText)) {
+        console.warn('Square styled card fallback:', cardErr);
+        squareCard = await squarePayments.card();
+      } else {
+        throw cardErr;
+      }
+    }
+    await squareCard.attach('#square-card-container');
+  }
+
+  async function ensureSquareLoaded(forceRetry = false) {
+    if (squareReady && !forceRetry) return true;
+    if (squareInitPromise && !forceRetry) return squareInitPromise;
+    if (forceRetry) {
+      squareReady = false;
+      squareInitPromise = null;
+    }
 
     squareInitPromise = (async () => {
       const container = document.getElementById('square-card-container');
+      if (!container) {
+        squareInitPromise = null;
+        return false;
+      }
+      container.innerHTML = '<p class="text-muted" style="font-size:0.82rem;margin:0;">Loading encrypted Square card box...</p>';
+
       try {
-        const res = await fetch('/api/square-config');
-        const cfg = await res.json();
-        if (!cfg.configured) {
+        const cfg = await loadSquareConfigAndSdk();
+        if (!cfg || !cfg.configured) {
           squareInitPromise = null;
           container.innerHTML =
             '<p class="mono-kicker text-gold" style="margin:0;">CHECKOUT TEMPORARILY UNAVAILABLE</p>' +
@@ -134,76 +238,51 @@
           return false;
         }
 
-        if (!window.Square) {
-          await new Promise((resolve, reject) => {
-            const s = document.createElement('script');
-            s.src = cfg.sdkUrl;
-            s.onload = resolve;
-            s.onerror = () => reject(new Error('Could not load Square payment script (check browser blocker or network).'));
-            document.head.appendChild(s);
-          });
+        // Wait two painted frames so #square-card-container is guaranteed visible before Square attaches its PCI iframe
+        await new Promise((r) => window.requestAnimationFrame(() => window.requestAnimationFrame(r)));
+
+        try {
+          await mountSquareCardOnce(cfg, container);
+        } catch (firstErr) {
+          const msg = String(firstErr?.message || '');
+          if (/in time|timeout|network/i.test(msg)) {
+            console.warn('Square init timed out, retrying once cleanly...', firstErr);
+            await new Promise((r) => setTimeout(r, 450));
+            await mountSquareCardOnce(cfg, container);
+          } else {
+            throw firstErr;
+          }
         }
 
-        container.innerHTML = '';
-        const payments = window.Square.payments(
-          String(cfg.applicationId || '').trim(),
-          String(cfg.locationId || '').trim()
-        );
-        try {
-          squareCard = await payments.card({
-            style: {
-              '.input-container': {
-                borderColor: '#3a3a4a',
-                borderRadius: '2px',
-              },
-              '.input-container.is-focus': {
-                borderColor: '#f5b800',
-              },
-              '.input-container.is-error': {
-                borderColor: '#ff5252',
-              },
-              '.message-text': {
-                color: '#d4d4e0',
-              },
-              '.message-icon': {
-                color: '#d4d4e0',
-              },
-              '.message-text.is-error': {
-                color: '#ff6b6b',
-              },
-              '.message-icon.is-error': {
-                color: '#ff6b6b',
-              },
-              input: {
-                backgroundColor: '#12121a',
-                color: '#ffffff',
-                fontSize: '16px',
-              },
-              'input::placeholder': {
-                color: '#b4b4c4',
-              },
-              'input.is-error': {
-                color: '#ff8a8a',
-              },
-            },
-          });
-        } catch (styleErr) {
-          console.warn('Square styled card fallback:', styleErr);
-          squareCard = await payments.card();
-        }
-        await squareCard.attach('#square-card-container');
         squareReady = true;
         return true;
       } catch (err) {
+        squareReady = false;
         squareInitPromise = null;
         console.error('Square card init error:', err);
         const detail = err && err.message ? ' (' + String(err.message).slice(0, 120) + ')' : '';
-        container.innerHTML = '<p class="text-muted" style="font-size:0.82rem;">Unable to load the secure card form. Please refresh or disable any strict tracker blocker' + detail + '.</p>';
+        container.innerHTML =
+          '<div class="stack" style="--stack-gap:0.65rem;">' +
+          '<p class="text-muted" style="font-size:0.82rem;margin:0;">Unable to load the secure card form. Please check your connection, VPN, or tracker blocker and try again' + detail + '.</p>' +
+          '<button type="button" class="btn btn--ghost js-retry-square" style="min-block-size:40px;font-size:0.78rem;">Retry Card Form</button>' +
+          '</div>';
         return false;
       }
     })();
 
     return squareInitPromise;
+  }
+
+  // Quietly warm up Square config + SDK in the background on pages with payment triggers
+  const warmSquareSdk = () => {
+    if (document.querySelector('.js-open-donation, .js-open-cart, .js-featured-card')) {
+      loadSquareConfigAndSdk().catch(() => {});
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmSquareSdk, { timeout: 1500 });
+  } else {
+    setTimeout(warmSquareSdk, 500);
   }
 
   const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -510,6 +589,13 @@
   });
 
   document.addEventListener('click', (e) => {
+    const retrySquareBtn = e.target.closest('.js-retry-square');
+    if (retrySquareBtn) {
+      e.preventDefault();
+      ensureSquareLoaded(true);
+      return;
+    }
+
     const cartTrigger = e.target.closest('.js-open-cart');
     if (cartTrigger) {
       e.preventDefault();

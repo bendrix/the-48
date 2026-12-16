@@ -250,8 +250,9 @@ const hasArchivePosts = publishedPosts.length > 1;
   <!-- INLINE EMPTY STATE (WHEN A CATEGORY HAS 0 STORIES YET — STAYS ON /blog/) -->
   <div class="plate-card plate-card--gold-top stack" data-blog-empty hidden>
     <h3 data-blog-empty-title>No Stories Published Here Yet</h3>
-    <p class="text-muted">As soon as a story in this category is published in Pages CMS, it will automatically appear right here.</p>
+    <p class="text-muted" data-blog-empty-desc>As soon as a story in this category is published in Pages CMS, it will automatically appear right here.</p>
     <div class="action-cluster">
+      <a class="btn btn--primary" href="/showcase/" data-blog-spotlight-cta hidden>Watch Alumni Spotlight &amp; Real Voices →</a>
       <button type="button" class="btn btn--primary" data-blog-reset>View All Stories</button>
       <a class="btn btn--ghost" href="/#in-the-loop">Get In The Loop</a>
     </div>

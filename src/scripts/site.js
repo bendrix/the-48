@@ -177,6 +177,8 @@
       const countEl = blogStage.querySelector('[data-blog-stage-count]');
       const emptyEl = blogStage.querySelector('[data-blog-empty]');
       const emptyTitleEl = blogStage.querySelector('[data-blog-empty-title]');
+      const emptyDescEl = blogStage.querySelector('[data-blog-empty-desc]');
+      const spotlightCta = blogStage.querySelector('[data-blog-spotlight-cta]');
       const resetBtn = blogStage.querySelector('[data-blog-reset]');
       const hasMultiplePosts = cards.length > 1;
       let activeIdx = 0;
@@ -221,8 +223,23 @@
         }
         if (emptyEl) {
           emptyEl.hidden = visibleCount > 0;
-          if (emptyTitleEl && visibleCount === 0) {
-            emptyTitleEl.textContent = 'No ' + catLabel + ' Stories Published Yet';
+          if (visibleCount === 0) {
+            const isSpot = catSlug === 'spotlight';
+            if (emptyTitleEl) {
+              emptyTitleEl.textContent = isSpot
+                ? 'Watch Our Filmmaker Spotlights on Showcase'
+                : 'No ' + catLabel + ' Stories Published Yet';
+            }
+            if (emptyDescEl) {
+              emptyDescEl.textContent = isSpot
+                ? 'Explore our Alumni Spotlight reel and Real Voices right now on Showcase—and as soon as written Filmmaker Spotlight interviews are published in Pages CMS, they will appear right here.'
+                : 'As soon as a story in this category is published in Pages CMS, it will automatically appear right here.';
+            }
+            if (spotlightCta) spotlightCta.hidden = !isSpot;
+            if (resetBtn) {
+              resetBtn.classList.toggle('btn--primary', !isSpot);
+              resetBtn.classList.toggle('btn--ghost', isSpot);
+            }
           }
         }
         if (gridEl) {

@@ -97,10 +97,17 @@ const { cat, posts } = Astro.props;
     </div>
   ) : (
     <div class="plate-card plate-card--gold-top stack">
-      <h2>No {cat.label} Stories Published Yet</h2>
-      <p class="text-muted">As soon as a {cat.label.toLowerCase()} story is published in Pages CMS, it will automatically appear here.</p>
+      <h2>{cat.slug === 'spotlight' ? 'Watch Our Filmmaker Spotlights on Showcase' : `No ${cat.label} Stories Published Yet`}</h2>
+      <p class="text-muted">
+        {cat.slug === 'spotlight'
+          ? 'Explore our Alumni Spotlight video reel and Real Voices right now on Showcase—and as soon as new written Filmmaker Spotlight interviews are published in Pages CMS, they will appear right here.'
+          : `As soon as a ${cat.label.toLowerCase()} story is published in Pages CMS, it will automatically appear here.`}
+      </p>
       <div class="action-cluster">
-        <a class="btn btn--primary" href="/blog/">View All Latest News</a>
+        {cat.slug === 'spotlight' && (
+          <a class="btn btn--primary" href="/showcase/">Watch Alumni Spotlight &amp; Real Voices →</a>
+        )}
+        <a class={cat.slug === 'spotlight' ? 'btn btn--ghost' : 'btn btn--primary'} href="/blog/">View All Latest News</a>
         <a class="btn btn--ghost" href="/#in-the-loop">Get In The Loop</a>
       </div>
     </div>

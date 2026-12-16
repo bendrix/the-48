@@ -275,7 +275,7 @@
       const allBtns = Array.from(document.querySelectorAll('.shop-filter-btn'));
       allBtns.forEach((btn) => {
         const key = btn.dataset.filter || '';
-        if (key !== 'featured' && key !== 'all' && !activeGroupKeys.has(key)) {
+        if (key !== 'featured' && !activeGroupKeys.has(key)) {
           btn.hidden = true;
         }
       });
@@ -308,8 +308,6 @@
         let targetEl = null;
         if (filterVal === 'featured') {
           targetEl = featuredSec;
-        } else if (filterVal === 'all') {
-          targetEl = liveSection;
         } else {
           targetEl = document.getElementById(`shop-${filterVal}`) || liveSection;
         }

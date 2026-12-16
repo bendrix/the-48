@@ -3936,6 +3936,46 @@
     padding-block-start: clamp(2rem, 4vw, 3.25rem);
   }
 
+
+  /* ========================================================================
+     v48 MONUMENTAL HOMEPAGE HERO SCALE (~70% WIDTH), BALANCED AMA MEASURE & 2-PILL DOCK
+     ======================================================================== */
+
+  /* 1. HOMEPAGE HERO: BOLD ~68-72% WIDTH COMMAND ON DESKTOP + CRISP 3-LINE LOCK TO 320PX */
+  .cinema-hero--home h1 {
+    font-size: clamp(2.1rem, 9.2cqi, 7.6rem);
+    line-height: 0.89;
+  }
+  .cinema-hero--home .hero-lead {
+    max-inline-size: min(52ch, 100%);
+  }
+  @media (min-width: 62rem) {
+    .cinema-hero--home {
+      min-block-size: 37.75rem;
+      align-items: stretch;
+    }
+    .cinema-hero--home .cinema-hero__content {
+      padding-block: clamp(1.65rem, 2.6vw, 2.25rem) 1.5rem;
+    }
+    .cinema-hero--home h1 {
+      font-size: clamp(4.2rem, 9.1cqi, 7.6rem);
+      line-height: 0.89;
+    }
+  }
+
+  /* 2. SPONSORS AMA NOTICE: INTENTIONAL HALF-WIDTH BALANCED 2-LINE MEASURE (LEFT-ALIGNED) */
+  .support-unit__ama {
+    max-inline-size: 56ch;
+    text-wrap: balance;
+  }
+
+  /* 3. SYMMETRICAL 2-PILL STICKY DOCK (SHOWCASE ON MOBILE/TABLET) */
+  @media (max-width: 56rem) {
+    .subnav-dock[data-dock-count="2"] .category-pill {
+      flex: 1 1 44%;
+    }
+  }
+
 }
 
 @layer utilities {
