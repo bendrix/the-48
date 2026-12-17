@@ -321,7 +321,7 @@
 
         return {
           cardBadge: isEmb ? 'EMBROIDERED' : '',
-          craftBadge: 'FILMIC MERCH // ALL-IN CAD (CA & US)',
+          craftBadge: '48 FILMIC MERCH // ALL-IN CAD (CA & US)',
           description:
             'Custom-crafted on demand via Printful with all-in CAD pricing—tracked shipping & taxes included across Canada and the US.',
           specs: [
@@ -466,26 +466,66 @@
 
         groupEl.appendChild(headEl);
 
-        if (grp.key === 'tees') {
+        const CRAFT_BANNERS = {
+          tees: {
+            aria: 'Bella+Canvas 3001 Heather Craft and Embroidery Details',
+            kicker: 'THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001',
+            headline: 'Not a boxy promo tee. Tailored to live in.',
+            body: 'Most festival tees are cut like a cardboard box and end up as paint shirts. Ours aren’t. We chose the soft-touch <strong>Bella+Canvas 3001 Heather</strong> blend (4.2 oz Airlume combed &amp; ring-spun cotton/poly)—the sweet spot between crisp structure and broken-in drape. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>, directly funding Manitoba independent film.',
+            specs: ['4.2 oz Airlume Heather Blend', 'Side-Seamed Retail Fit', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
+            sideKicker: 'PRECISION EMBROIDERY // +$5 ELEVATED CRAFT',
+            sideTitle: 'Why Embroidered Editions Cost +$5 More',
+            sideBody: 'Every embroidered 3001 Heather tee is custom-digitized, backed for stability, and stitched straight into the weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.',
+          },
+          headwear: {
+            aria: 'Embroidered Headwear and Toque Craft Details',
+            kicker: 'ON-SET HEADWEAR // STRUCTURED TWILL & WINTER KNITS',
+            headline: 'Built for glare on set and frostbite at the theatre.',
+            body: 'Skip flimsy giveaway caps. Our classic dad caps, distressed Otto caps, and cold-weather toques are chosen for clean crown silhouette and all-day shoot comfort. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>—100% nonprofit fundraiser for Manitoba independent cinema.',
+            specs: ['Structured Cotton Twill & Winter Knits', 'One-Size Adjustable Comfort', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
+            sideKicker: 'PRECISION EMBROIDERY // +$5 CRAFT VALUE INCLUDED',
+            sideTitle: 'Stitched Directly Into the Crown',
+            sideBody: 'Embroidered editions carry an elevated craft cost over ink because every 48 mark is custom-digitized, stabilized, and stitched with high-density thread—built to hold crisp lines through Winnipeg winters and never peel.',
+          },
+          'hoodies-windbreakers': {
+            aria: 'Hoodies and Packable Windbreakers Craft Details',
+            kicker: 'OUTERWEAR // EDIT SUITE FLEECE & ON-SET SHELLS',
+            headline: 'Built for 2 AM edit suites and windy exterior calls.',
+            body: 'From cloud-soft <strong>Bella+Canvas 3719</strong> retail-fit sponge fleece hoodies to featherlight packable windbreaker shells that tuck into a camera bag, every layer skips stiff promo bulk. All-in CAD includes tracked <strong>Canada &amp; US shipping and taxes</strong>—backing Manitoba independent film.',
+            specs: ['Airlume Sponge Fleece & Nylon Shells', 'Retail-Fit Layering Silhouette', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
+            sideKicker: 'PRECISION EMBROIDERY // +$5 ELEVATED CRAFT',
+            sideTitle: 'Why Embroidered Editions Cost +$5 More',
+            sideBody: 'Embroidered hoodies and windbreakers are custom-digitized, backed for stability, and stitched directly into the fabric with high-density thread—delivering durable tactile weight that outlasts ink.',
+          },
+          'mugs-stickers': {
+            aria: 'Studio Mugs and Kiss-Cut Vinyl Stickers Details',
+            kicker: 'STUDIO & KIT // CERAMIC MUGS & PELICAN-CASE DECALS',
+            headline: 'Fuel for 3 AM renders. Built for working camera kits.',
+            body: 'Heavy-feel 11oz glossy white ceramic mugs finished with permanent high-heat sublimation alongside thick, weather-resistant kiss-cut vinyl decals for Pelican cases, laptops, and slates. All-in CAD includes <strong>Canada &amp; US shipping and taxes</strong>.',
+            specs: ['11oz Permanent Sublimation Ceramic', 'High-Opacity Kiss-Cut Vinyl', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
+            sideKicker: '100% NONPROFIT FUNDRAISER // ZERO SURPRISE FEES',
+            sideTitle: 'Every Dollar Backs Manitoba Film',
+            sideBody: 'No hidden shipping or tax jumps at checkout. Every studio mug and decal pack directly funds local screenings, waived filmmaker fees, and artist honorariums through 10 Million Squares Inc.',
+          },
+        };
+
+        const bannerSpec = CRAFT_BANNERS[grp.key];
+        if (bannerSpec) {
           const craftBanner = document.createElement('aside');
           craftBanner.className = 'shop-craft-banner';
-          craftBanner.setAttribute('aria-label', 'Bella+Canvas 3001 Heather Craft and Embroidery Details');
+          craftBanner.setAttribute('aria-label', bannerSpec.aria);
+          const specLis = bannerSpec.specs.map((s) => `<li>${s}</li>`).join('');
           craftBanner.innerHTML = `
             <div class="shop-craft-banner__main stack">
-              <p class="mono-kicker text-gold">THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001</p>
-              <h4>Not a boxy promo tee. Tailored to live in.</h4>
-              <p class="text-muted">Most festival tees are cut like a cardboard box and end up as paint shirts. Ours aren’t. We chose the soft-touch <strong>Bella+Canvas 3001 Heather</strong> blend (4.2 oz Airlume combed &amp; ring-spun cotton/poly)—the sweet spot between crisp structure and broken-in drape. Side-seamed tailoring skims the shoulders cleanly and holds its line wash after wash. Every price is all-in CAD with tracked Canada &amp; US shipping, taxes, and our nonprofit fundraiser baked in.</p>
-              <ul class="shop-craft-banner__specs" aria-label="Garment highlights">
-                <li>4.2 oz Airlume Heather Blend</li>
-                <li>Side-Seamed Retail Fit</li>
-                <li>Pre-Shrunk &amp; Breathable</li>
-                <li>Ink Edition · $40 CAD All-In</li>
-              </ul>
+              <p class="mono-kicker text-gold">${bannerSpec.kicker}</p>
+              <h4>${bannerSpec.headline}</h4>
+              <p class="text-muted">${bannerSpec.body}</p>
+              <ul class="shop-craft-banner__specs" aria-label="Craft highlights">${specLis}</ul>
             </div>
             <div class="shop-craft-banner__embroidery stack">
-              <p class="mono-kicker text-gold">PRECISION EMBROIDERY // $45 CAD ALL-IN</p>
-              <h5>Why Embroidered Editions Cost +$5 More</h5>
-              <p class="text-muted">Every embroidered 3001 Heather tee is custom-digitized, backed for stability, and stitched straight into the weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.</p>
+              <p class="mono-kicker text-gold">${bannerSpec.sideKicker}</p>
+              <h5>${bannerSpec.sideTitle}</h5>
+              <p class="text-muted">${bannerSpec.sideBody}</p>
             </div>
           `;
           groupEl.appendChild(craftBanner);

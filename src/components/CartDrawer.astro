@@ -159,7 +159,7 @@
   <div class="variant-modal__card">
     <div class="cart-drawer__header variant-modal__header">
       <div>
-        <p class="mono-kicker text-gold">FILMIC MERCH // 100% NONPROFIT FUNDRAISER</p>
+        <p class="mono-kicker text-gold">48 FILMIC MERCH // 100% NONPROFIT FUNDRAISER</p>
         <h3 id="vm-title">Select Variant</h3>
       </div>
       <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close product details">✕</button>
@@ -187,7 +187,10 @@
 
       <div class="vm-right-col stack">
         <p id="vm-craft-badge" class="vm-craft-badge" hidden></p>
-        <p id="vm-price" class="variant-modal__price text-gold">$0.00 CAD</p>
+        <div class="vm-price-lock">
+          <p id="vm-price" class="variant-modal__price text-gold">$0.00 CAD</p>
+          <p class="vm-price-sub mono-kicker text-muted">Shipping &amp; Taxes Included (CA &amp; US)</p>
+        </div>
 
         <div id="vm-color-block" class="checkout-field" hidden>
           <span class="mono-kicker">Color: <strong id="vm-color-name" class="text-white"></strong></span>
@@ -210,7 +213,7 @@
         </p>
 
         <p class="vm-size-note text-muted">
-          Need 3XL–4XL or an overseas order? <a href="/contact/">Contact us</a> and we’ll set up a custom Printful order for you.
+          Overseas order? <a href="/contact/">Contact us</a>.
         </p>
       </div>
     </div>
@@ -234,7 +237,7 @@
   </figure>
 </div>
 
-<script src="/assets/js/cart.v55.min.js" defer></script>
+<script src="/assets/js/cart.v58.min.js" defer></script>
 
 <style is:global>
   .cart-item__qty button {

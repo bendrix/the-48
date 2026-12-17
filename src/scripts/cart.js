@@ -354,7 +354,7 @@
       checkoutForm.hidden = false;
       shippingFields.hidden = true;
     } else {
-      kickerEl.textContent = 'FILMIC MERCH // ALL-IN CAD (CA & US)';
+      kickerEl.textContent = '48 FILMIC MERCH // ALL-IN CAD (CA & US)';
       titleEl.textContent = 'Your Cart';
       merchView.hidden = false;
       donationView.hidden = true;
@@ -572,7 +572,9 @@
 
         const prevSize = vmSelect.selectedOptions?.[0]?.dataset?.size || '';
         vmSelect.innerHTML = '';
-        let restoreIdx = 0;
+        let restoreIdx = -1;
+        let defaultMIdx = -1;
+        let defaultLIdx = -1;
         activeVariants.forEach((v, i) => {
           const opt = document.createElement('option');
           opt.value = String(i);
@@ -582,16 +584,23 @@
           opt.dataset.size = sizeText;
           opt.textContent = `${sizeText} — $${Number(v.price).toFixed(2)} CAD`;
           if (prevSize && sizeText === prevSize) restoreIdx = i;
+          const normSz = String(v.size || sizeText || '').trim().toUpperCase();
+          if (defaultMIdx < 0 && (normSz === 'M' || normSz === 'MEDIUM' || normSz === 'MEDIUM (M)')) defaultMIdx = i;
+          if (defaultLIdx < 0 && (normSz === 'L' || normSz === 'LARGE' || normSz === 'LARGE (L)')) defaultLIdx = i;
           vmSelect.appendChild(opt);
         });
-        vmSelect.value = String(restoreIdx);
+        const finalIdx = restoreIdx >= 0 ? restoreIdx : (defaultMIdx >= 0 ? defaultMIdx : (defaultLIdx >= 0 ? defaultLIdx : 0));
+        vmSelect.value = String(finalIdx);
         syncSelected();
       };
 
       const syncSelected = () => {
         const v = activeVariants[Number(vmSelect.value)] || activeVariants[0];
         if (!v) return;
-        vmPrice.textContent = `$${Number(v.price).toFixed(2)} CAD · Shipping & Taxes Included (CA & US)`;
+        const activeSizeLabel = String(v.size || v.label || '').trim();
+        vmPrice.textContent = activeSizeLabel && activeSizeLabel.toLowerCase() !== 'standard'
+          ? `$${Number(v.price).toFixed(2)} CAD — ${activeSizeLabel}`
+          : `$${Number(v.price).toFixed(2)} CAD`;
         if (v.image) vmImg.src = v.image;
         vmImg.alt = v.label ? `${product.name} — ${v.label}` : product.name;
         const isLive = Number.isInteger(Number(v.syncVariantId)) && Number(v.syncVariantId) > 0;

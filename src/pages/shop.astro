@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/shop.css';
 ---
 
-<Layout title={"Authentic Filmic Merch & Box Office | The 48 Film Festival"} description={"All-in CAD pricing with shipping & taxes included across Canada & the US. Every purchase is a 100% nonprofit fundraiser supporting Manitoba independent film, local screenings, and artist honorariums."} showAside={false}>
+<Layout title={"Authentic 48 Filmic Merch & Box Office | The 48 Film Festival"} description={"All-in CAD pricing with shipping & taxes included across Canada & the US. Every purchase is a 100% nonprofit fundraiser supporting Manitoba independent film, local screenings, and artist honorariums."} showAside={false}>
 <section class="cinema-hero cinema-hero--shop" aria-labelledby="shop-heading">
   <div class="cinema-hero__bg">
     <img src="/images/merch-banner-triptych.jpg" alt="Permit Cap, Independent Filmmaker Matte Mug, and Official 48 Tee" fetchpriority="high" width="1600" height="900" decoding="async">
@@ -12,7 +12,7 @@ import '../styles/shop.css';
   <div class="cinema-hero__content stack">
     <p class="mono-kicker text-gold">100% NONPROFIT FUNDRAISER // ALL-IN CAD (CA &amp; US)</p>
     <h1 id="shop-heading">
-      <span class="hero-line">Authentic <span class="text-red">Filmic</span> Merch.</span>
+      <span class="hero-line">Authentic <span class="text-red">48 Filmic</span> Merch.</span>
       <span class="hero-line">For Filmmakers.</span>
       <span class="hero-line">By Filmmakers.</span>
     </h1>
@@ -34,7 +34,7 @@ import '../styles/shop.css';
       aria-controls="shop-room-merch"
     >
       <span class="shop-room-tab__kicker">01 // STOREFRONT</span>
-      <span class="shop-room-tab__label">Filmic Merch</span>
+      <span class="shop-room-tab__label">48 Filmic Merch</span>
     </button>
     <button
       type="button"
@@ -63,8 +63,8 @@ import '../styles/shop.css';
     <!-- Contextual Sub-Rail B: Tickets & Events -->
     <nav class="subnav-dock__track" aria-label="Browse box office sections" data-dock-track data-room-subnav="tickets" hidden>
       <button type="button" class="category-pill shop-filter-btn is-active" data-room="tickets" data-filter="box-screenings" aria-current="true">Screenings</button>
-      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-registration">Team Registration</button>
-      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-fundraisers">Bake Sales &amp; Auctions</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-registration">Registration</button>
+      <button type="button" class="category-pill shop-filter-btn" data-room="tickets" data-filter="box-fundraisers">Fundraising</button>
     </nav>
 
     <div class="subnav-dock__steppers" aria-label="Step between sections">
@@ -83,7 +83,7 @@ import '../styles/shop.css';
 <section id="featured" class="merch-stage stack" aria-labelledby="featured-heading">
   <header class="section-frame__head">
     <p class="mono-kicker text-gold">01 // CURATED EDITORIAL COLLECTION</p>
-    <h2 id="featured-heading"><span class="text-gold">FILMIC MERCH:</span> OWN THE <span class="text-red">CRAFT</span></h2>
+    <h2 id="featured-heading"><span class="text-gold">48 FILMIC MERCH:</span> WEAR YOUR <span class="text-red">CRAFT</span></h2>
   </header>
   <div class="merch-spread">
     <!-- Slot 1 (Hero Left Tall Anchor): L-Cut Unisex Hoodie -->
@@ -219,6 +219,57 @@ import '../styles/shop.css';
   </div>
   <div id="printful-live-grid" class="shop-category-groups stack"></div>
 </section>
+
+<!-- ROOM 1 TRUST STRIP: PRINTFUL, NORTH AMERICA ALL-IN SHIPPING & SQUARE -->
+<section class="commerce-trust" aria-label="Merch Fulfillment, Shipping, and Payment Partners">
+  <div class="commerce-trust__grid">
+    <article class="commerce-card">
+      <div class="commerce-card__badge">
+        <svg width="38" height="38" aria-hidden="true" focusable="false"><use href="#icon-printful"/></svg>
+        <span class="mono-kicker text-gold">01 // FULFILLMENT</span>
+      </div>
+      <h3 class="commerce-card__title">Printful<br><span class="text-gold">On-Demand</span></h3>
+      <p class="commerce-card__copy">Zero waste. Every tee, hoodie, windbreaker, toque, mug, and sticker pack is custom-crafted on demand through Printful, prioritizing Canadian fulfillment.</p>
+    </article>
+
+    <article class="commerce-card">
+      <div class="commerce-card__badge">
+        <svg width="38" height="38" class="text-gold" aria-hidden="true" focusable="false"><use href="#icon-globe-ship"/></svg>
+        <span class="mono-kicker text-gold">02 // DELIVERY</span>
+      </div>
+      <h3 class="commerce-card__title"><span class="text-gold">All-In North America</span><br>Shipping &amp; Taxes</h3>
+      <p class="commerce-card__copy">No surprise fees at checkout. Every price includes tracked shipping and taxes across Canada and the US (2–5 business days production + standard tracked delivery). Overseas order? <a href="/contact/" class="text-gold">Contact us</a>.</p>
+    </article>
+
+    <article class="commerce-card commerce-card--payments">
+      <div class="commerce-card__badge">
+        <svg width="34" height="34" class="text-white" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+        <span class="mono-kicker text-gold">03 // CHECKOUT</span>
+      </div>
+      <h3 class="commerce-card__title">Secure <span class="text-gold">Square</span><br>Checkout</h3>
+      <ul class="payment-logo-grid" aria-label="Accepted payment methods">
+        <li class="payment-tile payment-tile--square" title="Square">
+          <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-square"/></svg>
+          <span>Square</span>
+        </li>
+        <li class="payment-tile payment-tile--visa" title="Visa">
+          <svg width="50" height="22" aria-hidden="true" focusable="false"><use href="#icon-visa"/></svg>
+          <span class="sr-only">Visa</span>
+        </li>
+        <li class="payment-tile" title="Mastercard">
+          <svg width="42" height="26" aria-hidden="true" focusable="false"><use href="#icon-mastercard"/></svg>
+          <span class="sr-only">Mastercard</span>
+        </li>
+        <li class="payment-tile payment-tile--text" title="American Express">
+          <span>AMEX</span>
+        </li>
+        <li class="payment-tile payment-tile--text" title="Visa and Mastercard Debit">
+          <span>DEBIT</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
     </div>
 
     <!-- ==================== ROOM 2: TICKETS & EVENTS ==================== -->
@@ -256,7 +307,7 @@ import '../styles/shop.css';
           <span class="ticket-badge ticket-badge--seasonal">SEASONAL WINDOW</span>
           <span class="mono-kicker text-muted">FRIDAY 6 PM – SUNDAY 6 PM // CANADA-WIDE</span>
         </div>
-        <h3>48-Hour Team Registration</h3>
+        <h3>Registration &amp; Membership</h3>
         <p class="text-muted">Official filmmaker team entry activates right here when the next challenge window opens—solo makers or full crews, Manitoba and Canada-wide.</p>
       </div>
       <div class="ticket-stub__action">
@@ -272,7 +323,7 @@ import '../styles/shop.css';
           <span class="ticket-badge ticket-badge--live">LIVE NOW</span>
           <span class="mono-kicker text-gold">TABLE QR FAST-PAY // BAKE SALES &amp; AUCTIONS</span>
         </div>
-        <h3>Community Fundraisers &amp; Pay-It-Forward</h3>
+        <h3>Fundraisers &amp; Pay-It-Forward</h3>
         <p class="text-muted">At a live bake sale or silent auction table—or want to sponsor a local filmmaker’s screening seat? Enter any CAD amount and settle instantly via Square.</p>
       </div>
       <div class="ticket-stub__action">
@@ -291,30 +342,26 @@ import '../styles/shop.css';
     </article>
   </div>
 </section>
-    </div>
 
-  </div>
-</div>
-
-<!-- ELEVATED 3-BOX ARCHITECTURAL FULFILLMENT, SHIPPING & PAYMENT SHOWCASE -->
-<section class="commerce-trust" aria-label="Fulfillment, Shipping, and Payment Partners">
+<!-- ROOM 2 TRUST STRIP: BOX OFFICE, NONPROFIT FUNDRAISING & SQUARE (ZERO PRINTFUL CLUTTER) -->
+<section class="commerce-trust" aria-label="Box Office, Fundraising, and Square Payment Details">
   <div class="commerce-trust__grid">
     <article class="commerce-card">
       <div class="commerce-card__badge">
-        <svg width="38" height="38" aria-hidden="true" focusable="false"><use href="#icon-printful"/></svg>
-        <span class="mono-kicker text-gold">01 // FULFILLMENT</span>
+        <svg width="34" height="34" class="text-gold" aria-hidden="true" focusable="false"><use href="#icon-play"/></svg>
+        <span class="mono-kicker text-gold">01 // BOX OFFICE</span>
       </div>
-      <h3 class="commerce-card__title">Printful<br><span class="text-gold">On-Demand</span></h3>
-      <p class="commerce-card__copy">Zero waste. Every tee, hoodie, windbreaker, toque, mug, and sticker pack is custom-crafted on demand through Printful, prioritizing Canadian fulfillment.</p>
+      <h3 class="commerce-card__title">Instant <span class="text-gold">Square</span><br>Door Pass</h3>
+      <p class="commerce-card__copy">Zero third-party ticket markups. Your Square email receipt serves directly as your screening pass and registration confirmation at the theatre door.</p>
     </article>
 
     <article class="commerce-card">
       <div class="commerce-card__badge">
-        <svg width="38" height="38" class="text-gold" aria-hidden="true" focusable="false"><use href="#icon-globe-ship"/></svg>
-        <span class="mono-kicker text-gold">02 // DELIVERY</span>
+        <svg width="34" height="34" class="text-gold" aria-hidden="true" focusable="false"><use href="#icon-globe-ship"/></svg>
+        <span class="mono-kicker text-gold">02 // FUNDRAISING</span>
       </div>
-      <h3 class="commerce-card__title"><span class="text-gold">All-In North America</span><br>Shipping &amp; Taxes</h3>
-      <p class="commerce-card__copy">No surprise fees at checkout. Every price includes tracked shipping and taxes across Canada and the US (2–5 business days production + standard tracked delivery). Ordering from outside Canada or the US? <a href="/contact/" class="text-gold">Contact us</a> for a custom order.</p>
+      <h3 class="commerce-card__title"><span class="text-gold">100% Nonprofit</span><br>Cinema Impact</h3>
+      <p class="commerce-card__copy">Every ticket, registration, bake sale table settlement, and pay-it-forward seat directly funds Manitoba independent film and local artist honorariums through 10 Million Squares Inc.</p>
     </article>
 
     <article class="commerce-card commerce-card--payments">
@@ -346,6 +393,10 @@ import '../styles/shop.css';
     </article>
   </div>
 </section>
+    </div>
 
-<script src="/assets/js/shop.v55.min.js" defer></script>
+  </div>
+</div>
+
+<script src="/assets/js/shop.v58.min.js" defer></script>
 </Layout>

@@ -29,6 +29,7 @@ export interface Props {
   updatedIso?: string;
   tags?: Array<{ label: string; slug: string }>;
   noindex?: boolean;
+  lang?: 'en' | 'fr-CA';
 }
 
 const {
@@ -51,7 +52,10 @@ const {
   updatedIso,
   tags = [],
   noindex = false,
+  lang = 'en',
 } = Astro.props;
+
+const isFrench = lang === 'fr-CA';
 
 const pageTitle =
   metaTitle || title || "The 48 Film Festival: No Permission! No Excuses! You Have 48 Hours!";
@@ -142,7 +146,7 @@ const structuredData = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -276,8 +280,13 @@ const structuredData = {
           </div>
         </div>
 
-        <!-- Always-Accessible Right Actions: Cart + Responsive Hamburger -->
+        <!-- Always-Accessible Right Actions: Clean EN/FR Notch + Cart + Responsive Hamburger -->
         <div class="header-persistent">
+          <nav class="header-lang" aria-label="Language switcher / Changer de langue">
+            <a href="/" lang="en" class={`header-lang__link ${!isFrench ? 'is-active' : ''}`} aria-current={!isFrench ? 'true' : undefined}>EN</a>
+            <span class="header-lang__sep" aria-hidden="true">/</span>
+            <a href="/fr/" lang="fr-CA" class={`header-lang__link ${isFrench ? 'is-active' : ''}`} aria-current={isFrench ? 'true' : undefined}>FR</a>
+          </nav>
           <button type="button" class="header-cart js-open-cart" aria-label="Open Shopping Cart">
             <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-cart"/></svg>
             <span class="header-cart__badge js-cart-count" hidden>0</span>

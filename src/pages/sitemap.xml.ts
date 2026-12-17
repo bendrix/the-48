@@ -20,6 +20,7 @@ const STATIC_ROUTES = [
   '/contact/',
   '/privacy/',
   '/accessibility/',
+  '/fr/',
   '/sitemap/',
 ];
 

@@ -4526,6 +4526,62 @@
     }
   }
 
+
+  /* ========================================================================
+     v58 MINIMAL EN/FR HEADER NOTCH + CLEAN 2-LINE MODAL PRICE & SIZE LOCK
+     ======================================================================== */
+
+  .header-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.35rem;
+    min-block-size: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .header-lang__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 28px;
+    min-block-size: 36px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+  .header-lang__link:hover,
+  .header-lang__link:focus-visible {
+    color: var(--ink-primary);
+  }
+  .header-lang__link.is-active {
+    color: var(--accent-48-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  .header-lang__sep {
+    color: var(--border-hairline);
+    user-select: none;
+  }
+
+  .vm-price-lock {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .vm-price-lock .variant-modal__price {
+    margin: 0;
+    line-height: 1.1;
+  }
+  .vm-price-sub {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
 }
 
 @layer utilities {
