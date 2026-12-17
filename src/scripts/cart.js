@@ -582,7 +582,7 @@
             ? (v.size || v.label || 'One Size')
             : (v.label || v.size || 'Standard');
           opt.dataset.size = sizeText;
-          opt.textContent = `${sizeText} — $${Number(v.price).toFixed(2)} CAD`;
+          opt.textContent = `${sizeText} ($${Number(v.price).toFixed(2)} CAD)`;
           if (prevSize && sizeText === prevSize) restoreIdx = i;
           const normSz = String(v.size || sizeText || '').trim().toUpperCase();
           if (defaultMIdx < 0 && (normSz === 'M' || normSz === 'MEDIUM' || normSz === 'MEDIUM (M)')) defaultMIdx = i;
@@ -599,10 +599,10 @@
         if (!v) return;
         const activeSizeLabel = String(v.size || v.label || '').trim();
         vmPrice.textContent = activeSizeLabel && activeSizeLabel.toLowerCase() !== 'standard'
-          ? `$${Number(v.price).toFixed(2)} CAD — ${activeSizeLabel}`
+          ? `$${Number(v.price).toFixed(2)} CAD (${activeSizeLabel})`
           : `$${Number(v.price).toFixed(2)} CAD`;
         if (v.image) vmImg.src = v.image;
-        vmImg.alt = v.label ? `${product.name} — ${v.label}` : product.name;
+        vmImg.alt = v.label ? `${product.name} - ${v.label}` : product.name;
         const isLive = Number.isInteger(Number(v.syncVariantId)) && Number(v.syncVariantId) > 0;
         vmAdd.disabled = !isLive;
         vmAdd.textContent = isLive ? 'Add to Cart' : 'Loading live inventory...';
@@ -630,7 +630,7 @@
       const triggerVmZoom = () => {
         const activeColor = colors[activeColorIdx]?.color;
         const cap = activeColor && activeColor !== 'Standard'
-          ? `${product.name} — ${activeColor}`
+          ? `${product.name} - ${activeColor}`
           : product.name;
         openZoom(vmImg.src, cap);
       };

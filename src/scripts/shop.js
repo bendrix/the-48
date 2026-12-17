@@ -51,7 +51,7 @@
       const c = colors[colorIdx];
       if (imgEl && c.image) {
         imgEl.src = c.image;
-        imgEl.alt = `${product.name} — ${c.color}`;
+        imgEl.alt = `${product.name} - ${c.color}`;
       }
       if (priceEl) {
         const displayPrice = c.minPrice > 0 ? c.minPrice : product.minPrice;
@@ -104,7 +104,7 @@
         e.stopPropagation();
         const activeColor = colors[colorIdx]?.color;
         const cap = activeColor && activeColor !== 'Standard'
-          ? `${product.name} — ${activeColor}`
+          ? `${product.name} - ${activeColor}`
           : product.name;
         window.The48Commerce?.openZoom(imgEl?.src || product.thumbnail, cap);
       };
@@ -182,7 +182,7 @@
         return 'tees';
       };
 
-      // Dynamic Don (014_DON_Ω) Garment & Craft Copy Engine — elevated storytelling + exact fabric for every category
+      // Dynamic Don (014_DON_Ω) Garment & Craft Copy Engine - elevated storytelling + exact fabric for every category
       const getSmartCopy = (p) => {
         const cat = resolveShopCategory(p);
         const name = String(p.name || '').toLowerCase();
@@ -195,12 +195,12 @@
               cardBadge: isEmb ? 'EMBROIDERED · TRI-BLEND 3413' : 'RESERVE TRI-BLEND 3413',
               craftBadge: 'THE RESERVE TRI-BLEND // BELLA+CANVAS 3413',
               description:
-                'Featherlight drape, broken-in from day one. Spun from a silky three-fiber blend (50% polyester, 25% Airlume combed & ring-spun cotton, 25% rayon) with side-seamed tailoring that moves naturally—never heavy, never boxy, never stiff.',
+                'Featherlight drape, broken-in from day one. Spun from a silky three-fiber blend (50% polyester, 25% Airlume combed & ring-spun cotton, 25% rayon) with side-seamed tailoring that moves naturally. Never heavy, never boxy, never stiff.',
               specs: [
                 'Fabric & Weave: 50% poly / 25% Airlume combed & ring-spun cotton / 25% rayon tri-blend',
                 'Weight: Extra-lightweight 3.4–3.8 oz/yd² for a cool, second-skin hand feel',
                 'Fit: Side-seamed unisex retail cut with fluid, non-boxy drape',
-                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+                'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
               ],
             };
           }
@@ -209,12 +209,12 @@
               cardBadge: 'EMBROIDERED · HEATHER 3001',
               craftBadge: 'PRECISION EMBROIDERED // BELLA+CANVAS 3001 HEATHER',
               description:
-                'Most festival tees are cut like a cardboard box. Ours aren’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it drapes cleanly across the shoulders with side-seamed tailoring and the backbone to carry stitched artwork without sagging. Every embroidered edition is custom-digitized, backed for stability, and stitched straight into the heather weave with high-density thread—real tactile weight that will never crack, fade, or peel.',
+                'Most festival tees are cut like a cardboard box. Ours aren’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it drapes cleanly across the shoulders with side-seamed tailoring and the backbone to carry stitched artwork without sagging. Every embroidered edition is custom-digitized, backed for stability, and stitched straight into the heather weave with high-density thread. Real tactile weight that will never crack, fade, or peel.',
               specs: [
-                'Fabric & Weave: Bella+Canvas 3001 Heather — 4.2 oz Airlume combed & ring-spun cotton/poly',
+                'Fabric & Weave: Bella+Canvas 3001 Heather (4.2 oz Airlume combed & ring-spun cotton/poly)',
                 'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
                 'Craft: Custom-digitized, stabilized high-density embroidery (elevated craft over ink)',
-                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+                'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
               ],
             };
           }
@@ -222,12 +222,12 @@
             cardBadge: 'HEATHER 3001 · INK EDITION',
             craftBadge: 'THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001',
             description:
-              'Most unisex tees are cut like a box and feel like cardboard. This one isn’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it hits the sweet spot between crisp structure and broken-in comfort—tailored with side seams so it drapes cleanly across the shoulders and lets vivid printed ink sit sharp wash after wash.',
+              'Most unisex tees are cut like a box and feel like cardboard. This one isn’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it hits the sweet spot between crisp structure and broken-in comfort. Tailored with side seams, it drapes cleanly across the shoulders and lets vivid printed ink sit sharp wash after wash.',
             specs: [
-              'Fabric & Weave: Bella+Canvas 3001 Heather — 4.2 oz Airlume combed & ring-spun cotton/poly',
+              'Fabric & Weave: Bella+Canvas 3001 Heather (4.2 oz Airlume combed & ring-spun cotton/poly)',
               'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
               'Finish: Smooth, tightly spun heather weave engineered for crisp, vivid ink',
-              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+              'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
             ],
           };
         }
@@ -243,7 +243,7 @@
                 'Fabric: Lightweight, water-resistant 100% nylon shell (SOL’S 32000)',
                 'Fit: Modern packable layer built for on-set mobility and windy shoots',
                 'Craft: Custom-digitized front chest embroidery that never cracks or peels',
-                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+                'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
               ],
             };
           }
@@ -256,7 +256,7 @@
               'Fabric & Weave: Bella+Canvas 3719 Airlume combed & ring-spun cotton/poly sponge fleece',
               'Feel: Plush, lightweight retail-fit warmth built for edit suites & screenings',
               'Details: Kangaroo pocket, ribbed cuffs, and side-seamed tailoring',
-              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+              'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
             ],
           };
         }
@@ -272,7 +272,7 @@
                 'Fabric: Soft, shape-retaining rib-knit warmth built for Manitoba winters',
                 'Craft: Custom-digitized high-density front cuff embroidery',
                 'Fit: Comfortable one-size stretch for all-day outdoor shoots',
-                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+                'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
               ],
             };
           }
@@ -285,7 +285,7 @@
               'Material: Structured cotton twill / breathable mesh crown with adjustable closure',
               'Craft: High-density front embroidery stitched directly into the crown',
               'Fit: Low-to-mid profile one-size comfort built for long shoot days',
-              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+              'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
             ],
           };
         }
@@ -296,12 +296,12 @@
               cardBadge: 'KISS-CUT VINYL PACK',
               craftBadge: 'MULTI-DECAL SHEET // PELICAN CASES & SLATES',
               description:
-                'Mark your kit like a working crew. Thick, high-opacity kiss-cut vinyl decals peel cleanly and stick fast to Pelican cases, editing laptops, water bottles, and camera slates—weather-resistant and built to survive transit.',
+                'Mark your kit like a working crew. Thick, high-opacity kiss-cut vinyl decals peel cleanly and stick fast to Pelican cases, editing laptops, water bottles, and camera slates. Weather-resistant and built to survive transit.',
               specs: [
                 'Material: High-opacity, durable kiss-cut vinyl (bubble-free application)',
                 'Format: Multi-decal sheet built for Pelican cases, laptops & camera slates',
                 'Finish: Sharp, vibrant print engineered to resist scuffs and wear',
-                'Pricing: All-in CAD — Canada & US shipping & taxes included',
+                'Pricing: All-in CAD (Canada & US shipping & taxes included)',
               ],
             };
           }
@@ -314,7 +314,7 @@
               'Material: 11oz sturdy glossy white ceramic with comfortable C-handle',
               'Finish: Permanent high-heat sublimation print (vivid, wrap-around clarity)',
               'Care: Dishwasher and microwave safe for daily studio & home use',
-              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+              'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
             ],
           };
         }
@@ -323,10 +323,10 @@
           cardBadge: isEmb ? 'EMBROIDERED' : '',
           craftBadge: '48 FILMIC MERCH // ALL-IN CAD (CA & US)',
           description:
-            'Custom-crafted on demand via Printful with all-in CAD pricing—tracked shipping & taxes included across Canada and the US.',
+            'Custom-crafted on demand via Printful with all-in CAD pricing. Tracked shipping & taxes are included across Canada and the US.',
           specs: [
             'Craft: Custom-crafted on demand via Printful (zero warehouse waste)',
-            'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+            'Pricing: All-in CAD (tracked Canada & US shipping & taxes included)',
           ],
         };
       };
@@ -471,31 +471,31 @@
             aria: 'Bella+Canvas 3001 Heather Craft and Embroidery Details',
             kicker: 'THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001',
             headline: 'Not a boxy promo tee. Tailored to live in.',
-            body: 'Most festival tees are cut like a cardboard box and end up as paint shirts. Ours aren’t. We chose the soft-touch <strong>Bella+Canvas 3001 Heather</strong> blend (4.2 oz Airlume combed &amp; ring-spun cotton/poly)—the sweet spot between crisp structure and broken-in drape. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>, directly funding Manitoba independent film.',
+            body: 'Most festival tees are cut like a cardboard box and end up as paint shirts. Ours aren’t. We chose the soft-touch <strong>Bella+Canvas 3001 Heather</strong> blend (4.2 oz Airlume combed &amp; ring-spun cotton/poly), hitting the sweet spot between crisp structure and broken-in drape. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>, directly funding independent cinema across Canada, screenings, artist honorariums, and programming.',
             specs: ['4.2 oz Airlume Heather Blend', 'Side-Seamed Retail Fit', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
             sideKicker: 'PRECISION EMBROIDERY // +$5 ELEVATED CRAFT',
             sideTitle: 'Why Embroidered Editions Cost +$5 More',
-            sideBody: 'Every embroidered 3001 Heather tee is custom-digitized, backed for stability, and stitched straight into the weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.',
+            sideBody: 'Every embroidered 3001 Heather tee is custom-digitized, backed for stability, and stitched straight into the weave with high-density thread. That gives the mark real tactile weight that will never crack, fade, or peel.',
           },
           headwear: {
             aria: 'Embroidered Headwear and Toque Craft Details',
             kicker: 'ON-SET HEADWEAR // STRUCTURED TWILL & WINTER KNITS',
             headline: 'Built for glare on set and frostbite at the theatre.',
-            body: 'Skip flimsy giveaway caps. Our classic dad caps, distressed Otto caps, and cold-weather toques are chosen for clean crown silhouette and all-day shoot comfort. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>—100% nonprofit fundraiser for Manitoba independent cinema.',
+            body: 'Skip flimsy giveaway caps. Our classic dad caps, distressed Otto caps, and cold-weather toques are chosen for clean crown silhouette and all-day shoot comfort. Every price is all-in CAD with tracked <strong>Canada &amp; US shipping and taxes included</strong>. 100% nonprofit fundraiser for independent cinema across Canada and local programming.',
             specs: ['Structured Cotton Twill & Winter Knits', 'One-Size Adjustable Comfort', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
             sideKicker: 'PRECISION EMBROIDERY // +$5 CRAFT VALUE INCLUDED',
             sideTitle: 'Stitched Directly Into the Crown',
-            sideBody: 'Embroidered editions carry an elevated craft cost over ink because every 48 mark is custom-digitized, stabilized, and stitched with high-density thread—built to hold crisp lines through Winnipeg winters and never peel.',
+            sideBody: 'Embroidered editions carry an elevated craft cost over ink because every 48 mark is custom-digitized, stabilized, and stitched with high-density thread. Built to hold crisp lines through Canadian winters and never peel.',
           },
           'hoodies-windbreakers': {
             aria: 'Hoodies and Packable Windbreakers Craft Details',
             kicker: 'OUTERWEAR // EDIT SUITE FLEECE & ON-SET SHELLS',
             headline: 'Built for 2 AM edit suites and windy exterior calls.',
-            body: 'From cloud-soft <strong>Bella+Canvas 3719</strong> retail-fit sponge fleece hoodies to featherlight packable windbreaker shells that tuck into a camera bag, every layer skips stiff promo bulk. All-in CAD includes tracked <strong>Canada &amp; US shipping and taxes</strong>—backing Manitoba independent film.',
+            body: 'From cloud-soft <strong>Bella+Canvas 3719</strong> retail-fit sponge fleece hoodies to featherlight packable windbreaker shells that tuck into a camera bag, every layer skips stiff promo bulk. All-in CAD includes tracked <strong>Canada &amp; US shipping and taxes</strong>, backing independent cinema across Canada and festival programming.',
             specs: ['Airlume Sponge Fleece & Nylon Shells', 'Retail-Fit Layering Silhouette', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
             sideKicker: 'PRECISION EMBROIDERY // +$5 ELEVATED CRAFT',
             sideTitle: 'Why Embroidered Editions Cost +$5 More',
-            sideBody: 'Embroidered hoodies and windbreakers are custom-digitized, backed for stability, and stitched directly into the fabric with high-density thread—delivering durable tactile weight that outlasts ink.',
+            sideBody: 'Embroidered hoodies and windbreakers are custom-digitized, backed for stability, and stitched directly into the fabric with high-density thread, delivering durable tactile weight that outlasts ink.',
           },
           'mugs-stickers': {
             aria: 'Studio Mugs and Kiss-Cut Vinyl Stickers Details',
@@ -504,8 +504,8 @@
             body: 'Heavy-feel 11oz glossy white ceramic mugs finished with permanent high-heat sublimation alongside thick, weather-resistant kiss-cut vinyl decals for Pelican cases, laptops, and slates. All-in CAD includes <strong>Canada &amp; US shipping and taxes</strong>.',
             specs: ['11oz Permanent Sublimation Ceramic', 'High-Opacity Kiss-Cut Vinyl', 'CA & US Shipping + Taxes Included', '100% Nonprofit Fundraiser'],
             sideKicker: '100% NONPROFIT FUNDRAISER // ZERO SURPRISE FEES',
-            sideTitle: 'Every Dollar Backs Manitoba Film',
-            sideBody: 'No hidden shipping or tax jumps at checkout. Every studio mug and decal pack directly funds local screenings, waived filmmaker fees, and artist honorariums through 10 Million Squares Inc.',
+            sideTitle: 'Every Dollar Backs Independent Cinema',
+            sideBody: 'No hidden shipping or tax jumps at checkout. Every studio mug and decal pack directly funds local and Canada-wide screenings, waived filmmaker fees, artist honorariums, and programming through 10 Million Squares Inc.',
           },
         };
 
@@ -666,14 +666,15 @@
       window.history.replaceState(null, '', cleanUrl);
     }
 
-    if (opts.scrollToDock && shopDock) {
+    if (opts.scrollToDock && (viewport || shopDock)) {
+      spyLockUntil = Date.now() + 850;
       const headerEl = document.querySelector('[data-header]');
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
-      const dockTop = shopDock.getBoundingClientRect().top;
-      if (dockTop < headerH + 4 || opts.forceScroll) {
-        const y = window.scrollY + dockTop - headerH;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      }
+      const dockH = shopDock ? shopDock.getBoundingClientRect().height : 0;
+      const anchorEl = viewport || shopDock;
+      const anchorTop = anchorEl.getBoundingClientRect().top;
+      const targetY = window.scrollY + anchorTop - headerH - dockH - 12;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }
   };
 

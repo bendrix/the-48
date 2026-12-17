@@ -244,10 +244,28 @@ export const GET: APIRoute = async ({ locals }) => {
           const rawTitle = String(syncProduct.name || p.name || '');
           if (isExcludedProduct(rawTitle)) return null;
 
-          const cleanTitle = cleanProductTitle(rawTitle);
+          const baseCleanTitle = cleanProductTitle(rawTitle);
           const syncVariants = Array.isArray(detailData?.result?.sync_variants)
             ? detailData.result.sync_variants
             : [];
+
+          const hasEmbEarly =
+            syncVariants.some(
+              (v: any) =>
+                Array.isArray(v.files) &&
+                v.files.some((f: any) => /embroid/i.test(String(f?.type || '')))
+            ) || /(embroid|stitch)/i.test(rawTitle);
+
+          let cleanTitle = baseCleanTitle;
+          if (/^unisex\s+staple\s+t-?shirt$/i.test(cleanTitle)) {
+            cleanTitle = hasEmbEarly
+              ? 'Embroidered 48 Logo Tee (Unisex)'
+              : '48 Logo Tee (Unisex)';
+          } else if (/^classic\s+dad\s+hat$/i.test(cleanTitle)) {
+            cleanTitle = 'Embroidered 48 Logo Classic Dad Cap';
+          } else if (/^distressed\s+dad\s+hat(?:\s*\|\s*otto\s+cap)?$/i.test(cleanTitle)) {
+            cleanTitle = 'Embroidered 48 Logo Otto Cap';
+          }
 
           const variants = syncVariants
             .filter((v: any) => {
