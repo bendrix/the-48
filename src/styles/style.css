@@ -4239,6 +4239,138 @@
     color: var(--ink-muted);
   }
 
+
+  /* ========================================================================
+     v54 SIGNATURE HEATHER 3001 CRAFT BANNER + EMBROIDERY BADGES + MODAL SPECS
+     ======================================================================== */
+
+  .shop-craft-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    padding: clamp(1.15rem, 2.2vw, 1.55rem);
+    background: var(--surface-plate);
+    border: 1px solid var(--border-hairline);
+    border-inline-start: 4px solid var(--accent-48-gold);
+  }
+  @media (min-width: 56rem) {
+    .shop-craft-banner {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      align-items: stretch;
+    }
+  }
+  .shop-craft-banner__main {
+    gap: 0.55rem;
+  }
+  .shop-craft-banner__main h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    line-height: 1.05;
+  }
+  .shop-craft-banner__main p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    max-inline-size: 64ch;
+  }
+  .shop-craft-banner__main strong {
+    color: var(--ink-primary);
+  }
+  .shop-craft-banner__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+  }
+  .shop-craft-banner__specs li {
+    padding: 0.24rem 0.6rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .shop-craft-banner__embroidery {
+    gap: 0.45rem;
+    align-content: center;
+    padding: 1rem 1.15rem;
+    background: rgba(245, 184, 0, 0.06);
+    border: 1px dashed rgba(245, 184, 0, 0.45);
+  }
+  .shop-craft-banner__embroidery h5 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+  .shop-craft-banner__embroidery p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .merch-card__craft-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.16rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-hairline);
+  }
+  .merch-card__craft-badge--emb {
+    color: var(--accent-48-gold);
+    background: rgba(245, 184, 0, 0.12);
+    border-color: rgba(245, 184, 0, 0.55);
+  }
+
+  .vm-craft-badge {
+    margin: 0;
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-48-gold);
+    background: rgba(245, 184, 0, 0.12);
+    border: 1px solid rgba(245, 184, 0, 0.45);
+  }
+  .vm-spec-list {
+    margin: 0;
+    padding: 0.65rem 0.85rem 0.65rem 1.45rem;
+    display: grid;
+    gap: 0.3rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .vm-spec-list li::marker {
+    color: var(--accent-48-gold);
+  }
+
 }
 
 @layer utilities {

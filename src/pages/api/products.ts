@@ -294,10 +294,37 @@ export const GET: APIRoute = async ({ locals }) => {
           const minPrice = validPrices.length ? Math.min(...validPrices) : 0;
           const maxPrice = validPrices.length ? Math.max(...validPrices) : 0;
 
+          // Auto-detect decoration method (embroidery vs. ink print) from Printful file placements or title
+          const hasEmbroideryFile = syncVariants.some(
+            (v: any) =>
+              Array.isArray(v.files) &&
+              v.files.some((f: any) => /embroid/i.test(String(f?.type || '')))
+          );
+          const isEmbroidered = hasEmbroideryFile || /(embroid|stitch)/i.test(rawTitle);
+
+          // Auto-detect blank model (e.g., Bella+Canvas 3001, 3413, 3719, SOL'S 32000) & Heather weave
+          const blankSource = [
+            rawTitle,
+            ...syncVariants.slice(0, 3).map((v: any) => String(v?.product?.name || '')),
+          ].join(' ');
+          let blankModel = '';
+          if (/\b3413\b|tri-?blend/i.test(blankSource)) blankModel = '3413';
+          else if (/\b3001\b|staple t-?shirt/i.test(blankSource)) blankModel = '3001';
+          else if (/\b3719\b|sponge fleece/i.test(blankSource)) blankModel = '3719';
+          else if (/\b32000\b|windbreaker/i.test(blankSource)) blankModel = '32000';
+
+          const isHeather =
+            /heather/i.test(rawTitle) ||
+            colors.some((c) => /heather/i.test(String(c.color || '')));
+
           return {
             id: syncProduct.id,
             name: cleanTitle,
             category: inferCategory(cleanTitle),
+            decoration: isEmbroidered ? 'embroidery' : 'print',
+            isEmbroidered,
+            blankModel,
+            isHeather,
             thumbnail: variants[0]?.image || syncProduct.thumbnail_url || '',
             minPrice: Number.isFinite(minPrice) ? minPrice : 0,
             maxPrice: Number.isFinite(maxPrice) ? maxPrice : 0,

@@ -444,10 +444,36 @@
       const vmPrev = document.getElementById('vm-prev');
       const vmNext = document.getElementById('vm-next');
 
+      const vmCraftBadge = document.getElementById('vm-craft-badge');
+      const vmSpecs = document.getElementById('vm-specs');
+
       vmTitle.textContent = product.name;
       vmImg.src = product.image || product.thumbnail || '/images/the-48-logo.svg';
       vmImg.alt = product.name;
       vmDesc.textContent = product.description || 'Custom-crafted on demand via Printful. All-in CAD price includes shipping & taxes across Canada & the US.';
+
+      if (vmCraftBadge) {
+        if (product.craftBadge) {
+          vmCraftBadge.textContent = product.craftBadge;
+          vmCraftBadge.hidden = false;
+        } else {
+          vmCraftBadge.textContent = '';
+          vmCraftBadge.hidden = true;
+        }
+      }
+      if (vmSpecs) {
+        vmSpecs.innerHTML = '';
+        if (Array.isArray(product.specs) && product.specs.length) {
+          product.specs.forEach((line) => {
+            const li = document.createElement('li');
+            li.textContent = String(line);
+            vmSpecs.appendChild(li);
+          });
+          vmSpecs.hidden = false;
+        } else {
+          vmSpecs.hidden = true;
+        }
+      }
 
       const variants = product.variants && product.variants.length
         ? product.variants

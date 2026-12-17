@@ -169,28 +169,6 @@
       const liveGrid = document.getElementById('printful-live-grid');
       if (!liveSection || !liveGrid) return;
 
-      // Lock all 5 Featured Cards strictly 1:1 to real live Printful SKUs
-      const usedIds = new Set();
-      document.querySelectorAll('.js-featured-card').forEach((card) => {
-        let matched = findBestMatch(products, card.dataset.match, usedIds);
-        if (!matched) {
-          matched = products.find((p) => !usedIds.has(p.id)) || null;
-        }
-        if (matched) {
-          usedIds.add(matched.id);
-          attachInteractiveCard(
-            card,
-            {
-              ...matched,
-              description: card.dataset.desc || 'Custom-crafted on demand via Printful. All-in CAD price includes shipping & taxes across Canada & the US. 100% nonprofit fundraiser for Manitoba independent film.',
-            },
-            card.dataset.preferColor || ''
-          );
-        } else {
-          card.hidden = true;
-        }
-      });
-
       // Self-Adapting 4-Group Classifier + Truthful Smart Labels
       const resolveShopCategory = (p) => {
         const cat = String(p.category || '').toLowerCase();
@@ -203,6 +181,158 @@
         if (/(hoodie|windbreaker|jacket|anorak|sweatshirt|crewneck|fleece|pullover)/.test(n)) return 'hoodies-windbreakers';
         return 'tees';
       };
+
+      // Dynamic Don (014_DON_Ω) Garment & Embroidery Copy Engine — replaces generic Printful text automatically
+      const getSmartCopy = (p) => {
+        const cat = resolveShopCategory(p);
+        const name = String(p.name || '').toLowerCase();
+        const isEmb = Boolean(p.isEmbroidered || p.decoration === 'embroidery' || /(embroid|stitch)/.test(name));
+        const is3413 = p.blankModel === '3413' || /\b3413\b|tri-?blend/.test(name);
+
+        if (cat === 'tees') {
+          if (is3413) {
+            return {
+              cardBadge: isEmb ? 'EMBROIDERED · TRI-BLEND' : 'RESERVE TRI-BLEND',
+              craftBadge: 'THE RESERVE TRI-BLEND // BELLA+CANVAS 3413',
+              description:
+                'Featherlight drape, broken-in from day one. Spun from a silky 50% poly / 25% Airlume cotton / 25% rayon blend with side-seamed tailoring that moves naturally—never heavy, never stiff. All-in CAD includes Canada & US tracked shipping, taxes, and our nonprofit fundraiser for Manitoba independent film.',
+              specs: [
+                'Fabric: 50% polyester, 25% Airlume combed & ring-spun cotton, 25% rayon',
+                'Fit: Side-seamed unisex retail cut with fluid, non-boxy drape',
+                'Finish: Heathered weave for a soft, lived-in vintage feel',
+                'All-In CAD: Canada & US shipping & taxes included · 100% nonprofit fundraiser',
+              ],
+            };
+          }
+          if (isEmb) {
+            return {
+              cardBadge: 'EMBROIDERED · HEATHER 3001',
+              craftBadge: 'PRECISION EMBROIDERED ($45 CAD) // BELLA+CANVAS 3001 HEATHER',
+              description:
+                'Most festival tees are cut like a cardboard box. Ours aren’t. Built on the ultra-soft Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it drapes cleanly across the shoulders with side-seamed tailoring and the backbone to carry stitched artwork without sagging. Why $45 instead of $40? Every embroidered edition is custom-digitized, stabilized, and stitched directly into the heather weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.',
+              specs: [
+                'Blank: Bella+Canvas 3001 Heather — 4.2 oz Airlume cotton/poly soft-touch blend',
+                'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
+                'Craft (+$5 over ink): Custom-digitized, stabilized high-density embroidery',
+                'All-In $45 CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              ],
+            };
+          }
+          return {
+            cardBadge: 'HEATHER 3001 · INK EDITION',
+            craftBadge: 'THE SIGNATURE HEATHER STAPLE ($40 CAD) // BELLA+CANVAS 3001',
+            description:
+              'Most unisex tees are cut like a box and feel like cardboard. This one isn’t. Built exclusively on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it hits the sweet spot between crisp structure and broken-in comfort—tailored with side seams so it drapes cleanly across the shoulders and lets vivid printed ink sit sharp wash after wash.',
+            specs: [
+              'Blank: Bella+Canvas 3001 Heather — 4.2 oz Airlume cotton/poly soft-touch blend',
+              'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
+              'Finish: Smooth, tight heather weave engineered for crisp, vivid ink graphics',
+              'All-In $40 CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+            ],
+          };
+        }
+
+        if (cat === 'hoodies-windbreakers') {
+          if (/(windbreaker|jacket|anorak)/.test(name)) {
+            return {
+              cardBadge: isEmb ? 'EMBROIDERED · PACKABLE SHELL' : 'PACKABLE ON-SET SHELL',
+              craftBadge: 'ON-SET WIND SHELL // FRONT CHEST EMBROIDERY',
+              description:
+                'Lightweight, packable on-set windbreaker shell built for unpredictable location shoots and crisp Manitoba evenings—finished with precision front chest embroidery that never peels. All-in CAD includes tracked Canada & US shipping, taxes, and directly funds Manitoba independent film.',
+              specs: [
+                'Shell: Lightweight, water-resistant packable windbreaker (SOL’S 32000)',
+                'Craft: Custom-digitized front chest embroidery built to weather outdoor shoots',
+                'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              ],
+            };
+          }
+          return {
+            cardBadge: isEmb ? 'EMBROIDERED · SPONGE FLEECE' : 'SPONGE FLEECE HOODIE',
+            craftBadge: 'EDIT SUITE FLEECE // BELLA+CANVAS 3719',
+            description:
+              'Lightweight, ultra-soft retail-fit sponge fleece hoodie—ideal for late-night edit suites, cinema screenings, and everyday layering without bulky stiffness. All-in CAD includes tracked Canada & US shipping, taxes, and directly backs Manitoba independent cinema.',
+            specs: [
+              'Fabric: Bella+Canvas 3719 ultra-soft retail-fit sponge fleece',
+              'Feel: Lightweight warmth built for edit suites, screenings, and layering',
+              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+            ],
+          };
+        }
+
+        if (cat === 'headwear') {
+          return {
+            cardBadge: 'EMBROIDERED HEADWEAR',
+            craftBadge: 'PRECISION EMBROIDERED // BUILT FOR WINNIPEG WINTERS & SETS',
+            description:
+              'Structured headwear and cold-weather toques finished with high-density front embroidery—built to hold up through Winnipeg winters, 48-hour outdoor shoots, and everyday wear. All-in CAD includes tracked Canada & US shipping, taxes, and supports Manitoba independent film.',
+            specs: [
+              'Craft: High-density front embroidery stitched directly into the crown or cuff',
+              'Fit: One-size comfort built for outdoor shoots and Winnipeg winters',
+              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+            ],
+          };
+        }
+
+        if (cat === 'mugs-stickers') {
+          if (/(sticker|decal|sheet)/.test(name)) {
+            return {
+              cardBadge: 'MULTI-DECAL PACK',
+              craftBadge: 'KISS-CUT VINYL DECALS // FOR CASES, LAPTOPS & SLATES',
+              description:
+                'Durable kiss-cut vinyl sticker sheet built for Pelican cases, editing laptops, water bottles, and camera slates. All-in CAD includes Canada & US shipping, taxes, and supports Manitoba independent cinema.',
+              specs: [
+                'Format: Multi-decal kiss-cut vinyl sticker sheet (5–8 decals)',
+                'Use: Built for Pelican cases, laptops, water bottles, and production slates',
+                'All-In CAD: CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              ],
+            };
+          }
+          return {
+            cardBadge: '11OZ GLOSSY MUG',
+            craftBadge: 'EDIT SUITE FUEL // 11OZ SUBLIMATED CERAMIC',
+            description:
+              'Crisp 11oz white glossy ceramic mug built for 3 AM renders, script rewrites, and morning call times—permanently sublimated so the artwork stays sharp through daily washes. All-in CAD includes tracked Canada & US shipping and taxes.',
+            specs: [
+              'Material: 11oz glossy white ceramic with permanent sublimation print',
+              'Care: Dishwasher and microwave safe for daily studio use',
+              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+            ],
+          };
+        }
+
+        return {
+          cardBadge: isEmb ? 'EMBROIDERED' : '',
+          craftBadge: 'FILMIC MERCH // ALL-IN CAD (CA & US)',
+          description:
+            'Custom-crafted on demand via Printful. All-in CAD price includes tracked shipping & taxes across Canada & the US—100% nonprofit fundraiser for Manitoba independent film.',
+          specs: [],
+        };
+      };
+
+      // Lock all 5 Featured Cards strictly 1:1 to real live Printful SKUs + Smart Don Copy
+      const usedIds = new Set();
+      document.querySelectorAll('.js-featured-card').forEach((card) => {
+        let matched = findBestMatch(products, card.dataset.match, usedIds);
+        if (!matched) {
+          matched = products.find((p) => !usedIds.has(p.id)) || null;
+        }
+        if (matched) {
+          usedIds.add(matched.id);
+          const smart = getSmartCopy(matched);
+          attachInteractiveCard(
+            card,
+            {
+              ...matched,
+              craftBadge: smart.craftBadge,
+              description: smart.description,
+              specs: smart.specs,
+            },
+            card.dataset.preferColor || ''
+          );
+        } else {
+          card.hidden = true;
+        }
+      });
 
       const computeSmartLabel = (key, items) => {
         const names = items.map((p) => String(p.name || '').toLowerCase());
@@ -243,6 +373,18 @@
       };
 
       const buildProductCard = (product) => {
+        const smart = getSmartCopy(product);
+        const enrichedProduct = {
+          ...product,
+          craftBadge: smart.craftBadge,
+          description: smart.description,
+          specs: smart.specs,
+        };
+        const isEmb = Boolean(product.isEmbroidered || product.decoration === 'embroidery' || /(embroid|stitch)/i.test(String(product.name || '')));
+        const badgeHtml = smart.cardBadge
+          ? `<span class="merch-card__craft-badge${isEmb ? ' merch-card__craft-badge--emb' : ''}">${smart.cardBadge}</span>`
+          : '';
+
         const card = document.createElement('article');
         card.className = 'merch-card merch-card--live';
         card.innerHTML = `
@@ -256,13 +398,14 @@
           </div>
           <div class="merch-card__meta">
             <div class="swatch-row js-card-swatches" hidden></div>
+            ${badgeHtml}
             <h3 class="js-card-title">${product.name}</h3>
             <p class="text-gold js-card-price">${Number(product.maxPrice) > Number(product.minPrice) ? 'From ' : ''}$${Number(product.minPrice || 0).toFixed(2)} ${product.currency || 'CAD'} · Shipping &amp; Taxes Included (CA &amp; US)</p>
             <p class="merch-card__fundraiser">All-In Price · Nonprofit Fundraiser</p>
             <button type="button" class="card-link card-link--btn js-card-open">Select Color &amp; Size →</button>
           </div>
         `;
-        attachInteractiveCard(card, product);
+        attachInteractiveCard(card, enrichedProduct);
         return card;
       };
 
@@ -300,6 +443,32 @@
         items.forEach((product) => gridEl.appendChild(buildProductCard(product)));
 
         groupEl.appendChild(headEl);
+
+        if (grp.key === 'tees') {
+          const craftBanner = document.createElement('aside');
+          craftBanner.className = 'shop-craft-banner';
+          craftBanner.setAttribute('aria-label', 'Bella+Canvas 3001 Heather Craft and Embroidery Details');
+          craftBanner.innerHTML = `
+            <div class="shop-craft-banner__main stack">
+              <p class="mono-kicker text-gold">THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001</p>
+              <h4>Not a boxy promo tee. Tailored to live in.</h4>
+              <p class="text-muted">Most festival tees are cut like a cardboard box and end up as paint shirts. Ours aren’t. We chose the soft-touch <strong>Bella+Canvas 3001 Heather</strong> blend (4.2 oz Airlume combed &amp; ring-spun cotton/poly)—the sweet spot between crisp structure and broken-in drape. Side-seamed tailoring skims the shoulders cleanly and holds its line wash after wash. Every price is all-in CAD with tracked Canada &amp; US shipping, taxes, and our nonprofit fundraiser baked in.</p>
+              <ul class="shop-craft-banner__specs" aria-label="Garment highlights">
+                <li>4.2 oz Airlume Heather Blend</li>
+                <li>Side-Seamed Retail Fit</li>
+                <li>Pre-Shrunk &amp; Breathable</li>
+                <li>Ink Edition · $40 CAD All-In</li>
+              </ul>
+            </div>
+            <div class="shop-craft-banner__embroidery stack">
+              <p class="mono-kicker text-gold">PRECISION EMBROIDERY // $45 CAD ALL-IN</p>
+              <h5>Why Embroidered Editions Cost +$5 More</h5>
+              <p class="text-muted">Every embroidered 3001 Heather tee is custom-digitized, backed for stability, and stitched straight into the weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.</p>
+            </div>
+          `;
+          groupEl.appendChild(craftBanner);
+        }
+
         groupEl.appendChild(gridEl);
         liveGrid.appendChild(groupEl);
       });
