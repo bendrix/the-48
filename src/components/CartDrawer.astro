@@ -154,31 +154,39 @@
   </div>
 </aside>
 
-<!-- VARIANT PICKER MODAL (FOR SHOP ITEMS — WITH COLOR SWATCHES & ARROWS) -->
+<!-- VARIANT PICKER MODAL (STICKY HEADER + SCROLLABLE 2-COLUMN BALANCED LAYOUT) -->
 <div id="the48-variant-modal" class="variant-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
-  <div class="variant-modal__card stack">
-    <div class="cart-drawer__header">
+  <div class="variant-modal__card">
+    <div class="cart-drawer__header variant-modal__header">
       <div>
-        <p class="mono-kicker text-gold">FILMIC MERCH // ALL-IN CAD (CA &amp; US)</p>
+        <p class="mono-kicker text-gold">FILMIC MERCH // 100% NONPROFIT FUNDRAISER</p>
         <h3 id="vm-title">Select Variant</h3>
       </div>
-      <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close">✕</button>
+      <button type="button" class="cart-drawer__close" id="vm-close" aria-label="Close product details">✕</button>
     </div>
+
     <div class="variant-modal__body">
-      <div class="vm-media-wrap">
-        <div class="media-frame media-frame--1x1">
-          <img id="vm-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" class="js-vm-zoom-img" width="600" height="600" loading="lazy" decoding="async">
+      <div class="vm-left-col stack">
+        <div class="vm-media-wrap">
+          <div class="media-frame media-frame--1x1">
+            <img id="vm-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" class="js-vm-zoom-img" width="800" height="800" loading="lazy" decoding="async">
+          </div>
+          <button type="button" class="img-zoom-btn" id="vm-zoom-btn" aria-label="Zoom and inspect full image" title="Click to zoom &amp; inspect">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button type="button" class="img-nav-arrow img-nav-arrow--prev" id="vm-prev" aria-label="Previous color" hidden>‹</button>
+          <button type="button" class="img-nav-arrow img-nav-arrow--next" id="vm-next" aria-label="Next color" hidden>›</button>
         </div>
-        <button type="button" class="img-zoom-btn" id="vm-zoom-btn" aria-label="Zoom full image" title="Zoom full image">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </button>
-        <button type="button" class="img-nav-arrow img-nav-arrow--prev" id="vm-prev" aria-label="Previous color" hidden>‹</button>
-        <button type="button" class="img-nav-arrow img-nav-arrow--next" id="vm-next" aria-label="Next color" hidden>›</button>
+        <p class="vm-zoom-hint mono-kicker text-muted">Click image or magnifier to inspect full-size &amp; 2.25× zoom</p>
+
+        <div id="vm-specs-wrap" class="vm-specs-box stack" hidden>
+          <p class="mono-kicker text-gold">FABRIC, FIT &amp; CRAFT</p>
+          <ul id="vm-specs" class="vm-spec-list"></ul>
+        </div>
       </div>
-      <div class="stack">
+
+      <div class="vm-right-col stack">
         <p id="vm-craft-badge" class="vm-craft-badge" hidden></p>
-        <p id="vm-desc" class="text-muted"></p>
-        <ul id="vm-specs" class="vm-spec-list" hidden></ul>
         <p id="vm-price" class="variant-modal__price text-gold">$0.00 CAD</p>
 
         <div id="vm-color-block" class="checkout-field" hidden>
@@ -190,11 +198,19 @@
           <span class="mono-kicker">Select Size / Option</span>
           <select id="vm-variant-select" aria-label="Select Size or Option"></select>
         </label>
+
         <button type="button" id="vm-add-btn" class="btn btn--primary" style="inline-size:100%;">
           Add to Cart
         </button>
+
+        <p id="vm-desc" class="vm-desc text-muted"></p>
+
+        <p class="drawer-mission-note">
+          <strong>What You’re Supporting:</strong> Every purchase is a 100% nonprofit fundraiser for The 48 Film Festival (10 Million Squares Inc.), backing Manitoba independent cinema, accessible community screenings, and local artist honorariums.
+        </p>
+
         <p class="vm-size-note text-muted">
-          Need 3XL–4XL or a custom size? <a href="/contact/">Contact us</a> and we’ll set up a custom Printful order for you.
+          Need 3XL–4XL or an overseas order? <a href="/contact/">Contact us</a> and we’ll set up a custom Printful order for you.
         </p>
       </div>
     </div>
@@ -202,16 +218,23 @@
 </div>
 
 
-<!-- FULL-SCREEN IMAGE ZOOM LIGHTBOX -->
+<!-- FULL-SCREEN INTERACTIVE IMAGE ZOOM LIGHTBOX (FULL VIEWPORT + 2.25X PAN-AND-ZOOM) -->
 <div id="the48-zoom-lightbox" class="zoom-lightbox" role="dialog" aria-modal="true" aria-label="Full-scale product image" hidden>
-  <button type="button" class="zoom-lightbox__close" id="zoom-lightbox-close" aria-label="Close full-scale image">✕</button>
+  <div class="zoom-lightbox__toolbar">
+    <button type="button" class="zoom-lightbox__toggle" id="zoom-lightbox-toggle" aria-pressed="false">
+      Zoom In 2.25×
+    </button>
+    <button type="button" class="zoom-lightbox__close" id="zoom-lightbox-close" aria-label="Close full-scale image">✕</button>
+  </div>
   <figure class="zoom-lightbox__figure">
-    <img id="zoom-lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+    <div class="zoom-lightbox__stage" id="zoom-lightbox-stage">
+      <img id="zoom-lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+    </div>
     <figcaption id="zoom-lightbox-caption" class="mono-kicker text-gold"></figcaption>
   </figure>
 </div>
 
-<script src="/assets/js/cart.v54.min.js" defer></script>
+<script src="/assets/js/cart.v55.min.js" defer></script>
 
 <style is:global>
   .cart-item__qty button {

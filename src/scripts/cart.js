@@ -378,23 +378,63 @@
   }
 
   const zoomLightbox = document.getElementById('the48-zoom-lightbox');
+  const zoomStage = document.getElementById('zoom-lightbox-stage');
   const zoomImg = document.getElementById('zoom-lightbox-img');
   const zoomCaption = document.getElementById('zoom-lightbox-caption');
   const zoomClose = document.getElementById('zoom-lightbox-close');
+  const zoomToggle = document.getElementById('zoom-lightbox-toggle');
+  let isZoomedIn = false;
+
+  function setZoomState(zoomed, originX = 50, originY = 50) {
+    isZoomedIn = Boolean(zoomed);
+    if (zoomStage) zoomStage.classList.toggle('is-zoomed', isZoomedIn);
+    if (zoomImg) {
+      zoomImg.style.transformOrigin = `${originX}% ${originY}%`;
+    }
+    if (zoomToggle) {
+      zoomToggle.textContent = isZoomedIn ? 'Reset 1×' : 'Zoom In 2.25×';
+      zoomToggle.setAttribute('aria-pressed', isZoomedIn ? 'true' : 'false');
+    }
+  }
 
   function openZoom(src, caption) {
     if (!zoomLightbox || !zoomImg || !src) return;
+    setZoomState(false, 50, 50);
     zoomImg.src = src;
     zoomImg.alt = caption || 'Product preview';
-    if (zoomCaption) zoomCaption.textContent = caption || '';
+    if (zoomCaption) {
+      zoomCaption.textContent = caption
+        ? `${caption} · Click image to toggle 2.25× zoom`
+        : 'Click image to toggle 2.25× zoom';
+    }
     zoomLightbox.hidden = false;
   }
 
   function closeZoom() {
+    setZoomState(false, 50, 50);
     if (zoomLightbox) zoomLightbox.hidden = true;
   }
 
   if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+  if (zoomToggle) {
+    zoomToggle.addEventListener('click', () => setZoomState(!isZoomedIn, 50, 50));
+  }
+  if (zoomStage) {
+    zoomStage.addEventListener('click', (e) => {
+      const rect = zoomStage.getBoundingClientRect();
+      const ox = rect.width ? Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)) : 50;
+      const oy = rect.height ? Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)) : 50;
+      setZoomState(!isZoomedIn, ox.toFixed(1), oy.toFixed(1));
+    });
+    zoomStage.addEventListener('mousemove', (e) => {
+      if (!isZoomedIn || !zoomImg) return;
+      const rect = zoomStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ox = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const oy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      zoomImg.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+    });
+  }
   if (zoomLightbox) {
     zoomLightbox.addEventListener('click', (e) => {
       if (e.target === zoomLightbox) closeZoom();
@@ -446,6 +486,8 @@
 
       const vmCraftBadge = document.getElementById('vm-craft-badge');
       const vmSpecs = document.getElementById('vm-specs');
+      const vmSpecsWrap = document.getElementById('vm-specs-wrap');
+      const vmBody = modal.querySelector('.variant-modal__body');
 
       vmTitle.textContent = product.name;
       vmImg.src = product.image || product.thumbnail || '/images/the-48-logo.svg';
@@ -469,11 +511,12 @@
             li.textContent = String(line);
             vmSpecs.appendChild(li);
           });
-          vmSpecs.hidden = false;
+          if (vmSpecsWrap) vmSpecsWrap.hidden = false;
         } else {
-          vmSpecs.hidden = true;
+          if (vmSpecsWrap) vmSpecsWrap.hidden = true;
         }
       }
+      if (vmBody) vmBody.scrollTop = 0;
 
       const variants = product.variants && product.variants.length
         ? product.variants
@@ -622,9 +665,15 @@
   backdrop.addEventListener('click', closeDrawer);
   doneBtn.addEventListener('click', closeDrawer);
 
+  const vmOverlay = document.getElementById('the48-variant-modal');
   document.getElementById('vm-close').addEventListener('click', () => {
-    document.getElementById('the48-variant-modal').hidden = true;
+    if (vmOverlay) vmOverlay.hidden = true;
   });
+  if (vmOverlay) {
+    vmOverlay.addEventListener('click', (e) => {
+      if (e.target === vmOverlay) vmOverlay.hidden = true;
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const hostedFallbackBtn = e.target.closest('.js-square-hosted-fallback');

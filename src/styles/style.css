@@ -4371,6 +4371,161 @@
     color: var(--accent-48-gold);
   }
 
+
+  /* ========================================================================
+     v55 SCROLLABLE WIDE VARIANT MODAL (STICKY HEADER + BALANCED 2-COL)
+     + FULL-VIEWPORT INTERACTIVE 2.25X PAN-AND-ZOOM LIGHTBOX
+     ======================================================================== */
+
+  .variant-modal {
+    padding: clamp(0.5rem, 2vw, 1.25rem);
+    overflow: hidden;
+  }
+  .variant-modal__card {
+    inline-size: min(96vw, 60rem);
+    max-block-size: min(92dvh, 56rem);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  }
+  .variant-modal__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 6;
+    background: var(--surface-plate);
+    border-block-end: 1px solid var(--border-hairline);
+  }
+  .variant-modal__body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    align-content: start;
+  }
+  @media (min-width: 48rem) {
+    .variant-modal__body {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 1.65rem;
+      align-items: start;
+    }
+  }
+  .vm-left-col,
+  .vm-right-col {
+    min-inline-size: 0;
+    gap: 0.9rem;
+  }
+  .vm-zoom-hint {
+    margin: -0.35rem 0 0;
+    font-size: 0.64rem;
+    text-align: center;
+  }
+  .vm-specs-box {
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    background: var(--surface-void);
+    border: 1px solid var(--border-hairline);
+    border-inline-start: 3px solid var(--accent-48-gold);
+  }
+  .vm-specs-box .vm-spec-list {
+    padding: 0 0 0 1.15rem;
+    background: transparent;
+    border: 0;
+  }
+  .vm-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* Full-Viewport Interactive 2.25x Pan-and-Zoom Lightbox */
+  .zoom-lightbox {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+  .zoom-lightbox__toolbar {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 420;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .zoom-lightbox__toggle {
+    min-block-size: 44px;
+    padding: 0.45rem 0.95rem;
+    background: var(--surface-plate);
+    color: var(--accent-48-gold);
+    border: 1px solid var(--accent-48-gold);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .zoom-lightbox__toggle:hover,
+  .zoom-lightbox__toggle[aria-pressed="true"] {
+    background: var(--accent-48-gold);
+    color: var(--ink-on-gold);
+  }
+  .zoom-lightbox__toolbar .zoom-lightbox__close {
+    position: static;
+  }
+  .zoom-lightbox__figure {
+    grid-row: 1 / -1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.75rem;
+    inline-size: min(94vw, 84dvh);
+    max-inline-size: 94vw;
+    max-block-size: 92dvh;
+    margin: 0;
+  }
+  .zoom-lightbox__stage {
+    position: relative;
+    inline-size: min(92vw, 80dvh);
+    block-size: min(92vw, 80dvh);
+    max-block-size: 80dvh;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid var(--accent-48-gold);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+    cursor: zoom-in;
+  }
+  .zoom-lightbox__stage.is-zoomed {
+    cursor: zoom-out;
+  }
+  .zoom-lightbox__stage img {
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    object-fit: contain;
+    background: #ffffff;
+    border: 0;
+    box-shadow: none;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .zoom-lightbox__stage.is-zoomed img {
+    transform: scale(2.25);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom-lightbox__stage img {
+      transition: none;
+    }
+  }
+
 }
 
 @layer utilities {

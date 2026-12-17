@@ -182,7 +182,7 @@
         return 'tees';
       };
 
-      // Dynamic Don (014_DON_Ω) Garment & Embroidery Copy Engine — replaces generic Printful text automatically
+      // Dynamic Don (014_DON_Ω) Garment & Craft Copy Engine — elevated storytelling + exact fabric for every category
       const getSmartCopy = (p) => {
         const cat = resolveShopCategory(p);
         const name = String(p.name || '').toLowerCase();
@@ -192,42 +192,42 @@
         if (cat === 'tees') {
           if (is3413) {
             return {
-              cardBadge: isEmb ? 'EMBROIDERED · TRI-BLEND' : 'RESERVE TRI-BLEND',
+              cardBadge: isEmb ? 'EMBROIDERED · TRI-BLEND 3413' : 'RESERVE TRI-BLEND 3413',
               craftBadge: 'THE RESERVE TRI-BLEND // BELLA+CANVAS 3413',
               description:
-                'Featherlight drape, broken-in from day one. Spun from a silky 50% poly / 25% Airlume cotton / 25% rayon blend with side-seamed tailoring that moves naturally—never heavy, never stiff. All-in CAD includes Canada & US tracked shipping, taxes, and our nonprofit fundraiser for Manitoba independent film.',
+                'Featherlight drape, broken-in from day one. Spun from a silky three-fiber blend (50% polyester, 25% Airlume combed & ring-spun cotton, 25% rayon) with side-seamed tailoring that moves naturally—never heavy, never boxy, never stiff.',
               specs: [
-                'Fabric: 50% polyester, 25% Airlume combed & ring-spun cotton, 25% rayon',
+                'Fabric & Weave: 50% poly / 25% Airlume combed & ring-spun cotton / 25% rayon tri-blend',
+                'Weight: Extra-lightweight 3.4–3.8 oz/yd² for a cool, second-skin hand feel',
                 'Fit: Side-seamed unisex retail cut with fluid, non-boxy drape',
-                'Finish: Heathered weave for a soft, lived-in vintage feel',
-                'All-In CAD: Canada & US shipping & taxes included · 100% nonprofit fundraiser',
+                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
               ],
             };
           }
           if (isEmb) {
             return {
               cardBadge: 'EMBROIDERED · HEATHER 3001',
-              craftBadge: 'PRECISION EMBROIDERED ($45 CAD) // BELLA+CANVAS 3001 HEATHER',
+              craftBadge: 'PRECISION EMBROIDERED // BELLA+CANVAS 3001 HEATHER',
               description:
-                'Most festival tees are cut like a cardboard box. Ours aren’t. Built on the ultra-soft Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it drapes cleanly across the shoulders with side-seamed tailoring and the backbone to carry stitched artwork without sagging. Why $45 instead of $40? Every embroidered edition is custom-digitized, stabilized, and stitched directly into the heather weave with high-density thread—giving the mark real tactile weight that will never crack, fade, or peel.',
+                'Most festival tees are cut like a cardboard box. Ours aren’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it drapes cleanly across the shoulders with side-seamed tailoring and the backbone to carry stitched artwork without sagging. Every embroidered edition is custom-digitized, backed for stability, and stitched straight into the heather weave with high-density thread—real tactile weight that will never crack, fade, or peel.',
               specs: [
-                'Blank: Bella+Canvas 3001 Heather — 4.2 oz Airlume cotton/poly soft-touch blend',
+                'Fabric & Weave: Bella+Canvas 3001 Heather — 4.2 oz Airlume combed & ring-spun cotton/poly',
                 'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
-                'Craft (+$5 over ink): Custom-digitized, stabilized high-density embroidery',
-                'All-In $45 CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+                'Craft: Custom-digitized, stabilized high-density embroidery (elevated craft over ink)',
+                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
               ],
             };
           }
           return {
             cardBadge: 'HEATHER 3001 · INK EDITION',
-            craftBadge: 'THE SIGNATURE HEATHER STAPLE ($40 CAD) // BELLA+CANVAS 3001',
+            craftBadge: 'THE SIGNATURE HEATHER STAPLE // BELLA+CANVAS 3001',
             description:
-              'Most unisex tees are cut like a box and feel like cardboard. This one isn’t. Built exclusively on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it hits the sweet spot between crisp structure and broken-in comfort—tailored with side seams so it drapes cleanly across the shoulders and lets vivid printed ink sit sharp wash after wash.',
+              'Most unisex tees are cut like a box and feel like cardboard. This one isn’t. Built on the soft-touch Bella+Canvas 3001 Heather blend (4.2 oz Airlume combed & ring-spun cotton/poly), it hits the sweet spot between crisp structure and broken-in comfort—tailored with side seams so it drapes cleanly across the shoulders and lets vivid printed ink sit sharp wash after wash.',
             specs: [
-              'Blank: Bella+Canvas 3001 Heather — 4.2 oz Airlume cotton/poly soft-touch blend',
+              'Fabric & Weave: Bella+Canvas 3001 Heather — 4.2 oz Airlume combed & ring-spun cotton/poly',
               'Fit: Tailored side-seamed unisex retail cut (never boxy, pre-shrunk)',
-              'Finish: Smooth, tight heather weave engineered for crisp, vivid ink graphics',
-              'All-In $40 CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              'Finish: Smooth, tightly spun heather weave engineered for crisp, vivid ink',
+              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
             ],
           };
         }
@@ -236,39 +236,56 @@
           if (/(windbreaker|jacket|anorak)/.test(name)) {
             return {
               cardBadge: isEmb ? 'EMBROIDERED · PACKABLE SHELL' : 'PACKABLE ON-SET SHELL',
-              craftBadge: 'ON-SET WIND SHELL // FRONT CHEST EMBROIDERY',
+              craftBadge: 'ON-SET WIND SHELL // SOL’S 32000 EMBROIDERED',
               description:
-                'Lightweight, packable on-set windbreaker shell built for unpredictable location shoots and crisp Manitoba evenings—finished with precision front chest embroidery that never peels. All-in CAD includes tracked Canada & US shipping, taxes, and directly funds Manitoba independent film.',
+                'Built for unpredictable prairie call times and golden-hour exterior shoots. This featherlight, water-resistant windbreaker shell packs down into a camera bag without bulk and carries precision front chest embroidery stitched directly into the fabric.',
               specs: [
-                'Shell: Lightweight, water-resistant packable windbreaker (SOL’S 32000)',
-                'Craft: Custom-digitized front chest embroidery built to weather outdoor shoots',
-                'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+                'Fabric: Lightweight, water-resistant 100% nylon shell (SOL’S 32000)',
+                'Fit: Modern packable layer built for on-set mobility and windy shoots',
+                'Craft: Custom-digitized front chest embroidery that never cracks or peels',
+                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
               ],
             };
           }
           return {
             cardBadge: isEmb ? 'EMBROIDERED · SPONGE FLEECE' : 'SPONGE FLEECE HOODIE',
-            craftBadge: 'EDIT SUITE FLEECE // BELLA+CANVAS 3719',
+            craftBadge: 'EDIT SUITE SPONGE FLEECE // BELLA+CANVAS 3719',
             description:
-              'Lightweight, ultra-soft retail-fit sponge fleece hoodie—ideal for late-night edit suites, cinema screenings, and everyday layering without bulky stiffness. All-in CAD includes tracked Canada & US shipping, taxes, and directly backs Manitoba independent cinema.',
+              'Forget stiff, bulky promo sweatshirts. Spun from Bella+Canvas 3719 Airlume combed & ring-spun cotton/poly sponge fleece, this retail-fit hoodie delivers cloud-soft interior warmth and a clean silhouette made for 2 AM edit suites, cinema premieres, and everyday layering.',
             specs: [
-              'Fabric: Bella+Canvas 3719 ultra-soft retail-fit sponge fleece',
-              'Feel: Lightweight warmth built for edit suites, screenings, and layering',
-              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              'Fabric & Weave: Bella+Canvas 3719 Airlume combed & ring-spun cotton/poly sponge fleece',
+              'Feel: Plush, lightweight retail-fit warmth built for edit suites & screenings',
+              'Details: Kangaroo pocket, ribbed cuffs, and side-seamed tailoring',
+              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
             ],
           };
         }
 
         if (cat === 'headwear') {
+          if (/(toque|beanie)/.test(name)) {
+            return {
+              cardBadge: 'EMBROIDERED TOQUE',
+              craftBadge: 'PRECISION EMBROIDERED // WINNIPEG WINTER KNIT',
+              description:
+                'Warmth built for frostbitten Manitoba night shoots and walk-ups to the theatre. Soft rib-knit acrylic stretches comfortably without losing its cuff, crowned with dense, custom-digitized front embroidery that holds its crisp lines through snow and wind.',
+              specs: [
+                'Fabric: Soft, shape-retaining rib-knit warmth built for Manitoba winters',
+                'Craft: Custom-digitized high-density front cuff embroidery',
+                'Fit: Comfortable one-size stretch for all-day outdoor shoots',
+                'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+              ],
+            };
+          }
           return {
             cardBadge: 'EMBROIDERED HEADWEAR',
-            craftBadge: 'PRECISION EMBROIDERED // BUILT FOR WINNIPEG WINTERS & SETS',
+            craftBadge: 'PRECISION EMBROIDERED // ON-SET CAP',
             description:
-              'Structured headwear and cold-weather toques finished with high-density front embroidery—built to hold up through Winnipeg winters, 48-hour outdoor shoots, and everyday wear. All-in CAD includes tracked Canada & US shipping, taxes, and supports Manitoba independent film.',
+              'Cut the glare on exterior sets without sacrificing silhouette. Crafted from durable cotton twill (or breathable trucker mesh) with an adjustable back strap and custom-digitized, high-density embroidery stitched straight into the front crown so it never peels or fades.',
             specs: [
-              'Craft: High-density front embroidery stitched directly into the crown or cuff',
-              'Fit: One-size comfort built for outdoor shoots and Winnipeg winters',
-              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              'Material: Structured cotton twill / breathable mesh crown with adjustable closure',
+              'Craft: High-density front embroidery stitched directly into the crown',
+              'Fit: Low-to-mid profile one-size comfort built for long shoot days',
+              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
             ],
           };
         }
@@ -276,26 +293,28 @@
         if (cat === 'mugs-stickers') {
           if (/(sticker|decal|sheet)/.test(name)) {
             return {
-              cardBadge: 'MULTI-DECAL PACK',
-              craftBadge: 'KISS-CUT VINYL DECALS // FOR CASES, LAPTOPS & SLATES',
+              cardBadge: 'KISS-CUT VINYL PACK',
+              craftBadge: 'MULTI-DECAL SHEET // PELICAN CASES & SLATES',
               description:
-                'Durable kiss-cut vinyl sticker sheet built for Pelican cases, editing laptops, water bottles, and camera slates. All-in CAD includes Canada & US shipping, taxes, and supports Manitoba independent cinema.',
+                'Mark your kit like a working crew. Thick, high-opacity kiss-cut vinyl decals peel cleanly and stick fast to Pelican cases, editing laptops, water bottles, and camera slates—weather-resistant and built to survive transit.',
               specs: [
-                'Format: Multi-decal kiss-cut vinyl sticker sheet (5–8 decals)',
-                'Use: Built for Pelican cases, laptops, water bottles, and production slates',
-                'All-In CAD: CA/US shipping & taxes included · 100% nonprofit fundraiser',
+                'Material: High-opacity, durable kiss-cut vinyl (bubble-free application)',
+                'Format: Multi-decal sheet built for Pelican cases, laptops & camera slates',
+                'Finish: Sharp, vibrant print engineered to resist scuffs and wear',
+                'Pricing: All-in CAD — Canada & US shipping & taxes included',
               ],
             };
           }
           return {
-            cardBadge: '11OZ GLOSSY MUG',
-            craftBadge: 'EDIT SUITE FUEL // 11OZ SUBLIMATED CERAMIC',
+            cardBadge: '11OZ GLOSSY CERAMIC',
+            craftBadge: 'EDIT SUITE FUEL // 11OZ SUBLIMATED MUG',
             description:
-              'Crisp 11oz white glossy ceramic mug built for 3 AM renders, script rewrites, and morning call times—permanently sublimated so the artwork stays sharp through daily washes. All-in CAD includes tracked Canada & US shipping and taxes.',
+              'For 3 AM renders, script rewrites, and 6 AM call times. Heavy-feel 11oz glossy white ceramic finished with permanent high-heat sublimation so the artwork stays razor-sharp through hundreds of studio washes.',
             specs: [
-              'Material: 11oz glossy white ceramic with permanent sublimation print',
-              'Care: Dishwasher and microwave safe for daily studio use',
-              'All-In CAD: Tracked CA/US shipping & taxes included · 100% nonprofit fundraiser',
+              'Material: 11oz sturdy glossy white ceramic with comfortable C-handle',
+              'Finish: Permanent high-heat sublimation print (vivid, wrap-around clarity)',
+              'Care: Dishwasher and microwave safe for daily studio & home use',
+              'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
             ],
           };
         }
@@ -304,8 +323,11 @@
           cardBadge: isEmb ? 'EMBROIDERED' : '',
           craftBadge: 'FILMIC MERCH // ALL-IN CAD (CA & US)',
           description:
-            'Custom-crafted on demand via Printful. All-in CAD price includes tracked shipping & taxes across Canada & the US—100% nonprofit fundraiser for Manitoba independent film.',
-          specs: [],
+            'Custom-crafted on demand via Printful with all-in CAD pricing—tracked shipping & taxes included across Canada and the US.',
+          specs: [
+            'Craft: Custom-crafted on demand via Printful (zero warehouse waste)',
+            'Pricing: All-in CAD — tracked Canada & US shipping & taxes included',
+          ],
         };
       };
 
