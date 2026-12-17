@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import {
+  CATEGORY_DEFINITIONS,
   sortPublishedPosts,
   getAllTags,
   getPostTags,
@@ -34,11 +35,17 @@ const { tag, posts } = Astro.props;
   showAside={false}
 >
 <section class="archive-header stack" aria-labelledby="tag-heading">
-  <nav class="post-breadcrumb" aria-label="Breadcrumb">
-    <a href="/blog/">← Back to All News</a>
-  </nav>
   <p class="mono-kicker text-gold">TOPIC ARCHIVE // {posts.length} {posts.length === 1 ? 'STORY' : 'STORIES'}</p>
   <h1 id="tag-heading"><span class="text-red">#</span>{tag.label}</h1>
+
+  <nav class="category-pill-row" aria-label="News categories">
+    <a class="category-pill" href="/blog/">All Stories</a>
+    {CATEGORY_DEFINITIONS.map((item) => (
+      <a class="category-pill" href={`/blog/category/${item.slug}/`}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
 </section>
 
 <section class="stack" aria-label={`Stories tagged #${tag.label}`}>
